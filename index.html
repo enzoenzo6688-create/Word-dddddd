@@ -74,9 +74,6 @@
     .timer-bar {
       transition: width 0.08s linear, background-color 0.2s ease;
     }
-    .vs-flip {
-      transform: rotate(180deg);
-    }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -323,7 +320,7 @@
       </div>
     </section>
 
-    <!-- 視圖 4.5：⚔️ 線上房間對戰 -->
+    <!-- 視圖 4.5：⚔️ 線上房間對戰（免填 DB 設定，改打 /api/rooms） -->
     <section id="view-room" class="hidden space-y-5 animate-pop">
       <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-500/25 relative overflow-hidden space-y-5">
         <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/12 rounded-full blur-3xl"></div>
@@ -331,19 +328,16 @@
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[11px] font-bold">
-              🌐 跨裝置線上房間對戰（Realtime DB 即時同步）
+              🌐 跨裝置線上房間對戰（Serverless API 即時同步）
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white mt-2">房間對戰：開房 / 加入房號 PK</h2>
             <p class="text-xs sm:text-sm text-slate-400 mt-1">
-              不用同機！房主建立 6 碼房號分享給對手，兩邊同步出題、即時算分；答對 +100，答錯 -50 並鎖定 1.5s 讓對手撿尾刀。
+              不用設定資料庫！房主建立 6 碼房號分享給對手，兩邊同步出題、即時算分；答對 +100，答錯 -50 並鎖定 1.5s 讓對手撿尾刀。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button onclick="window.toggleFirebaseConfigModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-bold transition">
-              ⚙️ Firebase 設定
-            </button>
-            <span id="online-conn-badge" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold">
-              未連線（需填 DB URL）
+            <span id="online-conn-badge" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/45 text-cyan-300 text-xs font-bold">
+              後端代理就緒（/api/rooms）
             </span>
           </div>
         </div>
@@ -356,7 +350,7 @@
           <div class="space-y-1.5">
             <label class="text-[11px] font-bold text-slate-400">6 碼房號（開房會自動產生）</label>
             <div class="flex gap-2">
-              <input id="room-code-input" type="text" placeholder="例如 839204" maxlength="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-cyan-300 font-mono font-black tracking-widest uppercase" />
+              <input id="room-code-input" type="text" inputmode="numeric" placeholder="例如 839204" maxlength="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-cyan-300 font-mono font-black tracking-widest uppercase" />
               <button onclick="window.copyRoomCode()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 shrink-0">複製</button>
             </div>
           </div>
@@ -415,7 +409,7 @@
             <button onclick="window.leaveOnlineRoom()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition">
               離開房間
             </button>
-            <button id="room-start-btn" onclick="window.hostStartOnlineBattle()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition disabled:opacity-40">
+            <button id="room-start-btn" onclick="window.hostStartOnlineBattle()" disabled class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition disabled:opacity-40">
               ▶️ 房主開始對戰 (10 題)
             </button>
           </div>
@@ -564,33 +558,6 @@
     </div>
   </div>
 
-  <!-- Firebase Realtime Database 設定 Modal -->
-  <div id="firebase-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-center justify-center p-4">
-    <div class="glass rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-4 border border-cyan-500/35 animate-pop">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black text-white">⚙️ 連線 Firebase Realtime Database</h3>
-        <button onclick="window.toggleFirebaseConfigModal()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
-      </div>
-      <p class="text-xs text-slate-400 leading-relaxed">
-        填入你的 Firebase Realtime Database URL（例如 <code class="text-cyan-300">https://xxx-default-rtdb.firebaseio.com</code>）。若資料庫規則為測試模式，即可直接跨手機開房對戰；設定會存在本機瀏覽器。
-      </p>
-      <div class="space-y-3">
-        <div>
-          <label class="text-[11px] font-bold text-slate-300">Database URL（必填）</label>
-          <input id="fb-db-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white font-mono" />
-        </div>
-        <div>
-          <label class="text-[11px] font-bold text-slate-300">Web API Key / Auth Secret（選填，若規則需要）</label>
-          <input id="fb-auth-query" type="text" placeholder="留空即可（測試規則）" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white font-mono" />
-        </div>
-      </div>
-      <div class="flex justify-end gap-2.5 pt-2">
-        <button onclick="window.toggleFirebaseConfigModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">取消</button>
-        <button onclick="window.saveFirebaseConfig()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 text-xs font-black">儲存並測試連線</button>
-      </div>
-    </div>
-  </div>
-
   <!-- 底部浮動 Toast 提示 -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-6 py-3 rounded-full bg-slate-900/95 border border-cyan-400/50 text-white text-sm sm:text-base font-black shadow-2xl opacity-0 pointer-events-none transition-all duration-250 max-w-[92vw] text-center"></div>
 
@@ -678,7 +645,9 @@
       ];
 
       const STORAGE_KEY = 'zhongzhong_vocab_challenge_clean_v1';
+      const PLAYER_ID_KEY = 'zhongzhong_room_player_id_v1';
       const QUIZ_TIME_LIMIT_MS = 5000;
+      const ROOM_POLL_MS = 900;
 
       const state = {
         words: [],
@@ -718,9 +687,21 @@
         umTimer: null,
         umTimeLeft: QUIZ_TIME_LIMIT_MS,
         umAnswered: false,
-        roomTimer: null,
-        roomLockTimers: { p1: null, p2: null }
+        roomTimer: null
       };
+
+      function getPlayerId() {
+        try {
+          var id = localStorage.getItem(PLAYER_ID_KEY);
+          if (!id) {
+            id = 'p_' + Math.random().toString(36).slice(2, 10);
+            localStorage.setItem(PLAYER_ID_KEY, id);
+          }
+          return id;
+        } catch (e) {
+          return 'p_' + Math.random().toString(36).slice(2, 10);
+        }
+      }
 
       function loadState() {
         let isNewDay = false;
@@ -903,8 +884,6 @@
         clearInterval(state.wrTimer);
         clearInterval(state.umTimer);
         clearInterval(state.roomTimer);
-        clearTimeout(state.roomLockTimers.p1);
-        clearTimeout(state.roomLockTimers.p2);
       }
 
       window.switchTab = function (tab) {
@@ -941,6 +920,9 @@
 
         if (tab === 'home') renderHome();
         if (tab === 'study') renderStudyCard();
+        if (tab === 'room' && roomSession.code) {
+          startRoomPolling(roomSession.code);
+        }
         if (tab === 'wrong') {
           document.getElementById('wrong-review-panel').classList.add('hidden');
           renderWrongList();
@@ -1142,210 +1124,177 @@
         if (w) speak(w.word, true);
       };
 
-      /* 🌐 線上房間對戰 */
-      const FB_STORAGE_KEY = 'zhongzhong_fb_config_v1';
-      let fbConfig = { dbUrl: '', authQuery: '' };
-      let roomSession = {
+      /* 🌐 線上房間對戰（同源 Serverless API /api/rooms） */
+      const roomSession = {
         code: '',
         role: null,
-        playerId: 'p_' + Math.random().toString(36).slice(2, 9),
-        sse: null,
+        playerId: getPlayerId(),
         pollTimer: null,
         roomData: null,
-        lockedUntil: 0,
-        lockInterval: null,
         roundTimer: null,
-        submittedRound: -1
+        submittedRound: -1,
+        advancingRound: -1
       };
 
-      function loadFirebaseConfig() {
-        try {
-          const raw = localStorage.getItem(FB_STORAGE_KEY);
-          if (raw) {
-            const p = JSON.parse(raw);
-            fbConfig.dbUrl = (p.dbUrl || '').replace(/\/+$/, '');
-            fbConfig.authQuery = (p.authQuery || '').trim();
-          }
-        } catch (e) {}
-        const urlInput = document.getElementById('fb-db-url');
-        const authInput = document.getElementById('fb-auth-query');
-        if (urlInput) urlInput.value = fbConfig.dbUrl;
-        if (authInput) authInput.value = fbConfig.authQuery;
-        updateOnlineBadge();
+      async function roomApi(payload) {
+        const res = await fetch('/api/rooms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+          const err = new Error(data.error || ('HTTP ' + res.status));
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
       }
 
-      function updateOnlineBadge() {
+      async function fetchRoomState(code) {
+        const res = await fetch('/api/rooms?code=' + encodeURIComponent(code), { cache: 'no-store' });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+          const err = new Error(data.error || ('HTTP ' + res.status));
+          err.status = res.status;
+          throw err;
+        }
+        return data.room || data;
+      }
+
+      function updateOnlineBadge(tone, text) {
         const badge = document.getElementById('online-conn-badge');
         if (!badge) return;
-        if (!fbConfig.dbUrl) {
-          badge.textContent = '未連線（點 ⚙️ 設定）';
-          badge.className = 'px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold';
-        } else if (roomSession.code) {
-          badge.textContent = '已進房 #' + roomSession.code + ' (' + (roomSession.role === 'host' ? '房主' : '挑戰者') + ')';
+        if (tone === 'room') {
+          badge.textContent = text || ('已進房 #' + roomSession.code);
           badge.className = 'px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/45 text-emerald-300 text-xs font-bold';
+        } else if (tone === 'error') {
+          badge.textContent = text || '後端連線異常';
+          badge.className = 'px-3 py-2 rounded-xl bg-rose-500/20 border border-rose-500/45 text-rose-300 text-xs font-bold';
         } else {
-          badge.textContent = '已設定 DB（可開房/進房）';
+          badge.textContent = text || '後端代理就緒（/api/rooms）';
           badge.className = 'px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/45 text-cyan-300 text-xs font-bold';
         }
       }
 
-      window.toggleFirebaseConfigModal = function () {
-        const el = document.getElementById('firebase-modal');
-        if (!el) return;
-        el.classList.toggle('hidden');
-        loadFirebaseConfig();
-      };
-
-      window.saveFirebaseConfig = async function () {
-        const dbUrl = (document.getElementById('fb-db-url').value || '').trim().replace(/\/+$/, '');
-        const authQuery = (document.getElementById('fb-auth-query').value || '').trim();
-        if (!dbUrl || dbUrl.indexOf('https://') !== 0) {
-          return showToast('請輸入有效的 Firebase Realtime Database https:// 網址', 'rose');
-        }
-        fbConfig = { dbUrl: dbUrl, authQuery: authQuery };
-        localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(fbConfig));
-        updateOnlineBadge();
-        try {
-          const res = await fetch(fbUrl('.json'));
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          showToast('✅ Firebase Realtime Database 連線成功！', 'emerald');
-          window.toggleFirebaseConfigModal();
-        } catch (e) {
-          showToast('已儲存，但連線測試失敗：請檢查 DB 規則或網址', 'rose');
-        }
-      };
-
-      function fbUrl(path) {
-        const sep = fbConfig.authQuery ? (path.indexOf('?') === -1 ? '?' : '&') + fbConfig.authQuery : '';
-        return fbConfig.dbUrl + path + sep;
-      }
-
-      async function fbRequest(path, method, body) {
-        const opts = { method: method || 'GET', headers: { 'Content-Type': 'application/json' } };
-        if (body !== undefined) opts.body = JSON.stringify(body);
-        const res = await fetch(fbUrl(path), opts);
-        if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
-        return res.json();
-      }
-
-      function stopRoomWatchers() {
-        if (roomSession.sse) {
-          try { roomSession.sse.close(); } catch (e) {}
-          roomSession.sse = null;
-        }
+      function stopRoomPolling() {
         clearInterval(roomSession.pollTimer);
-        clearInterval(roomSession.roundTimer);
-        clearInterval(roomSession.lockInterval);
+        roomSession.pollTimer = null;
+        clearInterval(state.roomTimer);
+        state.roomTimer = null;
       }
 
-      function startRoomWatchers(code) {
-        stopRoomWatchers();
-        const path = '/rooms/' + code + '.json';
-        if (typeof EventSource !== 'undefined') {
+      function startRoomPolling(code) {
+        stopRoomPolling();
+        var tick = async function () {
+          if (!code) return;
           try {
-            const es = new EventSource(fbUrl(path));
-            es.addEventListener('put', function () { pollRoomOnce(code); });
-            es.addEventListener('patch', function () { pollRoomOnce(code); });
-            es.onerror = function () {};
-            roomSession.sse = es;
+            var room = await fetchRoomState(code);
+            if (!room) return;
+            roomSession.roomData = room;
+            updateOnlineBadge('room', '已進房 #' + code + ' (' + (roomSession.role === 'host' ? '房主' : '挑戰者') + ')');
+            renderOnlineRoom(room);
           } catch (e) {}
-        }
-        pollRoomOnce(code);
-        roomSession.pollTimer = setInterval(function () { pollRoomOnce(code); }, 900);
-      }
-
-      async function pollRoomOnce(code) {
-        if (!fbConfig.dbUrl || !code) return;
-        try {
-          const data = await fbRequest('/rooms/' + code + '.json', 'GET');
-          if (!data) return;
-          roomSession.roomData = data;
-          renderOnlineRoom(data);
-        } catch (e) {}
+        };
+        tick();
+        roomSession.pollTimer = setInterval(tick, ROOM_POLL_MS);
       }
 
       window.copyRoomCode = function () {
         const code = (document.getElementById('room-code-input').value || '').trim();
         if (!code) return showToast('目前沒有房號可複製', 'rose');
-        const ta = document.createElement('textarea');
-        ta.value = code;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast('已複製房號 #' + code, 'emerald'); } catch (e) {}
-        document.body.removeChild(ta);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            showToast('已複製房號 #' + code, 'emerald');
+          }).catch(function () {
+            fallbackCopy(code);
+          });
+        } else {
+          fallbackCopy(code);
+        }
+        function fallbackCopy(val) {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('已複製房號 #' + val, 'emerald'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
       };
 
       window.createOnlineRoom = async function () {
-        if (!fbConfig.dbUrl) {
-          window.toggleFirebaseConfigModal();
-          return showToast('請先設定 Firebase Realtime Database URL', 'rose');
-        }
         const nick = (document.getElementById('room-nickname').value || '房主').trim() || '房主';
-        const code = String(Math.floor(100000 + Math.random() * 900000));
-        document.getElementById('room-code-input').value = code;
-        const payload = {
-          code: code,
-          status: 'waiting',
-          createdAt: Date.now(),
-          host: { id: roomSession.playerId, name: nick, score: 0 },
-          guest: null,
-          roundIndex: 0,
-          roundStartedAt: 0,
-          roundWinner: null,
-          hadWrongThisRound: false,
-          locks: { host: 0, guest: 0 },
-          questions: []
-        };
         try {
-          await fbRequest('/rooms/' + code + '.json', 'PUT', payload);
+          updateOnlineBadge('ready', '建房中...');
+          const res = await roomApi({
+            action: 'create',
+            nickname: nick,
+            playerId: roomSession.playerId
+          });
+          const code = String(res.code || (res.room && res.room.code) || '');
           roomSession.code = code;
-          roomSession.role = 'host';
-          updateOnlineBadge();
-          startRoomWatchers(code);
+          roomSession.role = res.role || 'host';
+          roomSession.roomData = res.room || null;
+          roomSession.submittedRound = -1;
+          roomSession.advancingRound = -1;
+          document.getElementById('room-code-input').value = code;
+          updateOnlineBadge('room', '已進房 #' + code + ' (房主)');
+          if (res.room) renderOnlineRoom(res.room);
+          startRoomPolling(code);
           showToast('已建立線上房間 #' + code + '，快分享給對手！', 'emerald');
         } catch (e) {
-          showToast('建房失敗，請檢查 Firebase 規則是否允許寫入', 'rose');
+          updateOnlineBadge('error', '建房失敗');
+          showToast('建房失敗：' + (e.message || '請稍後再試'), 'rose');
         }
       };
 
       window.joinOnlineRoom = async function () {
-        if (!fbConfig.dbUrl) {
-          window.toggleFirebaseConfigModal();
-          return showToast('請先設定 Firebase Realtime Database URL', 'rose');
-        }
         const code = (document.getElementById('room-code-input').value || '').trim();
-        if (code.length < 4) return showToast('請輸入房號', 'rose');
+        if (!/^\d{6}$/.test(code)) return showToast('請輸入 6 位數字房號', 'rose');
         const nick = (document.getElementById('room-nickname').value || '挑戰者').trim() || '挑戰者';
         try {
-          const room = await fbRequest('/rooms/' + code + '.json', 'GET');
-          if (!room) return showToast('找不到此房間 #' + code, 'rose');
-          const role = (room.host && room.host.id === roomSession.playerId) ? 'host' : 'guest';
-          if (role === 'guest') {
-            await fbRequest('/rooms/' + code + '/guest.json', 'PUT', {
-              id: roomSession.playerId,
-              name: nick,
-              score: (room.guest && room.guest.score) || 0
-            });
-          }
+          updateOnlineBadge('ready', '進房中...');
+          const res = await roomApi({
+            action: 'join',
+            code: code,
+            nickname: nick,
+            playerId: roomSession.playerId
+          });
           roomSession.code = code;
-          roomSession.role = role;
-          updateOnlineBadge();
-          startRoomWatchers(code);
+          roomSession.role = res.role || 'guest';
+          roomSession.roomData = res.room || null;
+          roomSession.submittedRound = -1;
+          roomSession.advancingRound = -1;
+          updateOnlineBadge('room', '已進房 #' + code + ' (' + (roomSession.role === 'host' ? '房主' : '挑戰者') + ')');
+          if (res.room) renderOnlineRoom(res.room);
+          startRoomPolling(code);
           showToast('已加入房間 #' + code, 'emerald');
         } catch (e) {
-          showToast('加入房間失敗', 'rose');
+          updateOnlineBadge('error', '進房失敗');
+          showToast('加入房間失敗：' + (e.message || '找不到房間'), 'rose');
         }
       };
 
       window.leaveOnlineRoom = function () {
-        stopRoomWatchers();
+        stopRoomPolling();
         roomSession.code = '';
         roomSession.role = null;
         roomSession.roomData = null;
-        updateOnlineBadge();
+        roomSession.submittedRound = -1;
+        roomSession.advancingRound = -1;
+        updateOnlineBadge('ready', '後端代理就緒（/api/rooms）');
+        document.getElementById('room-start-btn').disabled = true;
+        document.getElementById('room-host-name').textContent = '等待中...';
+        document.getElementById('room-host-score').textContent = '0';
+        document.getElementById('room-guest-name').textContent = '等待加入...';
+        document.getElementById('room-guest-score').textContent = '0';
+        document.getElementById('room-round-text').textContent = '回合 0 / 10';
+        document.getElementById('room-lock-banner').textContent = '';
         document.getElementById('room-word').textContent = '已離開房間';
         document.getElementById('room-status').textContent = '可重新建立或加入房號';
         document.getElementById('room-options').innerHTML = '';
+        updateTimerUI('room-timer-bar', 'room-timer-text', QUIZ_TIME_LIMIT_MS);
       };
 
       window.hostStartOnlineBattle = async function () {
@@ -1357,19 +1306,44 @@
           const opts = buildOptions(w).map(function (o) { return { id: o.id, meaning: o.meaning }; });
           return { id: w.id, word: w.word, pos: w.pos, correctMeaning: w.meaning, options: opts };
         });
-        await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', {
-          status: 'playing',
-          roundIndex: 0,
-          roundStartedAt: Date.now(),
-          roundWinner: null,
-          hadWrongThisRound: false,
-          locks: { host: 0, guest: 0 },
-          'host/score': 0,
-          'guest/score': 0,
-          questions: questions
-        });
-        showToast('⚔️ 線上對戰開始！', 'emerald');
+        try {
+          roomSession.submittedRound = -1;
+          roomSession.advancingRound = -1;
+          const res = await roomApi({
+            action: 'start',
+            code: roomSession.code,
+            playerId: roomSession.playerId,
+            questions: questions
+          });
+          if (res.room) {
+            roomSession.roomData = res.room;
+            renderOnlineRoom(res.room);
+          }
+          showToast('⚔️ 線上對戰開始！', 'emerald');
+        } catch (e) {
+          showToast('開始對戰失敗：' + (e.message || '請稍後再試'), 'rose');
+        }
       };
+
+      async function advanceOnlineRound(data) {
+        if (!roomSession.code || roomSession.role !== 'host') return;
+        const currentIdx = data.roundIndex || 0;
+        if (roomSession.advancingRound === currentIdx) return;
+        roomSession.advancingRound = currentIdx;
+        try {
+          const res = await roomApi({
+            action: 'advance',
+            code: roomSession.code,
+            playerId: roomSession.playerId
+          });
+          if (res.room) {
+            roomSession.roomData = res.room;
+            renderOnlineRoom(res.room);
+          }
+        } catch (e) {
+          roomSession.advancingRound = -1;
+        }
+      }
 
       function renderOnlineRoom(data) {
         document.getElementById('room-host-name').textContent = (data.host && data.host.name) || '等待中...';
@@ -1384,19 +1358,23 @@
         const idx = data.roundIndex || 0;
 
         if (data.status === 'waiting') {
+          clearInterval(state.roomTimer);
           document.getElementById('room-round-text').textContent = '等待開戰';
+          document.getElementById('room-lock-banner').textContent = '';
           document.getElementById('room-word').textContent = '房號 #' + data.code;
           document.getElementById('room-status').textContent = data.guest ? '對手已進房！房主可按開始對戰' : '等待對手輸入房號加入...';
           document.getElementById('room-options').innerHTML = '';
+          updateTimerUI('room-timer-bar', 'room-timer-text', QUIZ_TIME_LIMIT_MS);
           return;
         }
 
         if (data.status === 'finished' || idx >= questions.length) {
-          clearInterval(roomSession.roundTimer);
+          clearInterval(state.roomTimer);
           const hs = (data.host && data.host.score) || 0;
           const gs = (data.guest && data.guest.score) || 0;
-          const winner = hs === gs ? '平手！' : (hs > gs ? (data.host.name + ' 勝出！') : ((data.guest && data.guest.name) || '挑戰者') + ' 勝出！');
+          const winner = hs === gs ? '平手！' : (hs > gs ? ((data.host && data.host.name) || '房主') + ' 勝出！' : ((data.guest && data.guest.name) || '挑戰者') + ' 勝出！');
           document.getElementById('room-round-text').textContent = '對戰結束';
+          document.getElementById('room-lock-banner').textContent = '';
           document.getElementById('room-word').textContent = winner;
           document.getElementById('room-status').textContent = '最終比數 ' + hs + ' : ' + gs;
           document.getElementById('room-options').innerHTML = '';
@@ -1410,6 +1388,7 @@
 
         if (roomSession.submittedRound !== idx) {
           roomSession.submittedRound = idx;
+          roomSession.advancingRound = -1;
           speak(q.word, false);
         }
 
@@ -1437,39 +1416,24 @@
           return '<button onclick="window.submitOnlineAnswer(\'' + opt.id + '\')" ' + (disabled ? 'disabled' : '') + ' class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm sm:text-base font-bold text-slate-100 transition text-left disabled:opacity-40">' + opt.meaning + '</button>';
         }).join('');
 
-        clearInterval(roomSession.roundTimer);
-        roomSession.roundTimer = setInterval(function () {
-          const elapsed = Date.now() - (data.roundStartedAt || Date.now());
+        clearInterval(state.roomTimer);
+        state.roomTimer = setInterval(function () {
+          const latest = roomSession.roomData || data;
+          const elapsed = Date.now() - (latest.roundStartedAt || Date.now());
           const left = Math.max(0, QUIZ_TIME_LIMIT_MS - elapsed);
           updateTimerUI('room-timer-bar', 'room-timer-text', left);
 
-          const lockNow = (roomSession.roomData && roomSession.roomData.locks && roomSession.roomData.locks[myRole]) || 0;
+          const lockNow = (latest.locks && latest.locks[myRole]) || 0;
           const banner = document.getElementById('room-lock-banner');
           if (banner) {
             banner.textContent = Date.now() < lockNow ? ('🔒 答錯鎖定 ' + ((lockNow - Date.now()) / 1000).toFixed(1) + 's') : '';
           }
 
-          if (left <= 0 && roomSession.role === 'host' && !data.roundWinner) {
-            clearInterval(roomSession.roundTimer);
-            advanceOnlineRound(data);
+          if (left <= 0 && roomSession.role === 'host' && !latest.roundWinner && latest.status === 'playing') {
+            clearInterval(state.roomTimer);
+            advanceOnlineRound(latest);
           }
         }, 100);
-      }
-
-      async function advanceOnlineRound(data) {
-        const nextIdx = (data.roundIndex || 0) + 1;
-        const total = (data.questions || []).length;
-        if (nextIdx >= total) {
-          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', { status: 'finished' });
-        } else {
-          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', {
-            roundIndex: nextIdx,
-            roundStartedAt: Date.now(),
-            roundWinner: null,
-            hadWrongThisRound: false,
-            locks: { host: 0, guest: 0 }
-          });
-        }
       }
 
       window.submitOnlineAnswer = async function (selectedId) {
@@ -1483,25 +1447,37 @@
         const lockUntil = (data.locks && data.locks[role]) || 0;
         if (Date.now() < lockUntil) return;
 
-        const myName = (data[role] && data[role].name) || role.toUpperCase();
-        const myScore = (data[role] && data[role].score) || 0;
-
-        if (selectedId === q.id) {
-          const newScore = myScore + 100;
-          const patch = { roundWinner: myName };
-          patch[role + '/score'] = newScore;
-          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', patch);
-          showToast('🔥 ' + myName + ' 搶答成功 +100！', 'emerald');
-          if (role === 'host') {
-            setTimeout(function () { pollRoomOnce(roomSession.code).then(function () { if (roomSession.roomData) advanceOnlineRound(roomSession.roomData); }); }, 1200);
+        try {
+          const res = await roomApi({
+            action: 'answer',
+            code: roomSession.code,
+            role: role,
+            playerId: roomSession.playerId,
+            selectedId: selectedId
+          });
+          if (res.room) {
+            roomSession.roomData = res.room;
+            renderOnlineRoom(res.room);
           }
-        } else {
-          const newScore = Math.max(0, myScore - 50);
-          const patch = { hadWrongThisRound: true };
-          patch[role + '/score'] = newScore;
-          patch['locks/' + role] = Date.now() + 1500;
-          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', patch);
-          showToast('❌ 答錯 -50！鎖定 1.5s 換對手撿尾刀！', 'rose');
+          if (res.correct) {
+            const myName = (data[role] && data[role].name) || role.toUpperCase();
+            showToast('🔥 ' + myName + ' 搶答成功 +100！', 'emerald');
+            if (role === 'host') {
+              setTimeout(function () {
+                if (roomSession.roomData && roomSession.code) {
+                  advanceOnlineRound(roomSession.roomData);
+                }
+              }, 1200);
+            }
+          } else {
+            showToast('❌ 答錯 -50！鎖定 1.5s 換對手撿尾刀！', 'rose');
+          }
+        } catch (e) {
+          if (e.status === 423) {
+            showToast('🔒 還在 1.5s 鎖定中，等對手或倒數結束！', 'rose');
+          } else {
+            showToast(e.message || '作答失敗', 'rose');
+          }
         }
       };
 
@@ -1853,7 +1829,7 @@
 
       document.addEventListener('DOMContentLoaded', function () {
         const isNewDay = loadState();
-        loadFirebaseConfig();
+        updateOnlineBadge('ready', '後端代理就緒（/api/rooms）');
         renderHome();
         renderBadges();
         if (isNewDay && state.mistakes.length > 0) {
