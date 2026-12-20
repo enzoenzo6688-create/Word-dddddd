@@ -84,7 +84,6 @@
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
-      <!-- 品牌名稱 -->
       <div class="flex items-center justify-between w-full lg:w-auto gap-3">
         <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.switchTab('home')">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-slate-950 font-black text-base shrink-0">
@@ -100,7 +99,6 @@
         </button>
       </div>
 
-      <!-- 6 個分頁按鈕（支援 RWD 自動換行） -->
       <nav class="flex flex-wrap items-center justify-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 w-full lg:w-auto">
         <button id="tab-home" onclick="window.switchTab('home')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500/20 text-cyan-300 whitespace-nowrap">
           首頁
@@ -123,14 +121,12 @@
         </button>
       </nav>
 
-      <!-- 桌面版模擬隔天按鈕 -->
       <button onclick="window.simulateNextDay()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-bold transition whitespace-nowrap">
         <span>🌅</span> 測試：模擬隔天打開網頁
       </button>
     </div>
   </header>
 
-  <!-- 主要內容區 -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
     <!-- 視圖 1：首頁 Dashboard -->
@@ -166,7 +162,6 @@
         </div>
       </div>
 
-      <!-- 每日 100 單挑戰控制台 -->
       <div id="home-quick-action-card" class="glass rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border border-cyan-500/25 transition-all duration-300">
         <div class="space-y-2 max-w-xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
@@ -188,7 +183,6 @@
         </div>
       </div>
 
-      <!-- Day 1 ~ Day 10 天數選擇器 + 匯入自訂單字 -->
       <div class="glass rounded-3xl p-6 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -290,7 +284,7 @@
       </div>
     </section>
 
-    <!-- 視圖 4：實際 5 秒主動驗收 (從首頁啟動) -->
+    <!-- 視圖 4：實際 5 秒主動驗收 -->
     <section id="view-quiz-active" class="hidden space-y-5 animate-pop">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -329,7 +323,7 @@
       </div>
     </section>
 
-    <!-- 視圖 4.5：⚔️ 線上房間對戰（Firebase Realtime Database） -->
+    <!-- 視圖 4.5：⚔️ 線上房間對戰 -->
     <section id="view-room" class="hidden space-y-5 animate-pop">
       <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-500/25 relative overflow-hidden space-y-5">
         <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/12 rounded-full blur-3xl"></div>
@@ -354,7 +348,6 @@
           </div>
         </div>
 
-        <!-- 開房 / 加入房號控制列 -->
         <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-900/75 border border-slate-800 rounded-2xl p-4">
           <div class="space-y-1.5">
             <label class="text-[11px] font-bold text-slate-400">你的暱稱</label>
@@ -377,7 +370,6 @@
           </div>
         </div>
 
-        <!-- 玩家狀態與計分板 -->
         <div class="relative z-10 grid grid-cols-2 gap-3">
           <div class="rounded-2xl bg-slate-900/80 border border-emerald-500/30 p-4 flex items-center justify-between">
             <div>
@@ -401,7 +393,6 @@
           </div>
         </div>
 
-        <!-- 線上對戰題目區 -->
         <div class="relative z-10 rounded-3xl bg-slate-950/80 border border-cyan-500/25 p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <span id="room-round-text" class="text-slate-400">回合 0 / 10</span>
@@ -449,7 +440,6 @@
         </div>
       </div>
 
-      <!-- 錯題本複習面板 -->
       <div id="wrong-review-panel" class="hidden glass rounded-3xl p-6 sm:p-8 space-y-5 border border-rose-500/30">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <span class="text-sm font-black text-rose-300">🔥 錯題本複習中</span>
@@ -522,7 +512,7 @@
 
   </main>
 
-  <!-- 隔天自動跳出：昨日錯題緊急驗收全螢幕 Modal -->
+  <!-- 隔天自動跳出 Modal -->
   <div id="urgent-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-6 sm:p-8 max-w-xl w-full space-y-5 border border-rose-500/40 animate-pop">
       <div class="flex items-start justify-between gap-3">
@@ -1152,12 +1142,12 @@
         if (w) speak(w.word, true);
       };
 
-      /* 🌐 線上房間對戰（Firebase Realtime Database REST + SSE 即時同步） */
+      /* 🌐 線上房間對戰 */
       const FB_STORAGE_KEY = 'zhongzhong_fb_config_v1';
       let fbConfig = { dbUrl: '', authQuery: '' };
       let roomSession = {
         code: '',
-        role: null, // 'host' | 'guest'
+        role: null,
         playerId: 'p_' + Math.random().toString(36).slice(2, 9),
         sse: null,
         pollTimer: null,
@@ -1444,7 +1434,7 @@
         const optsEl = document.getElementById('room-options');
         optsEl.innerHTML = (q.options || []).map(function (opt) {
           const disabled = Boolean(data.roundWinner) || isLocked;
-          return '<button onclick="window.submitOnlineAnswer('' + opt.id + '')" ' + (disabled ? 'disabled' : '') + ' class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm sm:text-base font-bold text-slate-100 transition text-left disabled:opacity-40">' + opt.meaning + '</button>';
+          return '<button onclick="window.submitOnlineAnswer(\'' + opt.id + '\')" ' + (disabled ? 'disabled' : '') + ' class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm sm:text-base font-bold text-slate-100 transition text-left disabled:opacity-40">' + opt.meaning + '</button>';
         }).join('');
 
         clearInterval(roomSession.roundTimer);
@@ -1515,7 +1505,7 @@
         }
       };
 
-            /* 錯題本與獨立複習 */
+      /* 錯題本與獨立複習 */
       function renderWrongList() {
         updateCounters();
         const container = document.getElementById('wrong-list-container');
@@ -1659,7 +1649,7 @@
         if (w) speak(w.word, true);
       };
 
-      /* 🏅 勳章頁面（25 枚 + 分類篩選） */
+      /* 🏅 勳章頁面 */
       window.setBadgeCategory = function (cat) {
         state.activeBadgeCategory = cat;
         renderBadges();
