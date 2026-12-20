@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仲仲的單字挑戰</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="仲仲單字" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #020617;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.10) 0%, transparent 45%);
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge-unlocked {
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.18), 0 18px 40px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(80, 7, 36, 0.25));
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45), 0 20px 50px rgba(0, 0, 0, 0.45);
+        border-color: rgba(34, 211, 238, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(34, 211, 238, 0), 0 20px 50px rgba(6, 182, 212, 0.28);
+        border-color: rgba(52, 211, 153, 0.9);
+      }
+    }
+    .cta-highlight {
+      animation: ctaPulse 1.5s ease-in-out 2;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.35s ease-in-out;
+    }
+
+    .timer-bar {
+      transition: width 0.08s linear, background-color 0.2s ease;
+    }
+    .vs-flip {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <!-- 品牌名稱 -->
+      <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.switchTab('home')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-slate-950 font-black text-base shrink-0">
+            仲
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-black tracking-tight leading-none text-white">仲仲的單字挑戰</h1>
+            <p class="text-[11px] text-cyan-400/90 mt-0.5 font-medium">學測 1000 單字 × 5 秒極速驗收</p>
+          </div>
+        </div>
+        <button onclick="window.simulateNextDay()" class="lg:hidden px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold transition whitespace-nowrap">
+          模擬隔天
+        </button>
+      </div>
+
+      <!-- 6 個分頁按鈕（支援 RWD 自動換行） -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 w-full lg:w-auto">
+        <button id="tab-home" onclick="window.switchTab('home')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500/20 text-cyan-300 whitespace-nowrap">
+          首頁
+        </button>
+        <button id="tab-study" onclick="window.switchTab('study')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          學習模式
+        </button>
+        <button id="tab-quiz-info" onclick="window.switchTab('quiz-info')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          主動驗收
+        </button>
+        <button id="tab-room" onclick="window.switchTab('room')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          ⚔️ 房間對戰
+        </button>
+        <button id="tab-wrong" onclick="window.switchTab('wrong')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5 whitespace-nowrap">
+          <span>錯題本</span>
+          <span id="nav-wrong-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-300 border border-rose-500/35">0</span>
+        </button>
+        <button id="tab-badges" onclick="window.switchTab('badges')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-amber-300/90 hover:text-amber-200 flex items-center gap-1 whitespace-nowrap">
+          <span>🏅 勳章</span>
+        </button>
+      </nav>
+
+      <!-- 桌面版模擬隔天按鈕 -->
+      <button onclick="window.simulateNextDay()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-bold transition whitespace-nowrap">
+        <span>🌅</span> 測試：模擬隔天打開網頁
+      </button>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- 視圖 1：首頁 Dashboard -->
+    <section id="view-home" class="space-y-6 animate-pop">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400 font-medium">目前進度</p>
+          <div class="flex items-baseline gap-1.5 mt-1.5">
+            <span id="home-day-label" class="text-2xl sm:text-3xl font-black text-cyan-400">Day 1</span>
+            <span class="text-xs text-slate-500">/ 10</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400 font-medium">字庫總量</p>
+          <div class="flex items-baseline gap-1.5 mt-1.5">
+            <span id="home-total-words" class="text-2xl sm:text-3xl font-black text-emerald-400">24</span>
+            <span class="text-xs text-slate-500">個單字</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400 font-medium">待清零錯題</p>
+          <div class="flex items-baseline gap-1.5 mt-1.5">
+            <span id="home-wrong-count" class="text-2xl sm:text-3xl font-black text-rose-400">0</span>
+            <span class="text-xs text-slate-500">個單字</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400 font-medium">今日答對題數</p>
+          <div class="flex items-baseline gap-1.5 mt-1.5">
+            <span id="home-correct-today" class="text-2xl sm:text-3xl font-black text-amber-400">0</span>
+            <span class="text-xs text-slate-500">題</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 每日 100 單挑戰控制台 -->
+      <div id="home-quick-action-card" class="glass rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border border-cyan-500/25 transition-all duration-300">
+        <div class="space-y-2 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
+            <span>🔥</span> 每日 100 單挑戰控制台
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">準備好挑戰今天的主動驗收了嗎？</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            每題限時 <span class="text-cyan-300 font-bold">5.0 秒</span>，想超過五秒或答錯會自動丟進錯題本，並在隔天一打開網頁時強制跳出來叫你選！
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
+          <button onclick="window.startActiveQuizFromHome()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-cyan-500/25 transition hover:scale-[1.02] flex items-center justify-center gap-2">
+            <span>⚡</span> 開始每日主動驗收 (5秒倒數)
+          </button>
+          <button onclick="window.switchTab('study')" class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-sm transition flex items-center justify-center gap-2">
+            <span>📖</span> 進入學習模式
+          </button>
+        </div>
+      </div>
+
+      <!-- Day 1 ~ Day 10 天數選擇器 + 匯入自訂單字 -->
+      <div class="glass rounded-3xl p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white">📅 選擇挑戰天數 (Day 1 ～ Day 10)</h3>
+            <p class="text-xs text-slate-400 mt-0.5">點選天數即可切換學習與驗收範圍，累計已學單字可解鎖「🏅 勳章」。</p>
+          </div>
+          <button onclick="window.openImportModal()" class="px-4 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-indigo-300 text-xs font-bold transition flex items-center gap-1.5">
+            <span>📥</span> 匯入自訂單字 (CSV/文字)
+          </button>
+        </div>
+        <div id="day-selector-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 視圖 2：學習模式 -->
+    <section id="view-study" class="hidden space-y-5 animate-pop">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-white">📖 學習模式 — <span id="study-day-title" class="text-cyan-400">Day 1</span></h2>
+          <p class="text-xs text-slate-400 mt-0.5">點擊「標記已學習 / 下一個」可累計已學單字數，滿 100 字解鎖濕潤大飛吻勳章！</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-800 text-slate-300">
+            進度：<span id="study-progress" class="text-cyan-400">1 / 1</span>
+          </span>
+          <span class="bg-pink-500/15 px-3 py-2 rounded-xl border border-pink-500/30 text-pink-300">
+            已學：<span id="study-learned-total">0</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-10 min-h-[360px] flex flex-col justify-between relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div id="study-card-body" class="relative z-10 flex-1 flex flex-col justify-center text-center space-y-3"></div>
+        <div class="relative z-10 pt-6 mt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="window.prevStudyCard()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold transition">
+            ← 上一個
+          </button>
+          <button onclick="window.speakCurrentStudyWord()" class="px-5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-sm font-bold transition flex items-center gap-2">
+            🔊 播放發音
+          </button>
+          <button onclick="window.toggleStudyFlip()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold transition">
+            🔄 翻面顯示/隱藏中文
+          </button>
+          <button onclick="window.markLearnedAndNext()" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-sm font-bold transition">
+            標記已學習 / 下一個 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 3：主動驗收規則說明卡 -->
+    <section id="view-quiz-info" class="hidden space-y-5 animate-pop">
+      <div class="glass rounded-3xl p-6 sm:p-10 border border-cyan-500/25 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl"></div>
+        <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-slate-800/80 pb-5">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/35 flex items-center justify-center text-2xl">
+              ⚡
+            </div>
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[11px] font-bold">
+                主動驗收規則說明卡
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black text-white">請先從首頁啟動「每日 100 單主動驗收」</h2>
+              <p class="text-xs sm:text-sm text-slate-400">
+                直接點選上方「主動驗收」分頁不會憑空開題，點擊下方按鈕會帶你回到首頁並高亮挑戰控制台。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1">
+              <div class="text-xs font-extrabold text-cyan-300">⏱️ 5.0 秒極速倒數</div>
+              <p class="text-xs text-slate-300 leading-relaxed">看到英文單字與發音後需在 5.0 秒內選出中文意思，倒數條會從翠綠 → 琥珀黃 → 警戒紅。</p>
+            </div>
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1">
+              <div class="text-xs font-extrabold text-rose-300">📕 超時/答錯自動入錯題本</div>
+              <p class="text-xs text-slate-300 leading-relaxed">思考超過 5.0 秒或選錯會震動提示並自動收錄至錯題本，可隨時在「錯題本複習」重測。</p>
+            </div>
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1">
+              <div class="text-xs font-extrabold text-emerald-300">🎉 答對隨機讚美語錄</div>
+              <p class="text-xs text-slate-300 leading-relaxed">答對會隨機跳出「Kobe!」「好強喔仲仲好愛🫶🏻」「6767676767676767」等專屬誇獎語。</p>
+            </div>
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1">
+              <div class="text-xs font-extrabold text-amber-300">🚨 隔天自動驗收</div>
+              <p class="text-xs text-slate-300 leading-relaxed">跨日再次打開網頁時，若錯題本還有字會強制跳出緊急驗收彈窗叫你選。</p>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">小提醒：答對與清空錯題都能解鎖「🏅 勳章」的惡搞獎勵！</span>
+            <button onclick="window.goHomeAndHighlightQuizAction()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-cyan-500/25 transition hover:scale-[1.01] flex items-center justify-center gap-2">
+              <span>回到首頁開始主動驗收</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 4：實際 5 秒主動驗收 (從首頁啟動) -->
+    <section id="view-quiz-active" class="hidden space-y-5 animate-pop">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="window.exitActiveQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition">
+            ← 返回首頁
+          </button>
+          <span class="text-sm font-black text-white">⚡ 主動驗收中（<span id="quiz-day-label" class="text-cyan-400">Day 1</span>）</span>
+        </div>
+        <div class="text-xs font-bold text-slate-300 bg-slate-900/80 px-3.5 py-2 rounded-xl border border-slate-800">
+          題目：<span id="quiz-progress" class="text-emerald-400">1 / 1</span>
+        </div>
+      </div>
+
+      <div id="quiz-panel" class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-400">剩餘作答時間（超過 5.0 秒自動加入錯題本）</span>
+            <span id="quiz-timer-text" class="text-emerald-400 font-mono text-sm">5.0s</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+            <div id="quiz-timer-bar" class="timer-bar h-full w-full bg-emerald-400 rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 sm:p-8 text-center space-y-2.5">
+          <div id="quiz-pos" class="inline-flex px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold">v.</div>
+          <h2 id="quiz-word" class="text-3xl sm:text-5xl font-black text-white tracking-tight">word</h2>
+          <div class="flex items-center justify-center gap-3 text-slate-400">
+            <span id="quiz-ipa" class="font-mono text-sm">/wɜːrd/</span>
+            <button onclick="window.speakQuizWord()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-bold transition">🔊 發音</button>
+          </div>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="quiz-feedback" class="min-h-[32px] text-center text-sm sm:text-base font-bold"></div>
+      </div>
+    </section>
+
+    <!-- 視圖 4.5：⚔️ 線上房間對戰（Firebase Realtime Database） -->
+    <section id="view-room" class="hidden space-y-5 animate-pop">
+      <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-500/25 relative overflow-hidden space-y-5">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/12 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[11px] font-bold">
+              🌐 跨裝置線上房間對戰（Realtime DB 即時同步）
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-2">房間對戰：開房 / 加入房號 PK</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              不用同機！房主建立 6 碼房號分享給對手，兩邊同步出題、即時算分；答對 +100，答錯 -50 並鎖定 1.5s 讓對手撿尾刀。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="window.toggleFirebaseConfigModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-bold transition">
+              ⚙️ Firebase 設定
+            </button>
+            <span id="online-conn-badge" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold">
+              未連線（需填 DB URL）
+            </span>
+          </div>
+        </div>
+
+        <!-- 開房 / 加入房號控制列 -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-900/75 border border-slate-800 rounded-2xl p-4">
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-bold text-slate-400">你的暱稱</label>
+            <input id="room-nickname" type="text" value="仲仲" maxlength="12" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-bold" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-bold text-slate-400">6 碼房號（開房會自動產生）</label>
+            <div class="flex gap-2">
+              <input id="room-code-input" type="text" placeholder="例如 839204" maxlength="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-cyan-300 font-mono font-black tracking-widest uppercase" />
+              <button onclick="window.copyRoomCode()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 shrink-0">複製</button>
+            </div>
+          </div>
+          <div class="flex items-end gap-2">
+            <button onclick="window.createOnlineRoom()" class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition">
+              ➕ 建立房間
+            </button>
+            <button onclick="window.joinOnlineRoom()" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/50 text-indigo-200 text-xs sm:text-sm font-black transition">
+              🚪 加入房間
+            </button>
+          </div>
+        </div>
+
+        <!-- 玩家狀態與計分板 -->
+        <div class="relative z-10 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-slate-900/80 border border-emerald-500/30 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-emerald-300 font-bold">房主 (Host)</div>
+              <div id="room-host-name" class="text-base font-black text-white mt-0.5">等待中...</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">分數</div>
+              <div id="room-host-score" class="text-2xl font-black text-emerald-400">0</div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-amber-500/30 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-amber-300 font-bold">挑戰者 (Guest)</div>
+              <div id="room-guest-name" class="text-base font-black text-white mt-0.5">等待加入...</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">分數</div>
+              <div id="room-guest-score" class="text-2xl font-black text-amber-400">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 線上對戰題目區 -->
+        <div class="relative z-10 rounded-3xl bg-slate-950/80 border border-cyan-500/25 p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span id="room-round-text" class="text-slate-400">回合 0 / 10</span>
+            <span id="room-lock-banner" class="text-rose-400"></span>
+            <span id="room-timer-text" class="text-emerald-400 font-mono text-sm">5.0s</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="room-timer-bar" class="timer-bar h-full w-full bg-emerald-400 rounded-full"></div>
+          </div>
+
+          <div class="text-center space-y-1.5 py-2">
+            <div id="room-pos" class="inline-flex px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold">ONLINE PK</div>
+            <div id="room-word" class="text-3xl sm:text-5xl font-black text-white tracking-tight">建立或加入房號開始</div>
+            <div id="room-status" class="text-xs sm:text-sm font-bold text-cyan-300 min-h-[20px]">兩人都進房後，由房主按下「開始對戰」</div>
+          </div>
+
+          <div id="room-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="window.leaveOnlineRoom()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition">
+              離開房間
+            </button>
+            <button id="room-start-btn" onclick="window.hostStartOnlineBattle()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition disabled:opacity-40">
+              ▶️ 房主開始對戰 (10 題)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 5：錯題本與獨立「錯題本複習」 -->
+    <section id="view-wrong" class="hidden space-y-5 animate-pop">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-white">📕 仲仲的錯題本</h2>
+          <p class="text-xs text-slate-400 mt-0.5">思考超過 5.0 秒或答錯的單字都會自動收錄在這裡。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.startWrongReview()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 text-xs sm:text-sm font-black shadow-lg shadow-rose-500/20 transition">
+            🔥 開始錯題本複習 (5秒倒數)
+          </button>
+          <button onclick="window.clearAllMistakes()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition">
+            清空錯題本
+          </button>
+        </div>
+      </div>
+
+      <!-- 錯題本複習面板 -->
+      <div id="wrong-review-panel" class="hidden glass rounded-3xl p-6 sm:p-8 space-y-5 border border-rose-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm font-black text-rose-300">🔥 錯題本複習中</span>
+          <div class="flex items-center gap-3">
+            <span id="wr-progress" class="text-xs font-bold text-slate-300">1 / 1</span>
+            <button onclick="window.exitWrongReview()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">結束複習</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-400">5.0 秒倒數</span>
+            <span id="wr-timer-text" class="text-emerald-400 font-mono text-sm">5.0s</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+            <div id="wr-timer-bar" class="timer-bar h-full w-full bg-emerald-400 rounded-full"></div>
+          </div>
+        </div>
+        <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-6 text-center space-y-2">
+          <div id="wr-pos" class="inline-flex px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 text-xs font-bold"></div>
+          <h3 id="wr-word" class="text-3xl sm:text-4xl font-black text-white"></h3>
+          <button onclick="window.speakWrongReviewWord()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-bold transition">🔊 發音</button>
+        </div>
+        <div id="wr-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="wr-feedback" class="min-h-[28px] text-center text-sm font-bold"></div>
+        <div id="wr-post-actions" class="hidden flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="window.removeCurrentWrongAndNext()" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition">
+            ✅ 已經熟了，移出錯題本並下一題
+          </button>
+          <button onclick="window.keepCurrentWrongAndNext()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition">
+            保留在錯題本，下一題 →
+          </button>
+        </div>
+      </div>
+
+      <div id="wrong-list-container" class="glass rounded-3xl p-5 sm:p-6 divide-y divide-slate-800/80"></div>
+    </section>
+
+    <!-- 視圖 6：🏅 勳章陳列館（共 25 枚） -->
+    <section id="view-badges" class="hidden space-y-6 animate-pop">
+      <div class="glass rounded-3xl p-6 sm:p-8 border border-pink-500/25 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-pink-500/15 rounded-full blur-3xl"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-500/15 border border-pink-500/35 text-pink-300 text-[11px] font-bold">
+              🏅 仲仲的噁心惡搞勳章陳列館
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-2">解鎖越多，仲仲就越黏你 😘</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">進度自動連動你的學習紀錄、答對題數與錯題本清零狀態。</p>
+          </div>
+          <button onclick="window.unlockAllBadgesPreview()" class="px-4 py-2.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/40 text-pink-200 text-xs font-bold transition whitespace-nowrap shrink-0">
+            ✨ 測試：解鎖所有勳章預覽
+          </button>
+        </div>
+
+        <div class="relative z-10 mt-6 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-300">總解鎖進度</span>
+            <span id="badges-progress-text" class="text-pink-300">已解鎖 0 / 25</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+            <div id="badges-progress-bar" class="h-full bg-gradient-to-r from-pink-500 via-amber-400 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="badge-category-filters" class="relative z-10 mt-5 flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div id="badges-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- 隔天自動跳出：昨日錯題緊急驗收全螢幕 Modal -->
+  <div id="urgent-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 sm:p-8 max-w-xl w-full space-y-5 border border-rose-500/40 animate-pop">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-black">
+            🚨 跨日強制抽考
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black text-white mt-2">昨日錯題緊急驗收！</h2>
+          <p class="text-xs text-slate-400 mt-1">昨晚忘記或超時的單字，現在立刻 5 秒內選出來！</p>
+        </div>
+        <button onclick="window.closeUrgentModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs font-bold transition">
+          稍後
+        </button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-slate-400">剩餘題數：<span id="um-remaining" class="text-rose-300">0</span></span>
+          <span id="um-timer-text" class="text-emerald-400 font-mono text-sm">5.0s</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+          <div id="um-timer-bar" class="timer-bar h-full w-full bg-emerald-400 rounded-full"></div>
+        </div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center space-y-1.5">
+        <span id="um-pos" class="text-xs font-bold text-cyan-400"></span>
+        <div id="um-word" class="text-3xl sm:text-4xl font-black text-white"></div>
+        <button onclick="window.speakModalWord()" class="mt-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-bold transition">🔊 發音</button>
+      </div>
+      <div id="um-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      <div id="um-feedback" class="min-h-[28px] text-center text-sm font-bold"></div>
+    </div>
+  </div>
+
+  <!-- 匯入自訂單字 Modal -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-4 border border-indigo-500/35 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-white">📥 匯入自訂單字 (CSV / 純文字)</h3>
+        <button onclick="window.closeImportModal()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        每行一個單字，格式為：<code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">英文,詞性,中文解釋,例句</code>（詞性與例句可省略）。
+      </p>
+      <textarea id="import-textarea" rows="6" placeholder="inevitable,adj.,不可避免的,Change is an inevitable part of life.&#10;resilient,adj.,有韌性的,She is resilient under pressure." class="w-full p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white font-mono"></textarea>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="window.closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">取消</button>
+        <button onclick="window.handleImportWords()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-slate-950 text-xs font-black">確認匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Realtime Database 設定 Modal -->
+  <div id="firebase-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-4 border border-cyan-500/35 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-white">⚙️ 連線 Firebase Realtime Database</h3>
+        <button onclick="window.toggleFirebaseConfigModal()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        填入你的 Firebase Realtime Database URL（例如 <code class="text-cyan-300">https://xxx-default-rtdb.firebaseio.com</code>）。若資料庫規則為測試模式，即可直接跨手機開房對戰；設定會存在本機瀏覽器。
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="text-[11px] font-bold text-slate-300">Database URL（必填）</label>
+          <input id="fb-db-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white font-mono" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-300">Web API Key / Auth Secret（選填，若規則需要）</label>
+          <input id="fb-auth-query" type="text" placeholder="留空即可（測試規則）" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white font-mono" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="window.toggleFirebaseConfigModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">取消</button>
+        <button onclick="window.saveFirebaseConfig()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 text-xs font-black">儲存並測試連線</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部浮動 Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-6 py-3 rounded-full bg-slate-900/95 border border-cyan-400/50 text-white text-sm sm:text-base font-black shadow-2xl opacity-0 pointer-events-none transition-all duration-250 max-w-[92vw] text-center"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PRAISE_MESSAGES = [
+        'Kobe!',
+        '好強喔仲仲好愛🫶🏻',
+        '這麼強是不是學測要頂標？',
+        '不是吧～班排五實力這麼屌的',
+        '6767676767676767'
+      ];
+      let lastPraiseIndex = -1;
+
+      function pickPraiseMessage() {
+        let idx = Math.floor(Math.random() * PRAISE_MESSAGES.length);
+        if (PRAISE_MESSAGES.length > 1 && idx === lastPraiseIndex) {
+          idx = (idx + 1) % PRAISE_MESSAGES.length;
+        }
+        lastPraiseIndex = idx;
+        return PRAISE_MESSAGES[idx];
+      }
+
+      const BADGE_CATEGORIES = ['全部', '進度里程碑', '連勝與神速', '錯題與復活', '特殊彩蛋'];
+
+      const BADGE_DEFS = [
+        { id: 'kiss_100', category: '進度里程碑', icon: '💋', title: '仲仲的濕潤大飛吻一個啾咪', condition: '學完 100 個單字', check: function (s) { return s.learnedCount >= 100 || s.previewUnlockAll; } },
+        { id: 'whisper_streak', category: '連勝與神速', icon: '🔥', title: '仲仲在你耳邊輕喘：好棒喔寶貝～', condition: '首次答對 / 連對 5 題', check: function (s) { return s.totalCorrect >= 1 || s.maxStreak >= 5 || s.previewUnlockAll; } },
+        { id: 'saliva_comfort', category: '錯題與復活', icon: '📖', title: '仲仲貼貼安慰：笨笨沒關係，我用口水幫你擦乾眼淚', condition: '錯題本累積達 5 題', check: function (s) { return s.maxMistakesEver >= 5 || s.mistakes.length >= 5 || s.previewUnlockAll; } },
+        { id: 'baby_oil_clear', category: '錯題與復活', icon: '🧹', title: '仲仲全身塗滿嬰兒油滑過來蹭蹭你', condition: '清空錯題本', check: function (s) { return s.clearedMistakes || s.previewUnlockAll; } },
+        { id: 'ultimate_1000', category: '進度里程碑', icon: '👑', title: '仲仲的終極黏踢踢舌吻十連發＋一輩子纏著你', condition: '完成全部 1000 單字挑戰', check: function (s) { return s.learnedCount >= 1000 || s.previewUnlockAll; } },
+        { id: 'words_200', category: '進度里程碑', icon: '🫧', title: '仲仲吹了一顆沾滿口水的愛心泡泡送給你', condition: '學完 200 個單字', check: function (s) { return s.learnedCount >= 200 || s.previewUnlockAll; } },
+        { id: 'words_300', category: '進度里程碑', icon: '🥵', title: '仲仲咬下唇盯著你看：你怎麼這麼會背啦', condition: '學完 300 個單字', check: function (s) { return s.learnedCount >= 300 || s.previewUnlockAll; } },
+        { id: 'words_500', category: '進度里程碑', icon: '🫦', title: '仲仲在你脖子旁邊吹一口溫熱的氣說：一半了喔', condition: '學完 500 個單字', check: function (s) { return s.learnedCount >= 500 || s.previewUnlockAll; } },
+        { id: 'words_700', category: '進度里程碑', icon: '🫶🏻', title: '仲仲雙手捧著你的臉深情對看三分鐘不眨眼', condition: '學完 700 個單字', check: function (s) { return s.learnedCount >= 700 || s.previewUnlockAll; } },
+        { id: 'streak_3', category: '連勝與神速', icon: '💦', title: '仲仲用剛擦完汗的毛巾輕輕幫你拍拍臉', condition: '連對 3 題', check: function (s) { return s.maxStreak >= 3 || s.previewUnlockAll; } },
+        { id: 'streak_10', category: '連勝與神速', icon: '🤤', title: '仲仲直接撲到你背上當無尾熊黏整天', condition: '連對 10 題', check: function (s) { return s.maxStreak >= 10 || s.previewUnlockAll; } },
+        { id: 'streak_20', category: '連勝與神速', icon: '🫠', title: '仲仲跪在旁邊幫你搧風兼餵葡萄吃', condition: '連對 20 題', check: function (s) { return s.maxStreak >= 20 || s.previewUnlockAll; } },
+        { id: 'fast_2s', category: '連勝與神速', icon: '⚡', title: '仲仲尖叫：手速這麼快是要電死誰啦～', condition: '2 秒內秒殺一題', check: function (s) { return s.fastAnswerCount >= 1 || s.previewUnlockAll; } },
+        { id: 'fast_2s_5', category: '連勝與神速', icon: '🚀', title: '仲仲抱住你大腿喊：以後我的人生都交給你了', condition: '累計 5 次 2 秒內秒殺', check: function (s) { return s.fastAnswerCount >= 5 || s.previewUnlockAll; } },
+        { id: 'speak_5', category: '特殊彩蛋', icon: '🎧', title: '仲仲貼著你的耳機跟你同步呼吸唸單字', condition: '發音狂魔：點擊發音 5 次', check: function (s) { return s.speakCount >= 5 || s.previewUnlockAll; } },
+        { id: 'timeout_1', category: '錯題與復活', icon: '🐢', title: '仲仲彈你額頭一下：發呆在想我喔？', condition: '超時 (>5s) 1 次', check: function (s) { return s.timeoutCount >= 1 || s.previewUnlockAll; } },
+        { id: 'timeout_5', category: '錯題與復活', icon: '🥺', title: '仲仲把你鎖在小房間陪他背單字直到天亮', condition: '超時 (>5s) 5 次', check: function (s) { return s.timeoutCount >= 5 || s.previewUnlockAll; } },
+        { id: 'mistake_10', category: '錯題與復活', icon: '🩹', title: '仲仲含淚幫你貼滿全身的可愛 OK 繃', condition: '錯題本累積達 10 題', check: function (s) { return s.maxMistakesEver >= 10 || s.mistakes.length >= 10 || s.previewUnlockAll; } },
+        { id: 'mistake_20', category: '錯題與復活', icon: '🛁', title: '仲仲放好熱水澡等你進來一起背單字', condition: '錯題本累積達 20 題', check: function (s) { return s.maxMistakesEver >= 20 || s.mistakes.length >= 20 || s.previewUnlockAll; } },
+        { id: 'login_3', category: '進度里程碑', icon: '🧴', title: '仲仲幫你擠好凡士林準備深情護手按摩', condition: '連續登入 3 天', check: function (s) { return s.loginStreak >= 3 || s.previewUnlockAll; } },
+        { id: 'midnight', category: '特殊彩蛋', icon: '🌙', title: '仲仲鑽進你的被窩跟你蓋同一條棉被', condition: '深夜學習 (23:00-05:00)', check: function (s) { return s.visitedMidnight || s.previewUnlockAll; } },
+        { id: 'sim_next_day', category: '特殊彩蛋', icon: '💘', title: '仲仲直接從螢幕裡爬出來給你一個大熊抱', condition: '點擊「模擬隔天打開網頁」', check: function (s) { return s.clickedSimNextDay || s.previewUnlockAll; } },
+        { id: 'import_custom', category: '特殊彩蛋', icon: '🍌', title: '仲仲露出壞笑：喜歡自己加料喔，我很可以', condition: '匯入自訂單字成功', check: function (s) { return s.hasImported || s.previewUnlockAll; } },
+        { id: 'tab_switch_10', category: '特殊彩蛋', icon: '🪞', title: '仲仲問你：狂切分頁是不是偷偷在找我？', condition: '切換分頁 10 次', check: function (s) { return s.tabSwitchCount >= 10 || s.previewUnlockAll; } },
+        { id: 'foil_ring_10', category: '特殊彩蛋', icon: '💍', title: '仲仲單膝下跪掏出鋁箔紙戒指：嫁給我好不好', condition: '解鎖任意 10 枚勳章', check: function (s) {
+          if (s.previewUnlockAll) return true;
+          var count = BADGE_DEFS.filter(function (b) { return b.id !== 'foil_ring_10' && b.check(s); }).length;
+          return count >= 10;
+        } }
+      ];
+
+      const DEFAULT_WORDS = [
+        { id: 'g1', word: 'abandon', pos: 'v.', ipa: '/əˈbæn.dən/', meaning: '放棄；拋棄', collocation: 'abandon a plan', example: 'They had to abandon their plan due to the storm.' },
+        { id: 'g2', word: 'reluctant', pos: 'adj.', ipa: '/rɪˈlʌk.tənt/', meaning: '不情願的；勉強的', collocation: 'be reluctant to do sth', example: 'She was reluctant to admit her mistake.' },
+        { id: 'g3', word: 'significant', pos: 'adj.', ipa: '/sɪɡˈnɪf.ɪ.kənt/', meaning: '重大的；顯著的', collocation: 'a significant impact', example: 'Regular exercise has a significant impact on health.' },
+        { id: 'g4', word: 'compromise', pos: 'v./n.', ipa: '/ˈkɒm.prə.maɪz/', meaning: '妥協；折衷方案', collocation: 'reach a compromise', example: 'Both sides finally reached a compromise.' },
+        { id: 'g5', word: 'negotiate', pos: 'v.', ipa: '/nɪˈɡəʊ.ʃi.eɪt/', meaning: '談判；協商', collocation: 'negotiate a deal', example: 'They are trying to negotiate a new trade deal.' },
+        { id: 'g6', word: 'preserve', pos: 'v.', ipa: '/prɪˈzɜːv/', meaning: '保存；保護；維護', collocation: 'preserve culture', example: 'We must preserve traditional customs for future generations.' },
+        { id: 'g7', word: 'efficient', pos: 'adj.', ipa: '/ɪˈfɪʃ.ənt/', meaning: '有效率的', collocation: 'an efficient way', example: 'Active recall is an efficient way to learn vocabulary.' },
+        { id: 'g8', word: 'controversial', pos: 'adj.', ipa: '/ˌkɒn.trəˈvɜː.ʃəl/', meaning: '有爭議的', collocation: 'a controversial issue', example: 'The new policy has become a controversial issue.' },
+        { id: 'g9', word: 'elaborate', pos: 'v.', ipa: '/ɪˈlæb.ə.reɪt/', meaning: '詳細說明；闡述', collocation: 'elaborate on', example: 'Could you elaborate on your proposal?' },
+        { id: 'g10', word: 'vulnerable', pos: 'adj.', ipa: '/ˈvʌl.nər.ə.bəl/', meaning: '脆弱的；易受傷害的', collocation: 'be vulnerable to', example: 'Young children are vulnerable to seasonal flu.' },
+        { id: 'g11', word: 'demonstrate', pos: 'v.', ipa: '/ˈdem.ən.streɪt/', meaning: '證明；示範；展現', collocation: 'clearly demonstrate', example: 'The experiment clearly demonstrated how the drug works.' },
+        { id: 'g12', word: 'consume', pos: 'v.', ipa: '/kənˈsjuːm/', meaning: '消耗；吃喝；消費', collocation: 'consume energy', example: 'Air conditioners consume a lot of electricity.' },
+        { id: 'g13', word: 'contribute', pos: 'v.', ipa: '/kənˈtrɪb.juːt/', meaning: '貢獻；促成', collocation: 'contribute to', example: 'Good sleep contributes to better memory.' },
+        { id: 'g14', word: 'distinguish', pos: 'v.', ipa: '/dɪˈstɪŋ.ɡwɪʃ/', meaning: '區分；辨別', collocation: 'distinguish A from B', example: 'It is hard to distinguish fact from opinion online.' },
+        { id: 'g15', word: 'persuade', pos: 'v.', ipa: '/pəˈsweɪd/', meaning: '說服；勸說', collocation: 'persuade sb to do sth', example: 'He persuaded his parents to let him study abroad.' },
+        { id: 'g16', word: 'crucial', pos: 'adj.', ipa: '/ˈkruː.ʃəl/', meaning: '關鍵的；至關重要的', collocation: 'play a crucial role', example: 'Focus plays a crucial role in exam success.' },
+        { id: 'g17', word: 'adapt', pos: 'v.', ipa: '/əˈdæpt/', meaning: '適應；改編', collocation: 'adapt to', example: 'Students must adapt quickly to new challenges.' },
+        { id: 'g18', word: 'overcome', pos: 'v.', ipa: '/ˌəʊ.vəˈkʌm/', meaning: '克服；戰勝', collocation: 'overcome obstacles', example: 'With effort, you can overcome your fear.' },
+        { id: 'g19', word: 'ambiguous', pos: 'adj.', ipa: '/æmˈbɪɡ.ju.əs/', meaning: '模糊不清的；模稜兩可的', collocation: 'an ambiguous answer', example: 'His answer was somewhat ambiguous.' },
+        { id: 'g20', word: 'inevitable', pos: 'adj.', ipa: '/ɪnˈev.ɪ.tə.bəl/', meaning: '不可避免的', collocation: 'inevitable consequence', example: 'Change is an inevitable part of growing up.' },
+        { id: 'g21', word: 'consequence', pos: 'n.', ipa: '/ˈkɒn.sɪ.kwəns/', meaning: '結果；後果', collocation: 'face the consequences', example: 'Every decision comes with its own consequence.' },
+        { id: 'g22', word: 'substitute', pos: 'n./v.', ipa: '/ˈsʌb.stɪ.tjuːt/', meaning: '替代品；代替', collocation: 'a substitute for', example: 'Honey can be used as a substitute for sugar.' },
+        { id: 'g23', word: 'acquire', pos: 'v.', ipa: '/əˈkwaɪər/', meaning: '獲得；習得', collocation: 'acquire fluency', example: 'She acquired fluency in English through practice.' },
+        { id: 'g24', word: 'maintain', pos: 'v.', ipa: '/meɪnˈteɪn/', meaning: '維持；保持；主張', collocation: 'maintain a balance', example: 'It is important to maintain a balanced diet.' }
+      ];
+
+      const STORAGE_KEY = 'zhongzhong_vocab_challenge_clean_v1';
+      const QUIZ_TIME_LIMIT_MS = 5000;
+
+      const state = {
+        words: [],
+        mistakes: [],
+        selectedDay: 1,
+        lastStudyDate: new Date().toDateString(),
+        loginStreak: 1,
+        correctToday: 0,
+        totalCorrect: 0,
+        currentStreak: 0,
+        maxStreak: 0,
+        learnedCount: 0,
+        fastAnswerCount: 0,
+        timeoutCount: 0,
+        speakCount: 0,
+        tabSwitchCount: 0,
+        hasImported: false,
+        visitedMidnight: false,
+        clickedSimNextDay: false,
+        maxMistakesEver: 0,
+        clearedMistakes: false,
+        previewUnlockAll: false,
+        activeBadgeCategory: '全部',
+        studyIndex: 0,
+        studyShowMeaning: true,
+        quizQueue: [],
+        quizIndex: 0,
+        quizTimer: null,
+        quizTimeLeft: QUIZ_TIME_LIMIT_MS,
+        quizAnswered: false,
+        wrQueue: [],
+        wrIndex: 0,
+        wrTimer: null,
+        wrTimeLeft: QUIZ_TIME_LIMIT_MS,
+        wrAnswered: false,
+        umQueue: [],
+        umTimer: null,
+        umTimeLeft: QUIZ_TIME_LIMIT_MS,
+        umAnswered: false,
+        roomTimer: null,
+        roomLockTimers: { p1: null, p2: null }
+      };
+
+      function loadState() {
+        let isNewDay = false;
+        const nowHour = new Date().getHours();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            state.words = Array.isArray(p.words) && p.words.length ? p.words : DEFAULT_WORDS.slice();
+            state.mistakes = Array.isArray(p.mistakes) ? p.mistakes : [];
+            state.selectedDay = p.selectedDay || 1;
+            state.loginStreak = p.loginStreak || 1;
+            state.correctToday = p.correctToday || 0;
+            state.totalCorrect = p.totalCorrect || 0;
+            state.maxStreak = p.maxStreak || 0;
+            state.learnedCount = p.learnedCount || 0;
+            state.fastAnswerCount = p.fastAnswerCount || 0;
+            state.timeoutCount = p.timeoutCount || 0;
+            state.speakCount = p.speakCount || 0;
+            state.tabSwitchCount = p.tabSwitchCount || 0;
+            state.hasImported = Boolean(p.hasImported);
+            state.visitedMidnight = Boolean(p.visitedMidnight);
+            state.clickedSimNextDay = Boolean(p.clickedSimNextDay);
+            state.maxMistakesEver = p.maxMistakesEver || 0;
+            state.clearedMistakes = Boolean(p.clearedMistakes);
+            state.previewUnlockAll = Boolean(p.previewUnlockAll);
+            const today = new Date().toDateString();
+            if (p.lastStudyDate && p.lastStudyDate !== today) {
+              isNewDay = true;
+              state.correctToday = 0;
+              const yesterday = new Date(Date.now() - 86400000).toDateString();
+              state.loginStreak = p.lastStudyDate === yesterday ? (state.loginStreak + 1) : 1;
+            }
+            state.lastStudyDate = today;
+          } else {
+            state.words = DEFAULT_WORDS.slice();
+          }
+        } catch (e) {
+          state.words = DEFAULT_WORDS.slice();
+        }
+        if (nowHour >= 23 || nowHour < 5) {
+          state.visitedMidnight = true;
+        }
+        saveState();
+        return isNewDay;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            words: state.words,
+            mistakes: state.mistakes,
+            selectedDay: state.selectedDay,
+            lastStudyDate: state.lastStudyDate,
+            loginStreak: state.loginStreak,
+            correctToday: state.correctToday,
+            totalCorrect: state.totalCorrect,
+            maxStreak: state.maxStreak,
+            learnedCount: state.learnedCount,
+            fastAnswerCount: state.fastAnswerCount,
+            timeoutCount: state.timeoutCount,
+            speakCount: state.speakCount,
+            tabSwitchCount: state.tabSwitchCount,
+            hasImported: state.hasImported,
+            visitedMidnight: state.visitedMidnight,
+            clickedSimNextDay: state.clickedSimNextDay,
+            maxMistakesEver: state.maxMistakesEver,
+            clearedMistakes: state.clearedMistakes,
+            previewUnlockAll: state.previewUnlockAll
+          }));
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg, tone) {
+        tone = tone || 'cyan';
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-6 py-3 rounded-full bg-slate-900/95 text-sm sm:text-base font-black shadow-2xl transition-all duration-250 max-w-[92vw] text-center opacity-100';
+        if (tone === 'emerald') el.classList.add('border', 'border-emerald-400/60', 'text-emerald-300');
+        else if (tone === 'rose') el.classList.add('border', 'border-rose-400/60', 'text-rose-300');
+        else if (tone === 'pink') el.classList.add('border', 'border-pink-400/60', 'text-pink-200');
+        else el.classList.add('border', 'border-cyan-400/60', 'text-cyan-200');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2300);
+      }
+
+      function speak(text, fromUserBtn) {
+        if (fromUserBtn) {
+          state.speakCount += 1;
+          saveState();
+        }
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      window.speakText = speak;
+
+      function addMistake(wordId, reason) {
+        const existing = state.mistakes.find(function (m) { return m.id === wordId; });
+        if (existing) {
+          existing.count += 1;
+          existing.reason = reason;
+        } else {
+          state.mistakes.unshift({ id: wordId, reason: reason, count: 1 });
+        }
+        if (state.mistakes.length > state.maxMistakesEver) {
+          state.maxMistakesEver = state.mistakes.length;
+        }
+        saveState();
+        updateCounters();
+      }
+
+      function removeMistake(wordId) {
+        state.mistakes = state.mistakes.filter(function (m) { return m.id !== wordId; });
+        saveState();
+        updateCounters();
+      }
+
+      function updateCounters() {
+        const count = state.mistakes.length;
+        document.getElementById('nav-wrong-badge').textContent = count;
+        document.getElementById('home-wrong-count').textContent = count;
+        document.getElementById('home-total-words').textContent = state.words.length;
+        document.getElementById('home-day-label').textContent = 'Day ' + state.selectedDay;
+        document.getElementById('home-correct-today').textContent = state.correctToday;
+        const learnedEl = document.getElementById('study-learned-total');
+        if (learnedEl) learnedEl.textContent = state.learnedCount;
+      }
+
+      function getWordsForDay(day) {
+        if (!state.words.length) return [];
+        const perDay = Math.min(100, Math.max(8, Math.ceil(state.words.length / 2)));
+        const start = ((day - 1) * 3) % state.words.length;
+        const list = [];
+        for (let i = 0; i < Math.min(perDay, state.words.length); i++) {
+          list.push(state.words[(start + i) % state.words.length]);
+        }
+        return list;
+      }
+
+      function buildOptions(targetWord) {
+        const distractors = state.words
+          .filter(function (w) { return w.id !== targetWord.id; })
+          .sort(function () { return Math.random() - 0.5; })
+          .slice(0, 3);
+        return [targetWord].concat(distractors).sort(function () { return Math.random() - 0.5; });
+      }
+
+      function updateTimerUI(barId, textId, timeLeftMs) {
+        const pct = Math.max(0, (timeLeftMs / QUIZ_TIME_LIMIT_MS) * 100);
+        const bar = document.getElementById(barId);
+        const txt = document.getElementById(textId);
+        if (!bar || !txt) return;
+        bar.style.width = pct + '%';
+        txt.textContent = (Math.max(0, timeLeftMs) / 1000).toFixed(1) + 's';
+        if (pct > 55) {
+          bar.className = 'timer-bar h-full bg-emerald-400 rounded-full';
+          txt.className = 'text-emerald-400 font-mono text-sm font-bold';
+        } else if (pct > 25) {
+          bar.className = 'timer-bar h-full bg-amber-400 rounded-full';
+          txt.className = 'text-amber-400 font-mono text-sm font-bold';
+        } else {
+          bar.className = 'timer-bar h-full bg-rose-500 rounded-full';
+          txt.className = 'text-rose-400 font-mono text-sm font-bold';
+        }
+      }
+
+      function stopAllTimers() {
+        clearInterval(state.quizTimer);
+        clearInterval(state.wrTimer);
+        clearInterval(state.umTimer);
+        clearInterval(state.roomTimer);
+        clearTimeout(state.roomLockTimers.p1);
+        clearTimeout(state.roomLockTimers.p2);
+      }
+
+      window.switchTab = function (tab) {
+        stopAllTimers();
+        state.tabSwitchCount += 1;
+        saveState();
+
+        ['home', 'study', 'quiz-info', 'quiz-active', 'room', 'wrong', 'badges'].forEach(function (v) {
+          const el = document.getElementById('view-' + v);
+          if (el) el.classList.add('hidden');
+        });
+
+        const navMap = {
+          'home': 'tab-home',
+          'study': 'tab-study',
+          'quiz-info': 'tab-quiz-info',
+          'room': 'tab-room',
+          'wrong': 'tab-wrong',
+          'badges': 'tab-badges'
+        };
+        Object.keys(navMap).forEach(function (key) {
+          const btn = document.getElementById(navMap[key]);
+          if (!btn) return;
+          const active = (key === tab) || (tab === 'quiz-active' && key === 'quiz-info');
+          if (active) {
+            btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500/20 text-cyan-300 flex items-center gap-1.5 whitespace-nowrap';
+          } else {
+            btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all ' + (key === 'badges' ? 'text-amber-300/90 hover:text-amber-200' : 'text-slate-400 hover:text-slate-200') + ' flex items-center gap-1.5 whitespace-nowrap';
+          }
+        });
+
+        const target = document.getElementById('view-' + tab);
+        if (target) target.classList.remove('hidden');
+
+        if (tab === 'home') renderHome();
+        if (tab === 'study') renderStudyCard();
+        if (tab === 'wrong') {
+          document.getElementById('wrong-review-panel').classList.add('hidden');
+          renderWrongList();
+        }
+        if (tab === 'badges') renderBadges();
+      };
+
+      window.goHomeAndHighlightQuizAction = function () {
+        window.switchTab('home');
+        const card = document.getElementById('home-quick-action-card');
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('cta-highlight');
+        void card.offsetWidth;
+        card.classList.add('cta-highlight');
+        setTimeout(function () { card.classList.remove('cta-highlight'); }, 3200);
+      };
+
+      function renderHome() {
+        updateCounters();
+        const grid = document.getElementById('day-selector-grid');
+        let html = '';
+        for (let d = 1; d <= 10; d++) {
+          const selected = d === state.selectedDay;
+          html += '<button onclick="window.selectDay(' + d + ')" class="p-3.5 rounded-2xl border text-left transition ' +
+            (selected
+              ? 'bg-cyan-500/20 border-cyan-400/70 text-cyan-200 shadow-lg shadow-cyan-500/10'
+              : 'bg-slate-900/70 border-slate-800 hover:border-slate-600 text-slate-300') +
+            '"><div class="text-xs font-black">Day ' + d + '</div>' +
+            '<div class="text-[11px] text-slate-400 mt-0.5">' + (selected ? '目前選定' : '100 單目標') + '</div></button>';
+        }
+        grid.innerHTML = html;
+      }
+
+      window.selectDay = function (day) {
+        state.selectedDay = day;
+        state.studyIndex = 0;
+        saveState();
+        renderHome();
+        showToast('已切換至 Day ' + day);
+      };
+
+      /* 學習模式 */
+      function renderStudyCard() {
+        updateCounters();
+        const list = getWordsForDay(state.selectedDay);
+        document.getElementById('study-day-title').textContent = 'Day ' + state.selectedDay;
+        if (!list.length) return;
+        if (state.studyIndex >= list.length) state.studyIndex = 0;
+        const w = list[state.studyIndex];
+        document.getElementById('study-progress').textContent = (state.studyIndex + 1) + ' / ' + list.length;
+
+        let bodyHtml = '<div class="inline-flex mx-auto px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">' + w.pos + '</div>';
+        bodyHtml += '<h3 class="text-4xl sm:text-5xl font-black text-white tracking-tight">' + w.word + '</h3>';
+        bodyHtml += '<p class="font-mono text-sm text-slate-400">' + (w.ipa || '') + '</p>';
+        if (state.studyShowMeaning) {
+          bodyHtml += '<p class="text-2xl sm:text-3xl font-bold text-emerald-300 pt-2">' + w.meaning + '</p>';
+          if (w.collocation) {
+            bodyHtml += '<p class="text-xs font-bold text-cyan-300/90 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full mx-auto">搭配詞：' + w.collocation + '</p>';
+          }
+          if (w.example) {
+            bodyHtml += '<p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto pt-2 leading-relaxed">“' + w.example + '”</p>';
+          }
+        } else {
+          bodyHtml += '<p class="text-sm text-slate-500 pt-4">（中文已隱藏，點下方「翻面」確認答案）</p>';
+        }
+        document.getElementById('study-card-body').innerHTML = bodyHtml;
+      }
+
+      window.toggleStudyFlip = function () {
+        state.studyShowMeaning = !state.studyShowMeaning;
+        renderStudyCard();
+      };
+
+      window.prevStudyCard = function () {
+        const list = getWordsForDay(state.selectedDay);
+        state.studyIndex = (state.studyIndex - 1 + list.length) % list.length;
+        renderStudyCard();
+      };
+
+      window.markLearnedAndNext = function () {
+        state.learnedCount += 1;
+        const list = getWordsForDay(state.selectedDay);
+        state.studyIndex = (state.studyIndex + 1) % list.length;
+        saveState();
+        renderStudyCard();
+        if (state.learnedCount === 100) {
+          showToast('💋 解鎖勳章：仲仲的濕潤大飛吻一個啾咪！', 'pink');
+        }
+      };
+
+      window.speakCurrentStudyWord = function () {
+        const list = getWordsForDay(state.selectedDay);
+        if (list[state.studyIndex]) speak(list[state.studyIndex].word, true);
+      };
+
+      /* 主動驗收 */
+      window.startActiveQuizFromHome = function () {
+        const list = getWordsForDay(state.selectedDay);
+        if (list.length < 4) return showToast('單字量至少需 4 個才能開始驗收', 'rose');
+        state.quizQueue = list.slice().sort(function () { return Math.random() - 0.5; });
+        state.quizIndex = 0;
+        document.getElementById('quiz-day-label').textContent = 'Day ' + state.selectedDay;
+        window.switchTab('quiz-active');
+        loadQuizQuestion();
+      };
+
+      window.exitActiveQuiz = function () {
+        stopAllTimers();
+        window.switchTab('home');
+      };
+
+      function loadQuizQuestion() {
+        clearInterval(state.quizTimer);
+        if (state.quizIndex >= state.quizQueue.length) {
+          showToast('🎉 今日主動驗收全部完成！太強啦！', 'emerald');
+          window.switchTab('home');
+          return;
+        }
+        const word = state.quizQueue[state.quizIndex];
+        state.quizAnswered = false;
+        state.quizTimeLeft = QUIZ_TIME_LIMIT_MS;
+
+        document.getElementById('quiz-progress').textContent = (state.quizIndex + 1) + ' / ' + state.quizQueue.length;
+        document.getElementById('quiz-pos').textContent = word.pos;
+        document.getElementById('quiz-word').textContent = word.word;
+        document.getElementById('quiz-ipa').textContent = word.ipa || '';
+        document.getElementById('quiz-feedback').textContent = '';
+
+        const options = buildOptions(word);
+        document.getElementById('quiz-options').innerHTML = options.map(function (opt) {
+          return '<button onclick="window.handleQuizAnswer(\'' + opt.id + '\', this)" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm sm:text-base font-bold text-slate-100 transition text-left">' + opt.meaning + '</button>';
+        }).join('');
+
+        updateTimerUI('quiz-timer-bar', 'quiz-timer-text', state.quizTimeLeft);
+        speak(word.word, false);
+
+        state.quizTimer = setInterval(function () {
+          state.quizTimeLeft -= 100;
+          updateTimerUI('quiz-timer-bar', 'quiz-timer-text', state.quizTimeLeft);
+          if (state.quizTimeLeft <= 0) {
+            clearInterval(state.quizTimer);
+            handleQuizTimeout();
+          }
+        }, 100);
+      }
+
+      function handleQuizTimeout() {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        state.currentStreak = 0;
+        state.timeoutCount += 1;
+        const word = state.quizQueue[state.quizIndex];
+        addMistake(word.id, '超時 >5s');
+        const panel = document.getElementById('quiz-panel');
+        panel.classList.add('animate-shake');
+        setTimeout(function () { panel.classList.remove('animate-shake'); }, 380);
+        document.getElementById('quiz-feedback').innerHTML = '<span class="text-rose-400">⏱️ 超時了！已自動加入錯題本（正解：' + word.meaning + '）</span>';
+        showToast('超時 >5s，已加入錯題本', 'rose');
+        setTimeout(function () { state.quizIndex++; loadQuizQuestion(); }, 1350);
+      }
+
+      window.handleQuizAnswer = function (selectedId, btnEl) {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        clearInterval(state.quizTimer);
+
+        const word = state.quizQueue[state.quizIndex];
+        document.querySelectorAll('#quiz-options button').forEach(function (b) { b.disabled = true; });
+
+        if (selectedId === word.id) {
+          btnEl.className = 'p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-sm sm:text-base font-black text-emerald-300 text-left';
+          const praise = pickPraiseMessage();
+          state.correctToday += 1;
+          state.totalCorrect += 1;
+          state.currentStreak += 1;
+          if (state.currentStreak > state.maxStreak) state.maxStreak = state.currentStreak;
+          if (state.quizTimeLeft >= 3000) state.fastAnswerCount += 1;
+          saveState();
+          updateCounters();
+          document.getElementById('quiz-feedback').innerHTML = '<span class="text-emerald-300">✅ ' + praise + '</span>';
+          showToast(praise, 'emerald');
+          setTimeout(function () { state.quizIndex++; loadQuizQuestion(); }, 950);
+        } else {
+          btnEl.className = 'p-4 rounded-2xl bg-rose-500/20 border border-rose-400 text-sm sm:text-base font-black text-rose-300 text-left';
+          state.currentStreak = 0;
+          addMistake(word.id, '答錯');
+          const panel = document.getElementById('quiz-panel');
+          panel.classList.add('animate-shake');
+          setTimeout(function () { panel.classList.remove('animate-shake'); }, 380);
+          document.getElementById('quiz-feedback').innerHTML = '<span class="text-rose-400">❌ 答錯了！已加入錯題本（正解：' + word.meaning + '）</span>';
+          showToast('答錯，已加入錯題本', 'rose');
+          setTimeout(function () { state.quizIndex++; loadQuizQuestion(); }, 1350);
+        }
+      };
+
+      window.speakQuizWord = function () {
+        const w = state.quizQueue[state.quizIndex];
+        if (w) speak(w.word, true);
+      };
+
+      /* 🌐 線上房間對戰（Firebase Realtime Database REST + SSE 即時同步） */
+      const FB_STORAGE_KEY = 'zhongzhong_fb_config_v1';
+      let fbConfig = { dbUrl: '', authQuery: '' };
+      let roomSession = {
+        code: '',
+        role: null, // 'host' | 'guest'
+        playerId: 'p_' + Math.random().toString(36).slice(2, 9),
+        sse: null,
+        pollTimer: null,
+        roomData: null,
+        lockedUntil: 0,
+        lockInterval: null,
+        roundTimer: null,
+        submittedRound: -1
+      };
+
+      function loadFirebaseConfig() {
+        try {
+          const raw = localStorage.getItem(FB_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            fbConfig.dbUrl = (p.dbUrl || '').replace(/\/+$/, '');
+            fbConfig.authQuery = (p.authQuery || '').trim();
+          }
+        } catch (e) {}
+        const urlInput = document.getElementById('fb-db-url');
+        const authInput = document.getElementById('fb-auth-query');
+        if (urlInput) urlInput.value = fbConfig.dbUrl;
+        if (authInput) authInput.value = fbConfig.authQuery;
+        updateOnlineBadge();
+      }
+
+      function updateOnlineBadge() {
+        const badge = document.getElementById('online-conn-badge');
+        if (!badge) return;
+        if (!fbConfig.dbUrl) {
+          badge.textContent = '未連線（點 ⚙️ 設定）';
+          badge.className = 'px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold';
+        } else if (roomSession.code) {
+          badge.textContent = '已進房 #' + roomSession.code + ' (' + (roomSession.role === 'host' ? '房主' : '挑戰者') + ')';
+          badge.className = 'px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/45 text-emerald-300 text-xs font-bold';
+        } else {
+          badge.textContent = '已設定 DB（可開房/進房）';
+          badge.className = 'px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/45 text-cyan-300 text-xs font-bold';
+        }
+      }
+
+      window.toggleFirebaseConfigModal = function () {
+        const el = document.getElementById('firebase-modal');
+        if (!el) return;
+        el.classList.toggle('hidden');
+        loadFirebaseConfig();
+      };
+
+      window.saveFirebaseConfig = async function () {
+        const dbUrl = (document.getElementById('fb-db-url').value || '').trim().replace(/\/+$/, '');
+        const authQuery = (document.getElementById('fb-auth-query').value || '').trim();
+        if (!dbUrl || dbUrl.indexOf('https://') !== 0) {
+          return showToast('請輸入有效的 Firebase Realtime Database https:// 網址', 'rose');
+        }
+        fbConfig = { dbUrl: dbUrl, authQuery: authQuery };
+        localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(fbConfig));
+        updateOnlineBadge();
+        try {
+          const res = await fetch(fbUrl('.json'));
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          showToast('✅ Firebase Realtime Database 連線成功！', 'emerald');
+          window.toggleFirebaseConfigModal();
+        } catch (e) {
+          showToast('已儲存，但連線測試失敗：請檢查 DB 規則或網址', 'rose');
+        }
+      };
+
+      function fbUrl(path) {
+        const sep = fbConfig.authQuery ? (path.indexOf('?') === -1 ? '?' : '&') + fbConfig.authQuery : '';
+        return fbConfig.dbUrl + path + sep;
+      }
+
+      async function fbRequest(path, method, body) {
+        const opts = { method: method || 'GET', headers: { 'Content-Type': 'application/json' } };
+        if (body !== undefined) opts.body = JSON.stringify(body);
+        const res = await fetch(fbUrl(path), opts);
+        if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+        return res.json();
+      }
+
+      function stopRoomWatchers() {
+        if (roomSession.sse) {
+          try { roomSession.sse.close(); } catch (e) {}
+          roomSession.sse = null;
+        }
+        clearInterval(roomSession.pollTimer);
+        clearInterval(roomSession.roundTimer);
+        clearInterval(roomSession.lockInterval);
+      }
+
+      function startRoomWatchers(code) {
+        stopRoomWatchers();
+        const path = '/rooms/' + code + '.json';
+        if (typeof EventSource !== 'undefined') {
+          try {
+            const es = new EventSource(fbUrl(path));
+            es.addEventListener('put', function () { pollRoomOnce(code); });
+            es.addEventListener('patch', function () { pollRoomOnce(code); });
+            es.onerror = function () {};
+            roomSession.sse = es;
+          } catch (e) {}
+        }
+        pollRoomOnce(code);
+        roomSession.pollTimer = setInterval(function () { pollRoomOnce(code); }, 900);
+      }
+
+      async function pollRoomOnce(code) {
+        if (!fbConfig.dbUrl || !code) return;
+        try {
+          const data = await fbRequest('/rooms/' + code + '.json', 'GET');
+          if (!data) return;
+          roomSession.roomData = data;
+          renderOnlineRoom(data);
+        } catch (e) {}
+      }
+
+      window.copyRoomCode = function () {
+        const code = (document.getElementById('room-code-input').value || '').trim();
+        if (!code) return showToast('目前沒有房號可複製', 'rose');
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('已複製房號 #' + code, 'emerald'); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+
+      window.createOnlineRoom = async function () {
+        if (!fbConfig.dbUrl) {
+          window.toggleFirebaseConfigModal();
+          return showToast('請先設定 Firebase Realtime Database URL', 'rose');
+        }
+        const nick = (document.getElementById('room-nickname').value || '房主').trim() || '房主';
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('room-code-input').value = code;
+        const payload = {
+          code: code,
+          status: 'waiting',
+          createdAt: Date.now(),
+          host: { id: roomSession.playerId, name: nick, score: 0 },
+          guest: null,
+          roundIndex: 0,
+          roundStartedAt: 0,
+          roundWinner: null,
+          hadWrongThisRound: false,
+          locks: { host: 0, guest: 0 },
+          questions: []
+        };
+        try {
+          await fbRequest('/rooms/' + code + '.json', 'PUT', payload);
+          roomSession.code = code;
+          roomSession.role = 'host';
+          updateOnlineBadge();
+          startRoomWatchers(code);
+          showToast('已建立線上房間 #' + code + '，快分享給對手！', 'emerald');
+        } catch (e) {
+          showToast('建房失敗，請檢查 Firebase 規則是否允許寫入', 'rose');
+        }
+      };
+
+      window.joinOnlineRoom = async function () {
+        if (!fbConfig.dbUrl) {
+          window.toggleFirebaseConfigModal();
+          return showToast('請先設定 Firebase Realtime Database URL', 'rose');
+        }
+        const code = (document.getElementById('room-code-input').value || '').trim();
+        if (code.length < 4) return showToast('請輸入房號', 'rose');
+        const nick = (document.getElementById('room-nickname').value || '挑戰者').trim() || '挑戰者';
+        try {
+          const room = await fbRequest('/rooms/' + code + '.json', 'GET');
+          if (!room) return showToast('找不到此房間 #' + code, 'rose');
+          const role = (room.host && room.host.id === roomSession.playerId) ? 'host' : 'guest';
+          if (role === 'guest') {
+            await fbRequest('/rooms/' + code + '/guest.json', 'PUT', {
+              id: roomSession.playerId,
+              name: nick,
+              score: (room.guest && room.guest.score) || 0
+            });
+          }
+          roomSession.code = code;
+          roomSession.role = role;
+          updateOnlineBadge();
+          startRoomWatchers(code);
+          showToast('已加入房間 #' + code, 'emerald');
+        } catch (e) {
+          showToast('加入房間失敗', 'rose');
+        }
+      };
+
+      window.leaveOnlineRoom = function () {
+        stopRoomWatchers();
+        roomSession.code = '';
+        roomSession.role = null;
+        roomSession.roomData = null;
+        updateOnlineBadge();
+        document.getElementById('room-word').textContent = '已離開房間';
+        document.getElementById('room-status').textContent = '可重新建立或加入房號';
+        document.getElementById('room-options').innerHTML = '';
+      };
+
+      window.hostStartOnlineBattle = async function () {
+        if (!roomSession.code || roomSession.role !== 'host') {
+          return showToast('只有房主可以開始對戰', 'rose');
+        }
+        const pool = state.words.slice().sort(function () { return Math.random() - 0.5; }).slice(0, Math.min(10, state.words.length));
+        const questions = pool.map(function (w) {
+          const opts = buildOptions(w).map(function (o) { return { id: o.id, meaning: o.meaning }; });
+          return { id: w.id, word: w.word, pos: w.pos, correctMeaning: w.meaning, options: opts };
+        });
+        await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', {
+          status: 'playing',
+          roundIndex: 0,
+          roundStartedAt: Date.now(),
+          roundWinner: null,
+          hadWrongThisRound: false,
+          locks: { host: 0, guest: 0 },
+          'host/score': 0,
+          'guest/score': 0,
+          questions: questions
+        });
+        showToast('⚔️ 線上對戰開始！', 'emerald');
+      };
+
+      function renderOnlineRoom(data) {
+        document.getElementById('room-host-name').textContent = (data.host && data.host.name) || '等待中...';
+        document.getElementById('room-host-score').textContent = (data.host && data.host.score) || 0;
+        document.getElementById('room-guest-name').textContent = (data.guest && data.guest.name) || '等待加入...';
+        document.getElementById('room-guest-score').textContent = (data.guest && data.guest.score) || 0;
+
+        const startBtn = document.getElementById('room-start-btn');
+        if (startBtn) startBtn.disabled = (roomSession.role !== 'host');
+
+        const questions = data.questions || [];
+        const idx = data.roundIndex || 0;
+
+        if (data.status === 'waiting') {
+          document.getElementById('room-round-text').textContent = '等待開戰';
+          document.getElementById('room-word').textContent = '房號 #' + data.code;
+          document.getElementById('room-status').textContent = data.guest ? '對手已進房！房主可按開始對戰' : '等待對手輸入房號加入...';
+          document.getElementById('room-options').innerHTML = '';
+          return;
+        }
+
+        if (data.status === 'finished' || idx >= questions.length) {
+          clearInterval(roomSession.roundTimer);
+          const hs = (data.host && data.host.score) || 0;
+          const gs = (data.guest && data.guest.score) || 0;
+          const winner = hs === gs ? '平手！' : (hs > gs ? (data.host.name + ' 勝出！') : ((data.guest && data.guest.name) || '挑戰者') + ' 勝出！');
+          document.getElementById('room-round-text').textContent = '對戰結束';
+          document.getElementById('room-word').textContent = winner;
+          document.getElementById('room-status').textContent = '最終比數 ' + hs + ' : ' + gs;
+          document.getElementById('room-options').innerHTML = '';
+          return;
+        }
+
+        const q = questions[idx];
+        document.getElementById('room-round-text').textContent = '回合 ' + (idx + 1) + ' / ' + questions.length;
+        document.getElementById('room-pos').textContent = q.pos || 'ONLINE PK';
+        document.getElementById('room-word').textContent = q.word;
+
+        if (roomSession.submittedRound !== idx) {
+          roomSession.submittedRound = idx;
+          speak(q.word, false);
+        }
+
+        const myRole = roomSession.role || 'guest';
+        const myLockUntil = (data.locks && data.locks[myRole]) || 0;
+        const now = Date.now();
+        const isLocked = now < myLockUntil;
+
+        const lockBanner = document.getElementById('room-lock-banner');
+        if (lockBanner) {
+          lockBanner.textContent = isLocked ? ('🔒 答錯鎖定 ' + ((myLockUntil - now) / 1000).toFixed(1) + 's') : '';
+        }
+
+        if (data.roundWinner) {
+          document.getElementById('room-status').textContent = '✅ ' + data.roundWinner + ' 搶下本題 +100！';
+        } else if (data.hadWrongThisRound) {
+          document.getElementById('room-status').textContent = '⚡ 有人答錯！趁現在撿尾刀！';
+        } else {
+          document.getElementById('room-status').textContent = '搶答中！';
+        }
+
+        const optsEl = document.getElementById('room-options');
+        optsEl.innerHTML = (q.options || []).map(function (opt) {
+          const disabled = Boolean(data.roundWinner) || isLocked;
+          return '<button onclick="window.submitOnlineAnswer('' + opt.id + '')" ' + (disabled ? 'disabled' : '') + ' class="p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm sm:text-base font-bold text-slate-100 transition text-left disabled:opacity-40">' + opt.meaning + '</button>';
+        }).join('');
+
+        clearInterval(roomSession.roundTimer);
+        roomSession.roundTimer = setInterval(function () {
+          const elapsed = Date.now() - (data.roundStartedAt || Date.now());
+          const left = Math.max(0, QUIZ_TIME_LIMIT_MS - elapsed);
+          updateTimerUI('room-timer-bar', 'room-timer-text', left);
+
+          const lockNow = (roomSession.roomData && roomSession.roomData.locks && roomSession.roomData.locks[myRole]) || 0;
+          const banner = document.getElementById('room-lock-banner');
+          if (banner) {
+            banner.textContent = Date.now() < lockNow ? ('🔒 答錯鎖定 ' + ((lockNow - Date.now()) / 1000).toFixed(1) + 's') : '';
+          }
+
+          if (left <= 0 && roomSession.role === 'host' && !data.roundWinner) {
+            clearInterval(roomSession.roundTimer);
+            advanceOnlineRound(data);
+          }
+        }, 100);
+      }
+
+      async function advanceOnlineRound(data) {
+        const nextIdx = (data.roundIndex || 0) + 1;
+        const total = (data.questions || []).length;
+        if (nextIdx >= total) {
+          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', { status: 'finished' });
+        } else {
+          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', {
+            roundIndex: nextIdx,
+            roundStartedAt: Date.now(),
+            roundWinner: null,
+            hadWrongThisRound: false,
+            locks: { host: 0, guest: 0 }
+          });
+        }
+      }
+
+      window.submitOnlineAnswer = async function (selectedId) {
+        const data = roomSession.roomData;
+        if (!data || data.status !== 'playing' || data.roundWinner || !roomSession.code || !roomSession.role) return;
+        const role = roomSession.role;
+        const idx = data.roundIndex || 0;
+        const q = (data.questions || [])[idx];
+        if (!q) return;
+
+        const lockUntil = (data.locks && data.locks[role]) || 0;
+        if (Date.now() < lockUntil) return;
+
+        const myName = (data[role] && data[role].name) || role.toUpperCase();
+        const myScore = (data[role] && data[role].score) || 0;
+
+        if (selectedId === q.id) {
+          const newScore = myScore + 100;
+          const patch = { roundWinner: myName };
+          patch[role + '/score'] = newScore;
+          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', patch);
+          showToast('🔥 ' + myName + ' 搶答成功 +100！', 'emerald');
+          if (role === 'host') {
+            setTimeout(function () { pollRoomOnce(roomSession.code).then(function () { if (roomSession.roomData) advanceOnlineRound(roomSession.roomData); }); }, 1200);
+          }
+        } else {
+          const newScore = Math.max(0, myScore - 50);
+          const patch = { hadWrongThisRound: true };
+          patch[role + '/score'] = newScore;
+          patch['locks/' + role] = Date.now() + 1500;
+          await fbRequest('/rooms/' + roomSession.code + '.json', 'PATCH', patch);
+          showToast('❌ 答錯 -50！鎖定 1.5s 換對手撿尾刀！', 'rose');
+        }
+      };
+
+            /* 錯題本與獨立複習 */
+      function renderWrongList() {
+        updateCounters();
+        const container = document.getElementById('wrong-list-container');
+        if (!state.mistakes.length) {
+          container.innerHTML = '<div class="py-12 text-center space-y-2"><div class="text-3xl">✨</div><p class="text-sm font-bold text-slate-200">目前錯題本是空的！</p><p class="text-xs text-slate-400">繼續保持這個頂標節奏！</p></div>';
+          return;
+        }
+        container.innerHTML = state.mistakes.map(function (m) {
+          const w = state.words.find(function (item) { return item.id === m.id; });
+          if (!w) return '';
+          const isTimeout = m.reason.indexOf('超時') !== -1;
+          return '<div class="py-3.5 flex items-center justify-between gap-4">' +
+            '<div class="min-w-0">' +
+            '<div class="flex items-center flex-wrap gap-2">' +
+            '<span class="font-black text-white text-base">' + w.word + '</span>' +
+            '<span class="text-xs text-slate-400">' + w.pos + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + (isTimeout ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-rose-500/15 text-rose-300 border-rose-500/30') + '">' + m.reason + '</span>' +
+            '<span class="text-[11px] text-slate-500">錯 ' + m.count + ' 次</span>' +
+            '</div>' +
+            '<p class="text-xs sm:text-sm text-slate-300 mt-0.5">' + w.meaning + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+            '<button onclick="window.speakText(\'' + w.word.replace(/'/g, "\\'") + '\', true)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs">🔊</button>' +
+            '<button onclick="window.manualRemoveMistake(\'' + w.id + '\')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold">移出</button>' +
+            '</div></div>';
+        }).join('');
+      }
+
+      window.manualRemoveMistake = function (id) {
+        removeMistake(id);
+        if (state.mistakes.length === 0) state.clearedMistakes = true;
+        saveState();
+        renderWrongList();
+        showToast('已從錯題本移出', 'emerald');
+      };
+
+      window.clearAllMistakes = function () {
+        if (state.mistakes.length > 0) state.clearedMistakes = true;
+        state.mistakes = [];
+        saveState();
+        window.exitWrongReview();
+        renderWrongList();
+        showToast('已清空錯題本！', 'emerald');
+      };
+
+      window.startWrongReview = function () {
+        if (!state.mistakes.length) return showToast('目前沒有錯題可以複習喔！', 'cyan');
+        state.wrQueue = state.mistakes.map(function (m) {
+          return state.words.find(function (w) { return w.id === m.id; });
+        }).filter(Boolean);
+        state.wrIndex = 0;
+        document.getElementById('wrong-review-panel').classList.remove('hidden');
+        loadWrongReviewQuestion();
+      };
+
+      window.exitWrongReview = function () {
+        clearInterval(state.wrTimer);
+        document.getElementById('wrong-review-panel').classList.add('hidden');
+        renderWrongList();
+      };
+
+      function loadWrongReviewQuestion() {
+        clearInterval(state.wrTimer);
+        document.getElementById('wr-post-actions').classList.add('hidden');
+        if (state.wrIndex >= state.wrQueue.length) {
+          if (state.mistakes.length === 0) state.clearedMistakes = true;
+          saveState();
+          showToast('🎉 錯題本複習完成！', 'emerald');
+          window.exitWrongReview();
+          return;
+        }
+        const word = state.wrQueue[state.wrIndex];
+        state.wrAnswered = false;
+        state.wrTimeLeft = QUIZ_TIME_LIMIT_MS;
+
+        document.getElementById('wr-progress').textContent = (state.wrIndex + 1) + ' / ' + state.wrQueue.length;
+        document.getElementById('wr-pos').textContent = word.pos;
+        document.getElementById('wr-word').textContent = word.word;
+        document.getElementById('wr-feedback').textContent = '';
+
+        const options = buildOptions(word);
+        document.getElementById('wr-options').innerHTML = options.map(function (opt) {
+          return '<button onclick="window.handleWrongReviewAnswer(\'' + opt.id + '\', this)" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm font-bold text-slate-100 transition text-left">' + opt.meaning + '</button>';
+        }).join('');
+
+        updateTimerUI('wr-timer-bar', 'wr-timer-text', state.wrTimeLeft);
+        speak(word.word, false);
+
+        state.wrTimer = setInterval(function () {
+          state.wrTimeLeft -= 100;
+          updateTimerUI('wr-timer-bar', 'wr-timer-text', state.wrTimeLeft);
+          if (state.wrTimeLeft <= 0) {
+            clearInterval(state.wrTimer);
+            if (!state.wrAnswered) {
+              state.wrAnswered = true;
+              state.timeoutCount += 1;
+              addMistake(word.id, '超時 >5s');
+              document.getElementById('wr-feedback').innerHTML = '<span class="text-rose-400">⏱️ 超時了！正解：' + word.meaning + '</span>';
+              document.getElementById('wr-post-actions').classList.remove('hidden');
+            }
+          }
+        }, 100);
+      }
+
+      window.handleWrongReviewAnswer = function (selectedId, btnEl) {
+        if (state.wrAnswered) return;
+        state.wrAnswered = true;
+        clearInterval(state.wrTimer);
+        const word = state.wrQueue[state.wrIndex];
+        document.querySelectorAll('#wr-options button').forEach(function (b) { b.disabled = true; });
+
+        if (selectedId === word.id) {
+          btnEl.className = 'p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-sm font-black text-emerald-300 text-left';
+          const praise = pickPraiseMessage();
+          document.getElementById('wr-feedback').innerHTML = '<span class="text-emerald-300">✅ ' + praise + '</span>';
+          showToast(praise, 'emerald');
+        } else {
+          btnEl.className = 'p-3.5 rounded-2xl bg-rose-500/20 border border-rose-400 text-sm font-black text-rose-300 text-left';
+          addMistake(word.id, '答錯');
+          document.getElementById('wr-feedback').innerHTML = '<span class="text-rose-400">❌ 答錯了！正解：' + word.meaning + '</span>';
+        }
+        document.getElementById('wr-post-actions').classList.remove('hidden');
+      };
+
+      window.removeCurrentWrongAndNext = function () {
+        const word = state.wrQueue[state.wrIndex];
+        if (word) removeMistake(word.id);
+        if (state.mistakes.length === 0) state.clearedMistakes = true;
+        saveState();
+        state.wrIndex++;
+        loadWrongReviewQuestion();
+      };
+
+      window.keepCurrentWrongAndNext = function () {
+        state.wrIndex++;
+        loadWrongReviewQuestion();
+      };
+
+      window.speakWrongReviewWord = function () {
+        const w = state.wrQueue[state.wrIndex];
+        if (w) speak(w.word, true);
+      };
+
+      /* 🏅 勳章頁面（25 枚 + 分類篩選） */
+      window.setBadgeCategory = function (cat) {
+        state.activeBadgeCategory = cat;
+        renderBadges();
+      };
+
+      function renderBadges() {
+        const filtersEl = document.getElementById('badge-category-filters');
+        if (filtersEl) {
+          filtersEl.innerHTML = BADGE_CATEGORIES.map(function (cat) {
+            const active = state.activeBadgeCategory === cat;
+            return '<button onclick="window.setBadgeCategory(\'' + cat + '\')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ' +
+              (active
+                ? 'bg-pink-500/25 border-pink-400/60 text-pink-200 shadow-lg shadow-pink-500/15'
+                : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:text-slate-200 hover:border-slate-500') +
+              '">' + cat + '</button>';
+          }).join('');
+        }
+
+        const totalUnlocked = BADGE_DEFS.filter(function (b) { return b.check(state); }).length;
+        document.getElementById('badges-progress-text').textContent = '已解鎖 ' + totalUnlocked + ' / ' + BADGE_DEFS.length;
+        document.getElementById('badges-progress-bar').style.width = ((totalUnlocked / BADGE_DEFS.length) * 100) + '%';
+
+        const list = state.activeBadgeCategory === '全部'
+          ? BADGE_DEFS
+          : BADGE_DEFS.filter(function (b) { return b.category === state.activeBadgeCategory; });
+
+        const grid = document.getElementById('badges-grid');
+        grid.innerHTML = list.map(function (b) {
+          const unlocked = b.check(state);
+          const safeTitle = b.title.replace(/'/g, "\\'");
+          return '<div class="glass rounded-3xl p-6 flex flex-col justify-between gap-4 transition-all ' + (unlocked ? 'badge-unlocked' : 'opacity-65 grayscale-[35%]') + '">' +
+            '<div class="flex items-start gap-4">' +
+            '<div class="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center text-3xl ' + (unlocked ? 'bg-pink-500/20 border border-pink-400/50 shadow-lg shadow-pink-500/20' : 'bg-slate-900 border border-slate-700') + '">' +
+            (unlocked ? b.icon : '🔒') + '</div>' +
+            '<div class="space-y-1 min-w-0">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-300 border border-slate-700">' + b.category + '</span>' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black ' + (unlocked ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-slate-800 text-slate-400 border border-slate-700') + '">' +
+            (unlocked ? '✅ 已解鎖' : '未解鎖') + ' ・ ' + b.condition + '</span>' +
+            '</div>' +
+            '<h3 class="text-base sm:text-lg font-black ' + (unlocked ? 'text-white' : 'text-slate-400') + ' leading-snug pt-0.5">' + b.title + '</h3>' +
+            '</div></div>' +
+            (unlocked
+              ? '<button onclick="window.copyBadgeText(\'' + b.icon + ' ' + safeTitle + '\')" class="w-full py-2.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/40 text-pink-200 text-xs font-bold transition">📋 複製炫耀文案</button>'
+              : '<div class="text-[11px] text-slate-500 font-medium pt-1">達成「' + b.condition + '」即可領取仲仲的愛意獎勵</div>') +
+            '</div>';
+        }).join('');
+      }
+
+      window.unlockAllBadgesPreview = function () {
+        state.previewUnlockAll = !state.previewUnlockAll;
+        saveState();
+        renderBadges();
+        showToast(state.previewUnlockAll ? '💋 已解鎖全部 25 枚仲仲惡搞勳章預覽！' : '已恢復為真實解鎖進度', 'pink');
+      };
+
+      window.copyBadgeText = function (text) {
+        const share = '我在「仲仲的單字挑戰」解鎖了：' + text;
+        const ta = document.createElement('textarea');
+        ta.value = share;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製炫耀文案，快去噁心他！', 'pink');
+        } catch (e) {
+          showToast('複製失敗，請手動選取文字', 'rose');
+        }
+        document.body.removeChild(ta);
+      };
+
+      /* 隔天自動跳出 Modal */
+      window.simulateNextDay = function () {
+        state.clickedSimNextDay = true;
+        saveState();
+        if (!state.mistakes.length && state.words.length > 0) {
+          addMistake(state.words[0].id, '超時 >5s');
+        }
+        openUrgentModal();
+      };
+
+      function openUrgentModal() {
+        if (!state.mistakes.length) return;
+        stopAllTimers();
+        state.umQueue = state.mistakes.map(function (m) {
+          return state.words.find(function (w) { return w.id === m.id; });
+        }).filter(Boolean);
+        document.getElementById('urgent-modal').classList.remove('hidden');
+        loadModalQuestion();
+      }
+
+      window.closeUrgentModal = function () {
+        clearInterval(state.umTimer);
+        document.getElementById('urgent-modal').classList.add('hidden');
+        updateCounters();
+        if (!document.getElementById('view-wrong').classList.contains('hidden')) renderWrongList();
+      };
+
+      function loadModalQuestion() {
+        clearInterval(state.umTimer);
+        if (!state.umQueue.length) {
+          state.clearedMistakes = true;
+          saveState();
+          showToast('🎉 昨日錯題全部清零！解鎖嬰兒油蹭蹭勳章！', 'emerald');
+          window.closeUrgentModal();
+          return;
+        }
+        const word = state.umQueue[0];
+        state.umAnswered = false;
+        state.umTimeLeft = QUIZ_TIME_LIMIT_MS;
+
+        document.getElementById('um-remaining').textContent = state.umQueue.length;
+        document.getElementById('um-pos').textContent = word.pos;
+        document.getElementById('um-word').textContent = word.word;
+        document.getElementById('um-feedback').textContent = '';
+
+        const options = buildOptions(word);
+        document.getElementById('um-options').innerHTML = options.map(function (opt) {
+          return '<button onclick="window.handleModalAnswer(\'' + opt.id + '\', this)" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-sm font-bold text-slate-100 transition text-left">' + opt.meaning + '</button>';
+        }).join('');
+
+        updateTimerUI('um-timer-bar', 'um-timer-text', state.umTimeLeft);
+        speak(word.word, false);
+
+        state.umTimer = setInterval(function () {
+          state.umTimeLeft -= 100;
+          updateTimerUI('um-timer-bar', 'um-timer-text', state.umTimeLeft);
+          if (state.umTimeLeft <= 0) {
+            clearInterval(state.umTimer);
+            if (!state.umAnswered) {
+              state.umAnswered = true;
+              addMistake(word.id, '超時 >5s');
+              document.getElementById('um-feedback').innerHTML = '<span class="text-rose-400">⏱️ 超時了！正解：' + word.meaning + '</span>';
+              state.umQueue.push(state.umQueue.shift());
+              setTimeout(function () { loadModalQuestion(); }, 1200);
+            }
+          }
+        }, 100);
+      }
+
+      window.handleModalAnswer = function (selectedId, btnEl) {
+        if (state.umAnswered) return;
+        state.umAnswered = true;
+        clearInterval(state.umTimer);
+        const word = state.umQueue[0];
+        document.querySelectorAll('#um-options button').forEach(function (b) { b.disabled = true; });
+
+        if (selectedId === word.id) {
+          btnEl.className = 'p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-sm font-black text-emerald-300 text-left';
+          const praise = pickPraiseMessage();
+          removeMistake(word.id);
+          state.umQueue.shift();
+          document.getElementById('um-feedback').innerHTML = '<span class="text-emerald-300">✅ ' + praise + '</span>';
+          showToast(praise, 'emerald');
+          setTimeout(function () { loadModalQuestion(); }, 900);
+        } else {
+          btnEl.className = 'p-3.5 rounded-2xl bg-rose-500/20 border border-rose-400 text-sm font-black text-rose-300 text-left';
+          addMistake(word.id, '答錯');
+          document.getElementById('um-feedback').innerHTML = '<span class="text-rose-400">❌ 答錯了！正解：' + word.meaning + '</span>';
+          state.umQueue.push(state.umQueue.shift());
+          setTimeout(function () { loadModalQuestion(); }, 1250);
+        }
+      };
+
+      window.speakModalWord = function () {
+        if (state.umQueue[0]) speak(state.umQueue[0].word, true);
+      };
+
+      /* 匯入自訂單字 */
+      window.openImportModal = function () {
+        document.getElementById('import-modal').classList.remove('hidden');
+      };
+
+      window.closeImportModal = function () {
+        document.getElementById('import-modal').classList.add('hidden');
+      };
+
+      window.handleImportWords = function () {
+        const raw = document.getElementById('import-textarea').value.trim();
+        if (!raw) return window.closeImportModal();
+        const lines = raw.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+        let added = 0;
+        lines.forEach(function (line) {
+          const parts = line.split(',').map(function (p) { return p.trim(); });
+          if (parts.length >= 2) {
+            const word = parts[0];
+            const pos = parts.length >= 3 ? parts[1] : 'v./n.';
+            const meaning = parts.length >= 3 ? parts[2] : parts[1];
+            const example = parts.length >= 4 ? parts.slice(3).join(', ') : '';
+            state.words.unshift({ id: 'c_' + Date.now() + '_' + added, word: word, pos: pos, ipa: '', meaning: meaning, collocation: '', example: example });
+            added++;
+          }
+        });
+        if (added > 0) state.hasImported = true;
+        saveState();
+        updateCounters();
+        window.closeImportModal();
+        document.getElementById('import-textarea').value = '';
+        showToast('已成功匯入 ' + added + ' 個單字！', 'emerald');
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const isNewDay = loadState();
+        loadFirebaseConfig();
+        renderHome();
+        renderBadges();
+        if (isNewDay && state.mistakes.length > 0) {
+          openUrgentModal();
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
