@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>仲仲的單字挑戰</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="仲仲單字" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f472b6;
+      --accent-2: #38bdf8;
+      --ok: #34d399;
+      --bad: #fb7185;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #020617 48%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+    }
+    .app { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--border); object-fit: cover;
+    }
+    .brand h1 { font-size: 1.25rem; margin: 0; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.65); padding: 8px;
+      border-radius: 16px; border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .nav button {
+      flex: 1 1 auto; min-width: 82px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); padding: 9px 10px;
+      border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all .2s;
+    }
+    .nav button.active {
+      background: linear-gradient(135deg, rgba(244,114,182,.25), rgba(56,189,248,.25));
+      color: var(--text); border-color: rgba(244,114,182,.45);
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+      margin-bottom: 14px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px; margin: 12px 0;
+    }
+    .stat {
+      background: rgba(2, 6, 23, 0.5); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .stat .val { font-size: 1.45rem; font-weight: 800; color: var(--accent-2); }
+    .stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .btn {
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.85);
+      color: var(--text); padding: 10px 14px; border-radius: 12px;
+      font-weight: 700; cursor: pointer; font-size: 0.92rem;
+      touch-action: manipulation;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border-color: transparent;
+    }
+    .btn.ok { background: rgba(52, 211, 153, 0.2); border-color: var(--ok); color: var(--ok); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .word-big { font-size: 2rem; font-weight: 900; letter-spacing: 0.5px; margin: 6px 0; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .options button {
+      min-height: 54px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.8); color: var(--text);
+      font-size: 0.98rem; font-weight: 600; cursor: pointer; padding: 10px;
+      touch-action: manipulation;
+    }
+    .options button.correct { background: rgba(52, 211, 153, 0.28); border-color: var(--ok); }
+    .options button.wrong { background: rgba(251, 113, 133, 0.28); border-color: var(--bad); }
+    .bar-wrap { height: 8px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; margin: 10px 0; }
+    .bar { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .1s linear; }
+    .badge-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .badge-filters button {
+      border: 1px solid var(--border); background: rgba(15,23,42,.7); color: var(--muted);
+      padding: 6px 12px; border-radius: 99px; font-size: 0.82rem; cursor: pointer;
+    }
+    .badge-filters button.active { background: var(--accent); color: #020617; font-weight: 800; border-color: transparent; }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .badge {
+      border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+      background: rgba(2,6,23,.48); opacity: 0.55; transition: all .2s;
+    }
+    .badge.unlocked {
+      opacity: 1; border-color: rgba(244,114,182,.65);
+      box-shadow: 0 0 18px rgba(244,114,182,.22);
+      background: linear-gradient(145deg, rgba(244,114,182,.14), rgba(56,189,248,.10));
+    }
+    .badge .icon { font-size: 1.5rem; }
+    .badge .title { font-weight: 800; margin: 4px 0 2px; font-size: 0.96rem; }
+    .badge .desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .badge .reward { font-size: 0.78rem; color: var(--warn); margin-top: 6px; }
+    .vs-arena {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      min-height: 460px;
+    }
+    .vs-side {
+      background: rgba(2, 6, 23, 0.58); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px;
+    }
+    .vs-flip { transform: rotate(180deg); }
+    .vs-hud { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+    .vs-lock { color: var(--bad); font-size: 0.85rem; }
+    .vs-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vs-choices button {
+      min-height: 56px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.9); color: var(--text);
+      font-size: 0.96rem; font-weight: 700; cursor: pointer; touch-action: manipulation;
+    }
+    .vs-choices button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .vs-center { text-align: center; padding: 6px 0; }
+    .vs-center .timer { font-size: 1.2rem; font-weight: 800; color: var(--warn); }
+    .vs-center .word { font-size: 1.9rem; font-weight: 900; margin: 2px 0; }
+    .vs-center .status { font-size: 0.88rem; color: var(--accent-2); min-height: 1.2em; }
+    .mistake-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(2,6,23,.5);
+      border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <img src="/icons/apple-touch-icon.png" alt="仲仲圖示" />
+      <div>
+        <h1>仲仲的單字挑戰</h1>
+        <p>學測 1000 單字 × 5 秒驗收 × 同機雙人搶答</p>
+      </div>
+    </div>
+    <button class="btn" onclick="speakWord(currentWord?.word || 'resilient')">🔊 測試發音</button>
+  </header>
+
+  <nav class="nav" id="main-nav">
+    <button class="active" data-page="home" onclick="switchPage('home')">🏠 首頁</button>
+    <button data-page="quiz" onclick="switchPage('quiz')">⚡ 主動驗收</button>
+    <button data-page="versus" onclick="switchPage('versus')">⚔️ 雙人對戰</button>
+    <button data-page="mistakes" onclick="switchPage('mistakes')">📕 錯題本</button>
+    <button data-page="badges" onclick="switchPage('badges')">🏅 勳章</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="page-home" class="page active card">
+    <h2 style="margin-top:0;">歡迎回來！今天也要 5 秒秒殺單字</h2>
+    <div class="stats">
+      <div class="stat"><div class="val" id="stat-correct">0</div><div class="lbl">答對題數</div></div>
+      <div class="stat"><div class="val" id="stat-streak">0</div><div class="lbl">最高連勝</div></div>
+      <div class="stat"><div class="val" id="stat-mistakes">0</div><div class="lbl">錯題累積</div></div>
+      <div class="stat"><div class="val" id="stat-vs">0</div><div class="lbl">雙人對戰場次</div></div>
+      <div class="stat"><div class="val" id="stat-badges">0/25</div><div class="lbl">已解鎖勳章</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="switchPage('quiz'); startQuiz();">⚡ 開始 5 秒主動驗收</button>
+      <button class="btn" onclick="switchPage('versus'); startVersus();">⚔️ 開一局同機雙人 PK</button>
+      <button class="btn" onclick="resetProgress()">🗑️ 重置紀錄</button>
+    </div>
+    <p class="muted" id="home-praise" style="margin-top:12px;">準備好被仲仲誇到臉紅了嗎？</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="page-quiz" class="page card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="muted">5 秒極速主動驗收</span>
+      <span id="quiz-timer" style="font-weight:800;color:var(--warn);">5.0s</span>
+    </div>
+    <div class="bar-wrap"><div class="bar" id="quiz-bar" style="width:100%;"></div></div>
+    <div class="word-big" id="quiz-word">resilient</div>
+    <div class="btn-row" style="margin-top:4px;">
+      <button class="btn" onclick="speakWord(currentWord?.word || '')">🔊 發音</button>
+      <button class="btn" onclick="startQuiz()">🔄 下一題</button>
+    </div>
+    <div class="options" id="quiz-options"></div>
+    <p id="quiz-feedback" style="margin-top:12px;font-weight:700;min-height:1.4em;"></p>
+  </section>
+
+  <!-- VERSUS -->
+  <section id="page-versus" class="page card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <div>
+        <strong>同機雙人搶答（答錯鎖定 1.5 秒）</strong>
+        <div class="muted">手機放桌上，上方 P2 翻轉 180°，先答對 +100、答錯 -50 並鎖定 1.5 秒讓對手撿尾刀！</div>
+      </div>
+      <button class="btn primary" onclick="startVersus()">▶️ 開始新局 (10 題)</button>
+    </div>
+    <div class="vs-arena">
+      <div class="vs-side vs-flip" id="vs-p2-box">
+        <div class="vs-hud">
+          <span>P2 分數：<span id="p2-score">0</span></span>
+          <span id="p2-lock" class="vs-lock"></span>
+        </div>
+        <div class="vs-choices" id="p2-choices"></div>
+      </div>
+
+      <div class="vs-center">
+        <div class="timer" id="vs-timer">5.0s</div>
+        <div class="word" id="vs-word">按下開始新局</div>
+        <div class="status" id="vs-status">回合 0 / 10</div>
+      </div>
+
+      <div class="vs-side" id="vs-p1-box">
+        <div class="vs-hud">
+          <span>P1 分數：<span id="p1-score">0</span></span>
+          <span id="p1-lock" class="vs-lock"></span>
+        </div>
+        <div class="vs-choices" id="p1-choices"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISTAKES -->
+  <section id="page-mistakes" class="page card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">📕 錯題本</h2>
+      <button class="btn" onclick="clearMistakes()">✨ 一鍵清空錯題</button>
+    </div>
+    <div id="mistake-list" style="margin-top:12px;"></div>
+  </section>
+
+  <!-- BADGES -->
+  <section id="page-badges" class="page card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <h2 style="margin:0;">🏅 惡搞獎勵勳章 (<span id="badge-count">0</span>/25)</h2>
+        <div class="muted">含原本 5 枚 + 新增 20 枚超有梗肉麻獎勵</div>
+      </div>
+      <button class="btn primary" onclick="unlockAllPreview()">✨ 測試：解鎖所有勳章預覽</button>
+    </div>
+    <div class="bar-wrap"><div class="bar" id="badge-progress" style="width:0%;"></div></div>
+    <div class="badge-filters" id="badge-filters">
+      <button class="active" onclick="filterBadges('all', this)">全部</button>
+      <button onclick="filterBadges('progress', this)">進度里程碑</button>
+      <button onclick="filterBadges('streak', this)">連勝與神速</button>
+      <button onclick="filterBadges('mistake', this)">錯題與復活</button>
+      <button onclick="filterBadges('easter', this)">特殊彩蛋</button>
+    </div>
+    <div class="badges-grid" id="badges-grid"></div>
+  </section>
+</div>
+
+<script>
+const WORD_BANK = [
+  { word: "resilient", answer: "有彈性的；能迅速恢復的", options: ["有彈性的；能迅速恢復的", "固執的", "脆弱的", "猶豫的"] },
+  { word: "ambiguous", answer: "模稜兩可的", options: ["清晰的", "模稜兩可的", "昂貴的", "謙虛的"] },
+  { word: "inevitable", answer: "不可避免的", options: ["可預防的", "荒謬的", "不可避免的", "短暫的"] },
+  { word: "pragmatic", answer: "務實的", options: ["浪漫的", "務實的", "急躁的", "冷漠的"] },
+  { word: "substantial", answer: "大量的；實質的", options: ["微小的", "虛假的", "大量的；實質的", "透明的"] },
+  { word: "compromise", answer: "妥協；折衷", options: ["妥協；折衷", "征服", "慶祝", "拒絕"] },
+  { word: "deteriorate", answer: "惡化", options: ["改善", "惡化", "裝飾", "延長"] },
+  { word: "persistent", answer: "堅持不懈的", options: ["懶散的", "堅持不懈的", "害羞的", "粗心的"] },
+  { word: "vulnerable", answer: "脆弱的；易受傷的", options: ["強壯的", "脆弱的；易受傷的", "神祕的", "公平的"] },
+  { word: "anticipate", answer: "預期；期待", options: ["遺忘", "拒絕", "預期；期待", "模仿"] },
+  { word: "reluctant", answer: "不情願的", options: ["熱心的", "不情願的", "驕傲的", "聰明的"] },
+  { word: "feasible", answer: "可行的", options: ["不可能的", "可行的", "危險的", "古老的"] },
+  { word: "allocate", answer: "分配", options: ["隱藏", "分配", "摧毀", "借用"] },
+  { word: "empathy", answer: "同理心", options: ["嫉妒", "同理心", "偏見", "野心"] },
+  { word: "sustainable", answer: "永續的", options: ["一次性的", "永續的", "混亂的", "吵鬧的"] },
+  { word: "accelerate", answer: "加速", options: ["減速", "加速", "停止", "複製"] },
+  { word: "fluctuate", answer: "波動；起伏", options: ["固定", "波動；起伏", "消失", "膨脹"] },
+  { word: "consecutive", answer: "連續的", options: ["隨機的", "連續的", "相反的", "部分的"] },
+  { word: "versatile", answer: "多才多藝的；多用途的", options: ["單調的", "多才多藝的；多用途的", "緩慢的", "粗糙的"] },
+  { word: "scarcity", answer: "缺乏；稀缺", options: ["充足", "缺乏；稀缺", "禮貌", "速度"] }
+];
+
+const PRAISES = [
+  "仲仲感動到直接獻上一個濕吻！",
+  "太神啦！你這反應速度根本學測戰神！",
+  "仲仲在旁邊瘋狂拍手尖叫中！",
+  "這題秒殺，今晚加碼愛的抱抱十秒！",
+  "你連發音都還沒聽完就答對，仲仲直接跪了！"
+];
+
+const BADGES = [
+  { id: "b1", cat: "progress", icon: "💋", title: "仲仲的濕吻", desc: "答對 1 題單字", reward: "獎勵：仲仲超熱情濕吻一枚" },
+  { id: "b2", cat: "progress", icon: "🫂", title: "窒息式熊抱", desc: "答對 5 題單字", reward: "獎勵：仲仲 30 秒不放手熊抱" },
+  { id: "b3", cat: "progress", icon: "🍑", title: "拍拍大屁屁", desc: "答對 10 題單字", reward: "獎勵：愛的鼓勵拍三下" },
+  { id: "b4", cat: "progress", icon: "👑", title: "單字小王子", desc: "答對 25 題單字", reward: "獎勵：仲仲喊你一聲爸爸" },
+  { id: "b5", cat: "progress", icon: "🔥", title: "學測屠夫", desc: "答對 50 題單字", reward: "獎勵：仲仲幫你揉肩一小時" },
+  { id: "b6", cat: "streak", icon: "⚡", title: "單身 17 年手速", desc: "2 秒內答對題目", reward: "獎勵：仲仲讚嘆你的手指神功" },
+  { id: "b7", cat: "streak", icon: "🚀", title: "連勝小火車", desc: "連勝達到 3 題", reward: "獎勵：額頭啾咪一下" },
+  { id: "b8", cat: "streak", icon: "🌈", title: "無情答題機器", desc: "連勝達到 5 題", reward: "獎勵：仲仲全程眼神拉絲" },
+  { id: "b9", cat: "streak", icon: "💎", title: "十連勝傳說", desc: "連勝達到 10 題", reward: "獎勵：仲仲手寫肉麻情書" },
+  { id: "b10", cat: "streak", icon: "🦾", title: "腦波同步", desc: "連續 3 題 2 秒內秒殺", reward: "獎勵：直接嫁給仲仲（口頭）" },
+  { id: "b11", cat: "mistake", icon: "🩹", title: "小笨蛋呼呼", desc: "累積 1 題錯題", reward: "獎勵：仲仲幫你吹吹額頭" },
+  { id: "b12", cat: "mistake", icon: "🐷", title: "小豬佩奇認證", desc: "累積 5 題錯題", reward: "獎勵：戴眼鏡粉紅小豬頭貼" },
+  { id: "b13", cat: "mistake", icon: "🧹", title: "錯題清道夫", desc: "清空錯題本 1 次", reward: "獎勵：仲仲誇你是自律小可愛" },
+  { id: "b14", cat: "mistake", icon: "🧟", title: "死裡逃生", desc: "超時後下一題答對", reward: "獎勵：免死金牌一枚" },
+  { id: "b15", cat: "mistake", icon: "😭", title: "眼淚汪汪", desc: "超時達到 3 次", reward: "獎勵：面紙一包加抱抱" },
+  { id: "b16", cat: "easter", icon: "🦉", title: "深夜爆肝戰士", desc: "23:00–05:00 間學習", reward: "獎勵：仲仲半夜陪你查單字" },
+  { id: "b17", cat: "easter", icon: "🔊", title: "聽覺系戀愛", desc: "點擊發音 3 次以上", reward: "獎勵：仲仲耳邊低語加油" },
+  { id: "b18", cat: "easter", icon: "⚔️", title: "桌遊店霸主", desc: "完成 1 場雙人對戰", reward: "獎勵：輸的人請喝無糖茶" },
+  { id: "b19", cat: "easter", icon: "🗡️", title: "尾刀大師", desc: "雙人對戰答對撿尾刀", reward: "獎勵：全班最賊稱號" },
+  { id: "b20", cat: "easter", icon: "🏆", title: "雙人對戰常客", desc: "完成 3 場雙人對戰", reward: "獎勵：仲仲親頒紙糊獎盃" },
+  { id: "b21", cat: "easter", icon: "🔄", title: "分頁狂魔", desc: "切換分頁 10 次", reward: "獎勵：ADHD 認證小貼紙" },
+  { id: "b22", cat: "easter", icon: "📱", title: "主畫面釘子戶", desc: "以 PWA 獨立視窗開啟", reward: "獎勵：粉紅小豬永久鎮守手機" },
+  { id: "b23", cat: "easter", icon: "🌟", title: "好感度爆表", desc: "解鎖 10 枚勳章", reward: "獎勵：仲仲十指緊扣 1 分鐘" },
+  { id: "b24", cat: "easter", icon: "💖", title: "靈魂伴侶", desc: "解鎖 20 枚勳章", reward: "獎勵：這輩子鎖死不准跑" },
+  { id: "b25", cat: "easter", icon: "🦄", title: "全制霸真愛粉", desc: "解鎖全部 25 枚勳章", reward: "獎勵：仲仲全部的愛（限量無價）" }
+];
+
+const DEFAULT_STATE = {
+  correct: 0,
+  streak: 0,
+  maxStreak: 0,
+  fastHits: 0,
+  fastStreak: 0,
+  timeouts: 0,
+  speaks: 0,
+  tabSwitches: 0,
+  clears: 0,
+  vsMatches: 0,
+  vsSteals: 0,
+  lastTimeout: false,
+  mistakes: [],
+  unlocked: []
+};
+
+let state = loadState();
+let currentWord = WORD_BANK[0];
+let quizTimer = null;
+let quizLeft = 5.0;
+let quizLocked = false;
+let lastPraiseIdx = -1;
+let badgeFilter = 'all';
+
+function loadState() {
+  try {
+    return Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem('zhong_vocab_state') || '{}'));
+  } catch {
+    return Object.assign({}, DEFAULT_STATE);
+  }
+}
+function saveState() {
+  localStorage.setItem('zhong_vocab_state', JSON.stringify(state));
+  renderStats();
+  renderBadges();
+  renderMistakes();
+}
+function unlock(id) {
+  if (!state.unlocked.includes(id)) {
+    state.unlocked.push(id);
+    if (state.unlocked.length >= 10 && !state.unlocked.includes('b23')) state.unlocked.push('b23');
+    if (state.unlocked.length >= 20 && !state.unlocked.includes('b24')) state.unlocked.push('b24');
+    if (state.unlocked.length >= 24 && !state.unlocked.includes('b25')) state.unlocked.push('b25');
+  }
+}
+function checkBadges() {
+  const h = new Date().getHours();
+  if (h >= 23 || h < 5) unlock('b16');
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) unlock('b22');
+  if (state.correct >= 1) unlock('b1');
+  if (state.correct >= 5) unlock('b2');
+  if (state.correct >= 10) unlock('b3');
+  if (state.correct >= 25) unlock('b4');
+  if (state.correct >= 50) unlock('b5');
+  if (state.fastHits >= 1) unlock('b6');
+  if (state.maxStreak >= 3) unlock('b7');
+  if (state.maxStreak >= 5) unlock('b8');
+  if (state.maxStreak >= 10) unlock('b9');
+  if (state.fastStreak >= 3) unlock('b10');
+  if (state.mistakes.length >= 1) unlock('b11');
+  if (state.mistakes.length >= 5) unlock('b12');
+  if (state.clears >= 1) unlock('b13');
+  if (state.timeouts >= 3) unlock('b15');
+  if (state.speaks >= 3) unlock('b17');
+  if (state.vsMatches >= 1) unlock('b18');
+  if (state.vsSteals >= 1) unlock('b19');
+  if (state.vsMatches >= 3) unlock('b20');
+  if (state.tabSwitches >= 10) unlock('b21');
+}
+
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('#main-nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  state.tabSwitches++;
+  checkBadges();
+  saveState();
+}
+
+function speakWord(w) {
+  if (!w) return;
+  state.speaks++;
+  checkBadges();
+  saveState();
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = 'en-US';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function randomPraise() {
+  let idx;
+  do { idx = Math.floor(Math.random() * PRAISES.length); } while (idx === lastPraiseIdx && PRAISES.length > 1);
+  lastPraiseIdx = idx;
+  return PRAISES[idx];
+}
+
+function startQuiz() {
+  clearInterval(quizTimer);
+  currentWord = WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
+  quizLeft = 5.0;
+  quizLocked = false;
+  document.getElementById('quiz-word').textContent = currentWord.word;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-timer').textContent = '5.0s';
+  document.getElementById('quiz-bar').style.width = '100%';
+
+  const box = document.getElementById('quiz-options');
+  box.innerHTML = '';
+  [...currentWord.options].sort(() => Math.random() - 0.5).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.onclick = () => answerQuiz(opt, btn);
+    box.appendChild(btn);
+  });
+
+  quizTimer = setInterval(() => {
+    quizLeft = Math.max(0, +(quizLeft - 0.1).toFixed(1));
+    document.getElementById('quiz-timer').textContent = quizLeft.toFixed(1) + 's';
+    document.getElementById('quiz-bar').style.width = (quizLeft / 5 * 100) + '%';
+    if (quizLeft === 0) {
+      clearInterval(quizTimer);
+      quizLocked = true;
+      state.timeouts++;
+      state.lastTimeout = true;
+      state.streak = 0;
+      state.fastStreak = 0;
+      addMistake(currentWord);
+      document.getElementById('quiz-feedback').textContent = '⏰ 超時！答案是：' + currentWord.answer;
+      checkBadges();
+      saveState();
+    }
+  }, 100);
+}
+
+function answerQuiz(opt, btn) {
+  if (quizLocked) return;
+  quizLocked = true;
+  clearInterval(quizTimer);
+  const elapsed = 5.0 - quizLeft;
+  if (opt === currentWord.answer) {
+    btn.classList.add('correct');
+    state.correct++;
+    state.streak++;
+    state.maxStreak = Math.max(state.maxStreak, state.streak);
+    if (elapsed <= 2.0) {
+      state.fastHits++;
+      state.fastStreak++;
+    } else {
+      state.fastStreak = 0;
+    }
+    if (state.lastTimeout) unlock('b14');
+    state.lastTimeout = false;
+    const praise = randomPraise();
+    document.getElementById('quiz-feedback').textContent = '✅ ' + praise;
+    document.getElementById('home-praise').textContent = praise;
+  } else {
+    btn.classList.add('wrong');
+    state.streak = 0;
+    state.fastStreak = 0;
+    state.lastTimeout = false;
+    addMistake(currentWord);
+    document.getElementById('quiz-feedback').textContent = '❌ 答錯了，已加入錯題本：' + currentWord.answer;
+  }
+  checkBadges();
+  saveState();
+}
+
+function addMistake(item) {
+  if (!state.mistakes.some(m => m.word === item.word)) {
+    state.mistakes.push({ word: item.word, answer: item.answer });
+  }
+}
+function clearMistakes() {
+  state.mistakes = [];
+  state.clears++;
+  checkBadges();
+  saveState();
+}
+function resetProgress() {
+  state = Object.assign({}, DEFAULT_STATE);
+  saveState();
+}
+
+function renderStats() {
+  document.getElementById('stat-correct').textContent = state.correct;
+  document.getElementById('stat-streak').textContent = state.maxStreak;
+  document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+  document.getElementById('stat-vs').textContent = state.vsMatches;
+  document.getElementById('stat-badges').textContent = state.unlocked.length + '/25';
+}
+function renderMistakes() {
+  const box = document.getElementById('mistake-list');
+  if (!state.mistakes.length) {
+    box.innerHTML = '<p class="muted">目前沒有錯題，繼續保持！</p>';
+    return;
+  }
+  box.innerHTML = state.mistakes.map(m =>
+    `<div class="mistake-item"><div><strong>${m.word}</strong><div class="muted">${m.answer}</div></div><button class="btn" onclick="speakWord('${m.word}')">🔊</button></div>`
+  ).join('');
+}
+function filterBadges(cat, el) {
+  badgeFilter = cat;
+  document.querySelectorAll('#badge-filters button').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderBadges();
+}
+function renderBadges() {
+  const count = state.unlocked.length;
+  document.getElementById('badge-count').textContent = count;
+  document.getElementById('badge-progress').style.width = (count / BADGES.length * 100) + '%';
+  const list = badgeFilter === 'all' ? BADGES : BADGES.filter(b => b.cat === badgeFilter);
+  document.getElementById('badges-grid').innerHTML = list.map(b => {
+    const on = state.unlocked.includes(b.id);
+    return `<div class="badge ${on ? 'unlocked' : ''}">
+      <div class="icon">${b.icon} ${on ? '✨' : '🔒'}</div>
+      <div class="title">${b.title}</div>
+      <div class="desc">${b.desc}</div>
+      <div class="reward">${b.reward}</div>
+    </div>`;
+  }).join('');
+}
+function unlockAllPreview() {
+  state.unlocked = BADGES.map(b => b.id);
+  saveState();
+}
+
+/* ====== 同機雙人搶答（答錯鎖定 1.5 秒讓對手撿尾刀） ====== */
+let vsTimerId = null;
+let vsLockTimers = { p1: null, p2: null };
+
+function startVersus() {
+  clearInterval(vsTimerId);
+  clearTimeout(vsLockTimers.p1);
+  clearTimeout(vsLockTimers.p2);
+
+  const pool = [...WORD_BANK].sort(() => Math.random() - 0.5).slice(0, 10);
+  let round = 0;
+  let roundOver = false;
+  let locked = { p1: false, p2: false };
+  let hadWrongThisRound = false;
+  const scores = { p1: 0, p2: 0 };
+
+  document.getElementById('p1-score').textContent = '0';
+  document.getElementById('p2-score').textContent = '0';
+  document.getElementById('p1-lock').textContent = '';
+  document.getElementById('p2-lock').textContent = '';
+
+  function setLocked(player, isLocked) {
+    locked[player] = isLocked;
+    const box = document.getElementById(player + '-choices');
+    box.querySelectorAll('button').forEach(b => b.disabled = isLocked || roundOver);
+    document.getElementById(player + '-lock').textContent = isLocked ? '🔒 鎖定 1.5s' : '';
+  }
+
+  function nextRound() {
+    clearInterval(vsTimerId);
+    clearTimeout(vsLockTimers.p1);
+    clearTimeout(vsLockTimers.p2);
+
+    if (round >= pool.length) {
+      roundOver = true;
+      const winner = scores.p1 === scores.p2 ? '平手！' : (scores.p1 > scores.p2 ? 'P1 勝出！' : 'P2 勝出！');
+      document.getElementById('vs-word').textContent = winner;
+      document.getElementById('vs-timer').textContent = '結束';
+      document.getElementById('vs-status').textContent = `最終比數 P1 ${scores.p1} : ${scores.p2} P2`;
+      state.vsMatches++;
+      checkBadges();
+      saveState();
+      return;
+    }
+
+    const item = pool[round++];
+    let left = 5.0;
+    roundOver = false;
+    hadWrongThisRound = false;
+    document.getElementById('vs-word').textContent = item.word;
+    document.getElementById('vs-status').textContent = `回合 ${round} / ${pool.length}`;
+    document.getElementById('vs-timer').textContent = '5.0s';
+
+    ['p1', 'p2'].forEach(player => {
+      const box = document.getElementById(player + '-choices');
+      box.innerHTML = '';
+      [...item.options].sort(() => Math.random() - 0.5).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.onclick = () => handlePress(player, opt, item);
+        box.appendChild(btn);
+      });
+      setLocked(player, false);
+    });
+
+    vsTimerId = setInterval(() => {
+      left = Math.max(0, +(left - 0.1).toFixed(1));
+      document.getElementById('vs-timer').textContent = left.toFixed(1) + 's';
+      if (left === 0) {
+        roundOver = true;
+        clearInterval(vsTimerId);
+        document.getElementById('vs-status').textContent = `⏰ 時間到！答案：${item.answer}`;
+        setTimeout(nextRound, 900);
+      }
+    }, 100);
+  }
+
+  function handlePress(player, opt, item) {
+    if (roundOver || locked[player]) return;
+    if (opt === item.answer) {
+      roundOver = true;
+      clearInterval(vsTimerId);
+      scores[player] += 100;
+      if (hadWrongThisRound) state.vsSteals++;
+      document.getElementById(player + '-score').textContent = scores[player];
+      document.getElementById('vs-status').textContent = hadWrongThisRound
+        ? `${player.toUpperCase()} 撿尾刀成功 +100！`
+        : `${player.toUpperCase()} 搶答成功 +100！`;
+      setLocked('p1', true);
+      setLocked('p2', true);
+      setTimeout(nextRound, 800);
+    } else {
+      hadWrongThisRound = true;
+      scores[player] = Math.max(0, scores[player] - 50);
+      document.getElementById(player + '-score').textContent = scores[player];
+      document.getElementById('vs-status').textContent = `${player.toUpperCase()} 答錯 -50！鎖定 1.5s，換對手搶！`;
+      setLocked(player, true);
+      clearTimeout(vsLockTimers[player]);
+      vsLockTimers[player] = setTimeout(() => {
+        if (!roundOver) setLocked(player, false);
+      }, 1500);
+    }
+  }
+
+  nextRound();
+}
+
+// Init
+checkBadges();
+saveState();
+startQuiz();
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((err) => {
+      console.error('SW register failed:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
