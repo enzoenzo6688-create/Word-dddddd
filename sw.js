@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zhong-vocab-v5';
+const CACHE_NAME = 'zhong-vocab-v5.1';
 const ASSETS = [
   '/',
   '/index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   '/app.js',
   '/manifest.json',
   '/data/words.csv',
+  '/words.csv',
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png'
@@ -13,7 +14,7 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a)))).then(() => self.skipWaiting())
   );
 });
 

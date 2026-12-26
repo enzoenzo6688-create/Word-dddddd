@@ -805,20 +805,24 @@ function switchTab(tab){
   window.scrollTo({top:0});
 }
 async function init(){
-  try{
-    const res=await fetch('/data/words.csv');
-    if(!res.ok)throw new Error('words.csv 載入失敗');
-    BASE_WORDS=parseCSV(await res.text());
-  }catch(e){
-    $('loading').textContent='單字載入失敗，請確認 data/words.csv 有上傳。('+e.message+')';
-    return;
-  }
-  load();rebuildWords();save();updatePill();syncHeader();
-  $('loading').remove();
+  // 先綁按鈕，就算單字載入失敗介面也不會死掉
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
   $('brand-home').onclick=()=>switchTab('home');
   $('profile-chip').onclick=openProfile;
   $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+  load();syncHeader();updatePill();
+  try{
+    let res=await fetch('/data/words.csv');
+    if(!res.ok)res=await fetch('/words.csv'); // 相容 words.csv 放在根目錄的上傳方式
+    if(!res.ok)throw new Error('words.csv 載入失敗');
+    BASE_WORDS=parseCSV(await res.text());
+    if(!BASE_WORDS.length)throw new Error('words.csv 是空的');
+  }catch(e){
+    $('loading').innerHTML='單字載入失敗，請確認 words.csv 有上傳到 repo。('+esc(e.message)+')<br><button class="btn" style="margin-top:12px" onclick="location.reload()">重新載入</button>';
+    return;
+  }
+  rebuildWords();save();updatePill();syncHeader();
+  $('loading').remove();
   // 還原房間 / 邀請連結
   const inviteCode=new URLSearchParams(location.search).get('room');
   const saved=JSON.parse(localStorage.getItem('zhong_room_session')||'null');
