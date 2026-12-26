@@ -1,0 +1,1001 @@
+id,word,pos,ipa,meaning,collocation,example
+g1,abandon,v.,/əˈbæn.dən/,放棄；拋棄,abandon a plan,They had to abandon their plan due to the storm.
+g2,reluctant,adj.,/rɪˈlʌk.tənt/,不情願的；勉強的,be reluctant to do sth,She was reluctant to admit her mistake.
+g3,significant,adj.,/sɪɡˈnɪf.ɪ.kənt/,重大的；顯著的,a significant impact,Regular exercise has a significant impact on health.
+g4,compromise,v./n.,/ˈkɒm.prə.maɪz/,妥協；折衷方案,reach a compromise,Both sides finally reached a compromise.
+g5,negotiate,v.,/nɪˈɡəʊ.ʃi.eɪt/,談判；協商,negotiate a deal,They are trying to negotiate a new trade deal.
+g6,preserve,v.,/prɪˈzɜːv/,保存；保護；維護,preserve culture,We must preserve traditional customs for future generations.
+g7,efficient,adj.,/ɪˈfɪʃ.ənt/,有效率的,an efficient way,Active recall is an efficient way to learn vocabulary.
+g8,controversial,adj.,/ˌkɒn.trəˈvɜː.ʃəl/,有爭議的,a controversial issue,The new policy has become a controversial issue.
+g9,elaborate,v.,/ɪˈlæb.ə.reɪt/,詳細說明；闡述,elaborate on,Could you elaborate on your proposal?
+g10,vulnerable,adj.,/ˈvʌl.nər.ə.bəl/,脆弱的；易受傷害的,be vulnerable to,Young children are vulnerable to seasonal flu.
+g11,demonstrate,v.,/ˈdem.ən.streɪt/,證明；示範；展現,clearly demonstrate,The experiment clearly demonstrated how the drug works.
+g12,consume,v.,/kənˈsjuːm/,消耗；吃喝；消費,consume energy,Air conditioners consume a lot of electricity.
+g13,contribute,v.,/kənˈtrɪb.juːt/,貢獻；促成,contribute to,Good sleep contributes to better memory.
+g14,distinguish,v.,/dɪˈstɪŋ.ɡwɪʃ/,區分；辨別,distinguish A from B,It is hard to distinguish fact from opinion online.
+g15,persuade,v.,/pəˈsweɪd/,說服；勸說,persuade sb to do sth,He persuaded his parents to let him study abroad.
+g16,crucial,adj.,/ˈkruː.ʃəl/,關鍵的；至關重要的,play a crucial role,Focus plays a crucial role in exam success.
+g17,adapt,v.,/əˈdæpt/,適應；改編,adapt to,Students must adapt quickly to new challenges.
+g18,overcome,v.,/ˌəʊ.vəˈkʌm/,克服；戰勝,overcome obstacles,"With effort, you can overcome your fear."
+g19,ambiguous,adj.,/æmˈbɪɡ.ju.əs/,模糊不清的；模稜兩可的,an ambiguous answer,His answer was somewhat ambiguous.
+g20,inevitable,adj.,/ɪnˈev.ɪ.tə.bəl/,不可避免的,inevitable consequence,Change is an inevitable part of growing up.
+g21,consequence,n.,/ˈkɒn.sɪ.kwəns/,結果；後果,face the consequences,Every decision comes with its own consequence.
+g22,substitute,n./v.,/ˈsʌb.stɪ.tjuːt/,替代品；代替,a substitute for,Honey can be used as a substitute for sugar.
+g23,acquire,v.,/əˈkwaɪər/,獲得；習得,acquire fluency,She acquired fluency in English through practice.
+g24,maintain,v.,/meɪnˈteɪn/,維持；保持；主張,maintain a balance,It is important to maintain a balanced diet.
+g25,acknowledge,v.,/əkˈnɒl.ɪdʒ/,承認；致謝,acknowledge a mistake,He publicly acknowledged his mistake during the meeting.
+g26,allocate,v.,/ˈæl.ə.keɪt/,分配；撥款,allocate resources,The team allocated more budget to mobile testing.
+g27,alternative,n./adj.,/ɒlˈtɜː.nə.tɪv/,替代方案；另類的,an alternative approach,We need an alternative approach if the server fails.
+g28,analyze,v.,/ˈæn.ə.laɪz/,分析；解析,analyze data,Researchers analyzed user behavior across three months.
+g29,anticipate,v.,/ænˈtɪs.ɪ.peɪt/,預期；期望,anticipate problems,Good engineers anticipate edge cases before launch.
+g30,apparent,adj.,/əˈpær.ənt/,明顯的；顯而易見的,become apparent,The flaw in the design soon became apparent.
+g31,appeal,v./n.,/əˈpiːl/,呼籲；吸引；上訴,appeal to,Minimalist interfaces appeal to many first-time users.
+g32,assess,v.,/əˈses/,評估；估量,assess the risk,They assessed the risk before deploying the update.
+g33,assume,v.,/əˈsjuːm/,假設；承擔,assume responsibility,Do not assume everyone has the same background.
+g34,attach,v.,/əˈtætʃ/,附上；貼上；連結,attach a file,Please attach the revised draft to your email.
+g35,attain,v.,/əˈteɪn/,達成；獲得,attain a goal,Consistent practice helps students attain high scores.
+g36,attribute,v./n.,/əˈtrɪb.juːt/,歸因於；屬性,attribute A to B,She attributed her progress to daily mock exams.
+g37,beneficial,adj.,/ˌben.ɪˈfɪʃ.əl/,有益的；有利的,mutually beneficial,Short breaks can be beneficial for long study sessions.
+g38,bias,n./v.,/ˈbaɪ.əs/,偏見；偏差,confirmation bias,Algorithms can amplify bias if training data is skewed.
+g39,capable,adj.,/ˈkeɪ.pə.bəl/,有能力的,be capable of,This model is capable of summarizing long articles.
+g40,capacity,n.,/kəˈpæs.ə.ti/,容量；能力,full capacity,The stadium operated at full capacity for the final.
+g41,cease,v.,/siːs/,停止；終止,cease operations,The legacy service will cease operations next year.
+g42,clarify,v.,/ˈklær.ə.faɪ/,澄清；闡明,clarify a point,Let me clarify the requirements before we start.
+g43,coherent,adj.,/kəʊˈhɪər.ənt/,連貫的；條理分明的,a coherent argument,Her essay presented a coherent argument from start to finish.
+g44,coincide,v.,/ˌkəʊ.ɪnˈsaɪd/,同時發生；巧合,coincide with,The release coincided with the holiday weekend.
+g45,collapse,v./n.,/kəˈlæps/,倒塌；崩潰,economic collapse,Poor risk management led to the firm’s collapse.
+g46,compatible,adj.,/kəmˈpæt.ə.bəl/,相容的；合得來的,compatible with,Make sure the plugin is compatible with your browser.
+g47,compile,v.,/kəmˈpaɪl/,彙編；編譯,compile a list,We compiled a list of high-frequency verbs.
+g48,comprehensive,adj.,/ˌkɒm.prɪˈhen.sɪv/,全面的；綜合的,comprehensive review,The guide offers a comprehensive review of grammar rules.
+g49,conceive,v.,/kənˈsiːv/,構想；懷孕,conceive an idea,The project was conceived as a lightweight study tool.
+g50,concurrent,adj.,/kənˈkʌr.ənt/,同時發生的；並行的,concurrent tasks,The system handles concurrent requests smoothly.
+g51,condense,v.,/kənˈdens/,濃縮；壓縮,condense notes,Try to condense the chapter into three key takeaways.
+g52,conduct,v./n.,/kənˈdʌkt/,進行；行為舉止,conduct research,They conducted interviews with fifty students.
+g53,confer,v.,/kənˈfɜːr/,授予；商議,confer a degree,The university confers degrees twice a year.
+g54,confine,v.,/kənˈfaɪn/,限制；侷限,confine to,Keep your reply confined to the main question.
+g55,conflict,n./v.,/ˈkɒn.flɪkt/,衝突；抵觸,schedule conflict,We moved the meeting to avoid a schedule conflict.
+g56,conform,v.,/kənˈfɔːm/,符合；遵守,conform to standards,All exports must conform to the JSON schema.
+g57,consensus,n.,/kənˈsen.səs/,共識；一致意見,reach a consensus,The committee reached a consensus on the rubric.
+g58,considerable,adj.,/kənˈsɪd.ər.ə.bəl/,相當大的；可觀的,considerable effort,Building a reliable dataset takes considerable effort.
+g59,consistent,adj.,/kənˈsɪs.tənt/,一致的；始終如一的,consistent results,Consistent review beats last-minute cramming.
+g60,constitute,v.,/ˈkɒn.stɪ.tjuːt/,組成；構成,constitute a majority,Reading passages constitute half of the test score.
+g61,constrain,v.,/kənˈstreɪn/,限制；約束,budget constraints,Tight deadlines constrained what we could ship.
+g62,construct,v.,/kənˈstrʌkt/,建構；建造,construct a model,Students constructed a simple timeline in class.
+g63,consult,v.,/kənˈsʌlt/,諮詢；查閱,consult a dictionary,Consult the documentation before changing flags.
+g64,contemplate,v.,/ˈkɒn.təm.pleɪt/,深思；盤算,contemplate a move,She contemplated switching majors after the first year.
+g65,contemporary,adj./n.,/kənˈtem.pər.ər.i/,當代的；同時代的人,contemporary art,The course explores contemporary digital media.
+g66,contradict,v.,/ˌkɒn.trəˈdɪkt/,反駁；矛盾,directly contradict,The new logs contradict the earlier report.
+g67,contrary,adj./n.,/ˈkɒn.trər.i/,相反的；反面,contrary to,"Contrary to rumors, the feature was not removed."
+g68,convenience,n.,/kənˈviː.ni.əns/,便利；方便設施,at your convenience,Please review the pull request at your convenience.
+g69,converge,v.,/kənˈvɜːdʒ/,匯聚；趨同,converge on,Trends in mobile UI are converging on clarity.
+g70,convey,v.,/kənˈveɪ/,傳達；表達,convey meaning,Short sentences often convey meaning more clearly.
+g71,correlate,v.,/ˈkɒr.ə.leɪt/,相關；使相互關聯,correlate with,Sleep duration correlates with daytime focus.
+g72,correspond,v.,/ˌkɒr.ɪˈspɒnd/,符合；通信,correspond to,Each ID corresponds to one vocabulary entry.
+g73,criterion,n.,/kraɪˈtɪər.i.ən/,標準；準則,selection criteria,Accuracy is our primary criterion for grading.
+g74,crucial,adj.,/ˈkruː.ʃəl/,關鍵的,crucial step,Testing on real devices is a crucial step.
+g75,cultivate,v.,/ˈkʌl.tɪ.veɪt/,培養；耕作,cultivate a habit,Reading daily helps cultivate strong intuition.
+g76,cumulative,adj.,/ˈkjuː.mjə.lə.tɪv/,累積的,cumulative effect,The cumulative effect of small reviews is huge.
+g77,curtail,v.,/kɜːˈteɪl/,縮減；限制,curtail spending,They curtailed non-essential features for v1.
+g78,cycle,n./v.,/ˈsaɪ.kəl/,循環；週期,feedback cycle,A tight feedback cycle speeds up learning.
+g79,debris,n.,/ˈdeb.riː/,碎片；殘骸,clear debris,Crews cleared debris from the road after dusk.
+g80,decade,n.,/ˈdekeɪd/,十年,over the last decade,Web tools changed dramatically over the last decade.
+g81,decline,v./n.,/dɪˈklaɪn/,下降；婉拒,steady decline,Errors showed a steady decline after week two.
+g82,deduce,v.,/dɪˈdjuːs/,推斷；演繹,deduce from,You can deduce the meaning from surrounding context.
+g83,deficiency,n.,/dɪˈfɪʃ.ən.si/,缺乏；缺陷,nutrient deficiency,Practice tests expose gaps and deficiencies early.
+g84,deficit,n.,/ˈdef.ɪ.sɪt/,赤字；不足,sleep deficit,A sleep deficit hurts recall the next morning.
+g85,define,v.,/dɪˈfaɪn/,定義；界定,clearly defined,Clearly defined scope prevents scope creep.
+g86,definitive,adj.,/dɪˈfɪn.ɪ.tɪv/,決定性的；權威的,definitive guide,Official docs remain the definitive reference.
+g87,delegate,v./n.,/ˈdel.ɪ.ɡeɪt/,委派；代表,delegate tasks,Good leads delegate routine tasks effectively.
+g88,deliberate,adj./v.,/dɪˈlɪb.ər.ət/,故意的；審慎考慮,deliberate practice,Deliberate practice targets your weakest items.
+g89,denote,v.,/dɪˈnəʊt/,表示；象徵,denote a change,The badge denotes verified submissions.
+g90,depict,v.,/dɪˈpɪkt/,描繪；刻畫,depict accurately,The chart depicts retention across seven days.
+g91,deplete,v.,/dɪˈpliːt/,耗盡；使枯竭,deplete reserves,Skipping meals can deplete your energy fast.
+g92,deploy,v.,/dɪˈplɔɪ/,部署；調動,deploy to production,We deployed the hotfix after passing tests.
+g93,deprive,v.,/dɪˈpraɪv/,剝奪；使喪失,deprive sb of,Late-night scrolling deprives you of deep rest.
+g94,derive,v.,/dɪˈraɪv/,源自；推導出,derive from,Many English terms derive from Latin roots.
+g95,designate,v.,/ˈdez.ɪɡ.neɪt/,指定；標示,designated area,Use the designated folder for raw exports.
+g96,deteriorate,v.,/dɪˈtɪər.i.ə.reɪt/,惡化；退化,rapidly deteriorate,Audio quality deteriorates on unstable connections.
+g97,deviate,v.,/ˈdiː.vi.eɪt/,偏離；背離,deviate from,Do not deviate from the agreed data format.
+g98,devise,v.,/dɪˈvaɪz/,設計；想出,devise a strategy,They devised a faster way to index cards.
+g99,diagnose,v.,/ˌdaɪ.əɡˈnəʊz/,診斷；斷定,diagnose an issue,Logs helped diagnose the caching bug quickly.
+g100,diminish,v.,/dɪˈmɪn.ɪʃ/,減少；減弱,diminish over time,Distractions diminish when you use a timer.
+g101,discrepancy,n.,/dɪˈskrep.ən.si/,差異；不一致,a slight discrepancy,There was a discrepancy between the two test results.
+g102,discrete,adj.,/dɪˈskriːt/,離散的；獨立的,discrete steps,Break the problem down into discrete steps.
+g103,discriminate,v.,/dɪˈskrɪm.ɪ.neɪt/,區分；歧視,discriminate against,The law forbids employers from discriminating against applicants.
+g104,displace,v.,/dɪˈspleɪs/,取代；使流離失所,displace workers,Automation may displace some routine office jobs.
+g105,dispose,v.,/dɪˈspəʊz/,處理；處置,dispose of,Please dispose of old batteries properly.
+g106,disrupt,v.,/dɪsˈrʌpt/,中斷；擾亂,disrupt the market,A sudden power outage disrupted the live stream.
+g107,distinct,adj.,/dɪˈstɪŋkt/,明顯的；截然不同的,distinct advantage,Each mode serves a distinct purpose in the app.
+g108,distort,v.,/dɪˈstɔːt/,扭曲；歪曲,distort the truth,Wide-angle lenses can distort faces near the edge.
+g109,diverse,adj.,/daɪˈvɜːs/,多元的；多樣的,diverse background,The team brings together diverse viewpoints.
+g110,domain,n.,/dəʊˈmeɪn/,領域；網域,public domain,She built deep expertise in the healthcare domain.
+g111,dominant,adj.,/ˈdɒm.ɪ.nənt/,主導的；佔優勢的,dominant player,Mobile traffic has become the dominant channel.
+g112,draft,n./v.,/drɑːft/,草稿；起草,first draft,Finish a rough first draft before polishing wording.
+g113,drastic,adj.,/ˈdræs.tɪk/,劇烈的；激烈的,drastic measures,The company took drastic measures to cut costs.
+g114,duration,n.,/djʊəˈreɪ.ʃən/,持續時間；期間,for the duration of,Keep your phone silent for the duration of the exam.
+g115,dynamic,adj./n.,/daɪˈnæm.ɪk/,動態的；有活力的,dynamic pricing,The layout uses dynamic spacing for small screens.
+g116,eccentric,adj.,/ɪkˈsen.trɪk/,古怪的；異乎尋常的,eccentric habit,The professor was known for his eccentric lectures.
+g117,eliminate,v.,/iˈlɪm.ɪ.neɪt/,消除；淘汰,eliminate errors,Automated checks help eliminate simple typos.
+g118,emerge,v.,/ɪˈmɜːdʒ/,出現；浮現,emerge from,New patterns began to emerge from the survey.
+g119,emphasize,v.,/ˈem.fə.saɪz/,強調；著重,emphasize the importance,The teacher emphasized clarity over fancy words.
+g120,empirical,adj.,/ɪmˈpɪr.ɪ.kəl/,實證的；經驗上的,empirical evidence,Their claim is backed by strong empirical evidence.
+g121,enable,v.,/ɪˈneɪ.bəl/,使能夠；啟用,enable dark mode,You can enable notifications in the settings menu.
+g122,encounter,v./n.,/ɪnˈkaʊn.tər/,遇到；遭遇,encounter a bug,We encountered a minor bug during checkout.
+g123,enforce,v.,/ɪnˈfɔːs/,執行；強制實施,enforce rules,The platform enforces strict password requirements.
+g124,enhance,v.,/ɪnˈhɑːns/,提升；增強,enhance performance,Caching helps enhance page load performance.
+g125,enormous,adj.,/ɪˈnɔː.məs/,巨大的；龐大的,enormous potential,Small daily gains lead to enormous progress.
+g126,ensure,v.,/ɪnˈʃɔːr/,確保；保證,ensure accuracy,Double-check citations to ensure accuracy.
+g127,entity,n.,/ˈen.tɪ.ti/,實體；獨立存在物,legal entity,Each user profile is stored as a separate entity.
+g128,equivalent,adj./n.,/ɪˈkwɪv.əl.ənt/,等價的；相當物,be equivalent to,One hour of deep focus is equivalent to three distracted hours.
+g129,erode,v.,/ɪˈrəʊd/,侵蝕；削弱,erode trust,Frequent outages quickly erode user trust.
+g130,essential,adj.,/ɪˈsen.ʃəl/,必要的；本質的,essential skill,Time management is an essential skill for seniors.
+g131,establish,v.,/ɪˈstæb.lɪʃ/,建立；確立,establish a routine,Establish a simple morning routine and stick to it.
+g132,evaluate,v.,/ɪˈvæl.ju.eɪt/,評估；評價,evaluate options,We need to evaluate the trade-offs carefully.
+g133,evident,adj.,/ˈev.ɪ.dənt/,明顯的；顯然的,become evident,It is evident that she prepared thoroughly.
+g134,evolve,v.,/ɪˈvɒlv/,演變；進化,evolve over time,Products evolve as real user feedback arrives.
+g135,exceed,v.,/ɪkˈsiːd/,超過；超出,exceed expectations,Response times must not exceed two seconds.
+g136,exclude,v.,/ɪkˈskluːd/,排除；不包括,exclude from,Exclude archived entries from the default view.
+g137,execute,v.,/ˈek.sɪ.kjuːt/,執行；實施,execute a plan,Ideas matter less than how well you execute them.
+g138,exempt,adj./v.,/ɪɡˈzempt/,免除的；豁免,exempt from,Some courses are exempt from the final project.
+g139,exhaust,v./n.,/ɪɡˈzɔːst/,耗盡；使筋疲力盡,exhaust options,Do not exhaust yourself the night before the test.
+g140,exhibit,v./n.,/ɪɡˈzɪb.ɪt/,展現；展覽品,exhibit symptoms,High-performing teams exhibit clear ownership.
+g141,expand,v.,/ɪkˈspænd/,擴展；擴大,expand vocabulary,Reading broadly is the best way to expand vocabulary.
+g142,explicit,adj.,/ɪkˈsplɪs.ɪt/,明確的；清楚的,explicit instructions,Write explicit instructions so anyone can follow.
+g143,exploit,v.,/ɪkˈsplɔɪt/,利用；開發；剝削,exploit a vulnerability,Patch the bug before attackers exploit it.
+g144,expose,v.,/ɪkˈspəʊz/,揭露；暴露,expose to,Never expose secret API keys in client code.
+g145,extract,v./n.,/ɪkˈstrækt/,提取；摘錄,extract data,The script extracts key fields from raw logs.
+g146,facilitate,v.,/fəˈsɪl.ɪ.teɪt/,促進；使便利,facilitate learning,Visual aids facilitate faster understanding.
+g147,factor,n.,/ˈfæk.tər/,因素；要素,key factor,Consistency is a key factor in long-term growth.
+g148,feasible,adj.,/ˈfiː.zə.bəl/,可行的,technically feasible,Let’s check if the timeline is realistic and feasible.
+g149,fluctuate,v.,/ˈflʌk.tʃu.eɪt/,波動；起伏,fluctuate widely,"Daily scores fluctuate, so track weekly averages."
+g150,formulate,v.,/ˈfɔː.mjə.leɪt/,制定；明確表達,formulate a strategy,Formulate a clear thesis before outlining paragraphs.
+g151,foster,v.,/ˈfɒs.tər/,培養；促進,foster creativity,Open discussions foster better problem-solving.
+g152,framework,n.,/ˈfreɪm.wɜːk/,架構；框架,conceptual framework,Choose a lightweight framework for simple prototypes.
+g153,fundamental,adj.,/ˌfʌn.dəˈmen.təl/,基本的；根本的,fundamental principle,Master the fundamental concepts before shortcuts.
+g154,generate,v.,/ˈdʒen.ə.reɪt/,產生；生成,generate ideas,Brainstorming helps generate fresh angles.
+g155,genuine,adj.,/ˈdʒen.ju.ɪn/,真誠的；真正的,genuine interest,Readers quickly notice genuine enthusiasm.
+g156,grant,v./n.,/ɡrɑːnt/,授予；補助金,grant access,Only grant admin access to people who need it.
+g157,guarantee,v./n.,/ˌɡær.ənˈtiː/,保證；擔保,no guarantee,"Effort does not guarantee perfection, but it raises odds."
+g158,guideline,n.,/ˈɡaɪd.laɪn/,準則；指導方針,follow guidelines,Follow the formatting guidelines when submitting.
+g159,harness,v.,/ˈhɑː.nəs/,善用；駕馭,harness the power,Learn to harness spaced repetition effectively.
+g160,hence,adv.,/hens/,因此；所以,hence the name,"Demand surged, hence the temporary wait list."
+g161,hierarchy,n.,/ˈhaɪə.rɑː.ki/,階層；層級結構,visual hierarchy,Good typography creates a clear visual hierarchy.
+g162,highlight,v./n.,/ˈhaɪ.laɪt/,強調；亮點,highlight key points,Highlight key terms instead of whole paragraphs.
+g163,hypothesis,n.,/haɪˈpɒθ.ə.sɪs/,假設；假說,test a hypothesis,Run a small experiment to test your hypothesis.
+g164,identical,adj.,/aɪˈden.tɪ.kəl/,完全相同的,identical to,Both files produced identical checksums.
+g165,identify,v.,/aɪˈden.tɪ.faɪ/,識別；確認,identify patterns,Error logs help identify recurring bottlenecks.
+g166,illustrate,v.,/ˈɪl.ə.streɪt/,說明；舉例闡明,illustrate a point,Concrete examples illustrate abstract rules best.
+g167,implement,v.,/ˈɪm.plɪ.ment/,實施；實作,implement a feature,We implemented search filtering over the weekend.
+g168,imply,v.,/ɪmˈplaɪ/,暗示；意指,strongly imply,Silence does not always imply agreement.
+g169,impose,v.,/ɪmˈpəʊz/,強加；施加,impose a limit,Impose a time limit so you stay sharp.
+g170,incentive,n.,/ɪnˈsen.tɪv/,誘因；動機,strong incentive,Visible streaks act as a simple daily incentive.
+g171,inclined,adj.,/ɪnˈklaɪnd/,傾向於的,be inclined to,Users are inclined to skip long onboarding walls.
+g172,incorporate,v.,/ɪnˈkɔː.pər.eɪt/,納入；結合,incorporate feedback,We incorporated reader feedback into v2.
+g173,indicate,v.,/ˈɪn.dɪ.keɪt/,顯示；指出,indicate clearly,Arrows indicate the direction of data flow.
+g174,indispensable,adj.,/ˌɪn.dɪˈspen.sə.bəl/,不可或缺的,indispensable tool,Version control is an indispensable tool for coding.
+g175,induce,v.,/ɪnˈdjuːs/,引起；誘發,induce stress,Cluttered screens can induce decision fatigue.
+g176,infer,v.,/ɪnˈfɜːr/,推論；推測,infer from,Readers can infer the tone from word choice.
+g177,infrastructure,n.,/ˈɪn.frə.strʌk.tʃər/,基礎設施,cloud infrastructure,Reliable infrastructure keeps deployments calm.
+g178,inherent,adj.,/ɪnˈhɪər.ənt/,內在的；固有的,inherent risk,Every new venture carries inherent risk.
+g179,inhibit,v.,/ɪnˈhɪb.ɪt/,抑制；阻礙,inhibit growth,Perfectionism can inhibit creative output.
+g180,initial,adj.,/ɪˈnɪʃ.əl/,最初的；初步的,initial reaction,My initial guess turned out to be wrong.
+g181,initiate,v.,/ɪˈnɪʃ.i.eɪt/,發起；啟動,initiate a conversation,Don’t hesitate to initiate a quick check-in.
+g182,innovative,adj.,/ˈɪn.ə.və.tɪv/,創新的,innovative solution,They pitched an innovative way to reuse notes.
+g183,inspect,v.,/ɪnˈspekt/,檢查；視察,inspect elements,Use DevTools to inspect layout alignment.
+g184,install,v.,/ɪnˈstɔːl/,安裝；設置,install dependencies,Run the command to install missing packages.
+g185,integrate,v.,/ˈɪn.tɪ.ɡreɪt/,整合；融入,integrate with,The app integrates smoothly with local storage.
+g186,integrity,n.,/ɪnˈteɡ.rə.ti/,正直；完整性,data integrity,Backups protect data integrity after mistakes.
+g187,intense,adj.,/ɪnˈtens/,強烈的；緊張的,intense focus,Short bursts of intense focus beat marathon sessions.
+g188,interact,v.,/ˌɪn.təˈrækt/,互動；交互作用,interact with,Watch how new users interact with the menu.
+g189,intermediate,adj.,/ˌɪn.təˈmiː.di.ət/,中級的；中間的,intermediate level,These drills suit intermediate learners well.
+g190,interpret,v.,/ɪnˈtɜː.prɪt/,解讀；口譯,interpret results,Be careful not to over-interpret small samples.
+g191,interval,n.,/ˈɪn.tə.vəl/,間隔；間歇,time interval,Review tough cards at shorter intervals.
+g192,intervene,v.,/ˌɪn.təˈviːn/,介入；干預,intervene early,Mentors intervene early when projects stall.
+g193,intricate,adj.,/ˈɪn.trɪ.kət/,錯綜複雜的；精巧的,intricate detail,The interface hides intricate logic underneath.
+g194,intrinsic,adj.,/ɪnˈtrɪn.zɪk/,內在的；本質的,intrinsic motivation,Intrinsic motivation lasts longer than hype.
+g195,isolate,v.,/ˈaɪ.sə.leɪt/,隔離；孤立,isolate the cause,Simplify inputs to isolate the cause of failure.
+g196,justify,v.,/ˈdʒʌs.tɪ.faɪ/,證明正當；辯護,justify the cost,Fast results easily justify the setup effort.
+g197,legacy,n.,/ˈleɡ.ə.si/,遺產；舊系統,legacy code,Refactoring legacy code requires solid tests.
+g198,legitimate,adj.,/lɪˈdʒɪt.ə.mət/,合法的；正當的,legitimate concern,Privacy is a legitimate concern for every user.
+g199,leverage,v./n.,/ˈliː.vər.ɪdʒ/,槓桿作用；善加利用,leverage strengths,Leverage your strengths while patching weak spots.
+g200,liable,adj.,/ˈlaɪ.ə.bəl/,有責任的；容易的,be liable to,Rushed edits are liable to introduce regressions.
+g201,liberal,adj.,/ˈlɪb.ər.əl/,自由的；開明的,liberal arts,She plans to pursue a liberal arts degree.
+g202,likewise,adv.,/ˈlaɪk.waɪz/,同樣地；也,do likewise,"He finished early, and his partner did likewise."
+g203,logic,n.,/ˈlɒdʒ.ɪk/,邏輯；條理,follow the logic,I can follow the logic behind your decision.
+g204,lucrative,adj.,/ˈluː.krə.tɪv/,有利可圖的；賺錢的,lucrative market,EdTech has become a lucrative market worldwide.
+g205,magnify,v.,/ˈmæɡ.nɪ.faɪ/,放大；誇大,magnify the problem,Stress tends to magnify minor setbacks.
+g206,magnitude,n.,/ˈmæɡ.nɪ.tjuːd/,規模；嚴重程度,order of magnitude,They underestimated the magnitude of the task.
+g207,mandatory,adj.,/ˈmæn.də.tər.i/,強制的；必須的,mandatory requirement,Attendance at the briefing is mandatory.
+g208,manipulate,v.,/məˈnɪp.jə.leɪt/,操縱；熟練操作,manipulate data,The script lets you manipulate CSV rows easily.
+g209,margin,n.,/ˈmɑː.dʒɪn/,利潤空間；邊緣；幅度,narrow margin,They won the final match by a narrow margin.
+g210,mature,adj./v.,/məˈtʃʊər/,成熟的；到期,mature response,Taking responsibility is a sign of a mature response.
+g211,maximize,v.,/ˈmæk.sɪ.maɪz/,最大化,maximize efficiency,Batch similar tasks to maximize efficiency.
+g212,mechanism,n.,/ˈmek.ə.nɪ.zəm/,機制；構造,defense mechanism,Spaced repetition is a proven memory mechanism.
+g213,mediate,v.,/ˈmiː.di.eɪt/,調解；斡旋,mediate a dispute,A neutral mentor helped mediate the dispute.
+g214,merit,n./v.,/ˈmer.ɪt/,優點；值得,based on merit,Proposals are judged strictly on their merit.
+g215,methodology,n.,/ˌmeθ.əˈdɒl.ə.dʒi/,方法論,research methodology,Explain your research methodology in section two.
+g216,migrate,v.,/maɪˈɡreɪt/,遷移；移轉,migrate to the cloud,We migrated the database with zero downtime.
+g217,minimal,adj.,/ˈmɪn.ɪ.məl/,極少的；最低限度的,minimal effort,A minimal design keeps the focus on reading.
+g218,minimize,v.,/ˈmɪn.ɪ.maɪz/,最小化；降到最低,minimize distractions,Turn off notifications to minimize distractions.
+g219,modify,v.,/ˈmɒd.ɪ.faɪ/,修改；調整,modify a setting,You can modify the timer in the config file.
+g220,monitor,v./n.,/ˈmɒn.ɪ.tər/,監控；螢幕,monitor progress,Track weekly metrics to monitor your progress.
+g221,motivate,v.,/ˈməʊ.tɪ.veɪt/,激勵；促使,motivate students,Clear goals help motivate students to persist.
+g222,mutual,adj.,/ˈmjuː.tʃu.əl/,相互的；共同的,mutual respect,Good teamwork is built on mutual respect.
+g223,neglect,v./n.,/nɪˈɡlekt/,忽略；疏忽,neglect details,Never neglect basic grammar during revision.
+g224,neutral,adj.,/ˈnjuː.trəl/,中立的；中性的,stay neutral,Try to stay neutral when weighing both sides.
+g225,nevertheless,adv.,/ˌnev.ə.ðəˈles/,然而；不過,difficult; nevertheless,"The exam was tough; nevertheless, he stayed calm."
+g226,nonetheless,adv.,/ˌnʌn.ðəˈles/,儘管如此；依然,"risky, nonetheless","The plan was risky, yet it succeeded nonetheless."
+g227,norm,n.,/nɔːm/,規範；常態,social norm,Remote collaboration has become the new norm.
+g228,notable,adj.,/ˈnəʊ.tə.bəl/,值得注意的；顯著的,notable exception,Her essay was a notable improvement over last month.
+g229,notify,v.,/ˈnəʊ.tɪ.faɪ/,通知；告知,notify users,The app will notify you before the streak expires.
+g230,notion,n.,/ˈnəʊ.ʃən/,概念；觀念,vague notion,He had only a vague notion of how the API worked.
+g231,objective,n./adj.,/əbˈdʒek.tɪv/,目標；客觀的,objective view,State your main objective at the top of the doc.
+g232,obligate,v.,/ˈɒb.lɪ.ɡeɪt/,使有義務；強迫,be obligated to,Members are obligated to follow community rules.
+g233,obscure,adj./v.,/əbˈskjʊər/,模糊的；鮮為人知的,obscure detail,Don’t waste time memorizing obscure exceptions.
+g234,observe,v.,/əbˈzɜːv/,觀察；遵守,observe patterns,Observe how top essays structure their transitions.
+g235,obtain,v.,/əbˈteɪn/,獲得；取得,obtain permission,Obtain user consent before storing location data.
+g236,obvious,adj.,/ˈɒb.vi.əs/,明顯的,obvious choice,Testing on mobile was the obvious choice.
+g237,occupy,v.,/ˈɒk.jʊ.paɪ/,佔用；佔領,occupy space,Large images occupy too much memory on old phones.
+g238,occur,v.,/əˈkɜːr/,發生；出現,occur frequently,This error occurs when the token expires.
+g239,offset,v./n.,/ˈɒf.set/,抵銷；補償,offset the cost,Higher efficiency helped offset the upfront cost.
+g240,omit,v.,/əˈmɪt/,省略；遺漏,omit details,Omit unnecessary adjectives to tighten your prose.
+g241,ongoing,adj.,/ˈɒn.ɡəʊ.ɪŋ/,進行中的；持續的,ongoing project,Vocabulary tuning is an ongoing project.
+g242,optimal,adj.,/ˈɒp.tɪ.məl/,最佳的；最適宜的,optimal performance,Seven to eight hours of sleep is optimal for memory.
+g243,optimize,v.,/ˈɒp.tɪ.maɪz/,優化；最佳化,optimize images,Compress assets to optimize load speed.
+g244,orient,v.,/ˈɔː.ri.ent/,使適應；朝向,orient yourself,Take a minute to orient yourself with the new UI.
+g245,outcome,n.,/ˈaʊt.kʌm/,結果；成果,positive outcome,"Focus on inputs you control, not just the outcome."
+g246,outline,n./v.,/ˈaʊt.laɪn/,大綱；概述,rough outline,Draft a rough outline before writing the essay.
+g247,overall,adj./adv.,/ˌəʊ.vərˈɔːl/,整體的；總體而言,overall score,Your overall score improved by ten percent.
+g248,overlap,v./n.,/ˌəʊ.vəˈlæp/,重疊；交叉,overlap with,Make sure the two schedules do not overlap.
+g249,overlook,v.,/ˌəʊ.vəˈlʊk/,忽略；俯瞰,easy to overlook,It is easy to overlook a missing comma in JSON.
+g250,overwhelm,v.,/ˌəʊ.vəˈwelm/,使不知所措；壓垮,feel overwhelmed,Don’t let a huge backlog overwhelm you.
+g251,paradigm,n.,/ˈpær.ə.daɪm/,典範；模式,paradigm shift,AI coding tools sparked a paradigm shift.
+g252,parallel,adj./n.,/ˈpær.ə.lel/,平行的；相似物,run in parallel,Run the unit tests in parallel to save time.
+g253,parameter,n.,/pəˈræm.ɪ.tər/,參數；範圍,set parameters,Define clear parameters for each function.
+g254,participate,v.,/pɑːˈtɪs.ɪ.peɪt/,參與；參加,participate in,Students who participate in class retain more.
+g255,passive,adj.,/ˈpæs.ɪv/,被動的；消極的,passive review,Passive rereading is weaker than active recall.
+g256,perceive,v.,/pəˈsiːv/,察覺；看待,perceive as,Users perceive fast apps as more reliable.
+g257,periodically,adv.,/ˌpɪə.riˈɒd.ɪ.kəl.i/,定期地；偶爾,check periodically,Review archived words periodically.
+g258,persist,v.,/pəˈsɪst/,堅持；持續存在,persist in,"If the bug persists, clear your browser cache."
+g259,perspective,n.,/pəˈspek.tɪv/,觀點；視角,broad perspective,Talking to users gives you a fresh perspective.
+g260,phenomenon,n.,/fəˈnɒm.ɪ.nən/,現象,natural phenomenon,Social burnout is a growing phenomenon.
+g261,plausible,adj.,/ˈplɔː.zə.bəl/,合理的；看似可信的,plausible explanation,That sounds like a plausible explanation.
+g262,portion,n.,/ˈpɔː.ʃən/,部分；一份,a large portion,Reading takes up a large portion of the test.
+g263,pose,v.,/pəʊz/,構成；提出（問題）,pose a threat,Weak passwords pose a serious security risk.
+g264,potential,n./adj.,/pəˈten.ʃəl/,潛力；潛在的,full potential,Mock exams help you reach your full potential.
+g265,practical,adj.,/ˈpræk.tɪ.kəl/,實用的；實際的,practical advice,She gave practical advice for managing exam nerves.
+g266,precede,v.,/prɪˈsiːd/,在…之前發生,precede by,A brief warm-up should precede heavy squats.
+g267,precise,adj.,/prɪˈsaɪs/,精確的；準確的,precise wording,Use precise wording when writing definitions.
+g268,predict,v.,/prɪˈdɪkt/,預測；預言,predict trends,It is hard to predict viral social trends.
+g269,predominant,adj.,/prɪˈdɒm.ɪ.nənt/,佔主導地位的；顯著的,predominant reason,Cost was the predominant reason they switched.
+g270,preliminary,adj.,/prɪˈlɪm.ɪ.nər.i/,初步的；預備的,preliminary results,Preliminary results look very promising.
+g271,premise,n.,/ˈprem.ɪs/,前提；假定,basic premise,The app is built on a simple premise.
+g272,prevail,v.,/prɪˈveɪl/,盛行；戰勝,prevail over,Steady habits prevail over short bursts of hype.
+g273,previous,adj.,/ˈpriː.vi.əs/,先前的；以前的,previous version,The previous version lacked dark mode.
+g274,primary,adj.,/ˈpraɪ.mər.i/,主要的；首要的,primary goal,Accuracy is our primary goal for this batch.
+g275,principal,adj./n.,/ˈprɪn.sə.pəl/,主要的；校長；本金,principal cause,Sleep loss was the principal cause of errors.
+g276,prior,adj.,/ˈpraɪər/,先前的；優先的,prior experience,No prior coding experience is required.
+g277,priority,n.,/praɪˈɒr.ə.ti/,優先事項,top priority,Fixing login bugs is our top priority.
+g278,proceed,v.,/prəˈsiːd/,繼續進行；前進,proceed with,We can proceed with the rollout on Monday.
+g279,profound,adj.,/prəˈfaʊnd/,深刻的；深遠的,profound impact,Good mentors leave a profound impact.
+g280,prohibit,v.,/prəˈhɪb.ɪt/,禁止；阻止,prohibit from,The rules prohibit sharing account passwords.
+g281,prominent,adj.,/ˈprɒm.ɪ.nənt/,突出的；著名的,prominent role,Place the search bar in a prominent spot.
+g282,promote,v.,/prəˈməʊt/,促進；推廣；晉升,promote awareness,Use short clips to promote the new feature.
+g283,prompt,v./adj./n.,/prɒmpt/,促使；迅速的；提示詞,prompt reply,Clear prompts lead to better AI outputs.
+g284,proportion,n.,/prəˈpɔː.ʃən/,比例；部分,a high proportion,A high proportion of users visit on mobile.
+g285,prospect,n.,/ˈprɒs.pekt/,前景；可能性,bright prospect,The project has a bright prospect ahead.
+g286,protocol,n.,/ˈprəʊ.tə.kɒl/,協定；規程,security protocol,Follow the standard security protocol.
+g287,provoke,v.,/prəˈvəʊk/,激起；挑釁,provoke debate,The article provoked lively debate online.
+g288,pursue,v.,/pəˈsjuː/,追求；從事,pursue a career,She hopes to pursue a career in psychology.
+g289,qualitative,adj.,/ˈkwɒl.ɪ.tə.tɪv/,質性的；品質上的,qualitative feedback,Interviews provide rich qualitative feedback.
+g290,quantitative,adj.,/ˈkwɒn.tɪ.tə.tɪv/,量化的；數量上的,quantitative data,Combine surveys with quantitative data.
+g291,radical,adj.,/ˈræd.ɪ.kəl/,徹底的；激進的,radical change,The redesign brought a radical change in flow.
+g292,random,adj.,/ˈræn.dəm/,隨機的,random order,Shuffle the flashcards in random order.
+g293,range,n./v.,/reɪndʒ/,範圍；涵蓋,wide range,The quiz covers a wide range of topics.
+g294,ratio,n.,/ˈreɪ.ʃi.əʊ/,比率；比例,signal-to-noise ratio,Improve the signal-to-noise ratio in your notes.
+g295,rational,adj.,/ˈræʃ.ən.əl/,理性的；合理的,rational decision,Wait until you calm down to make a rational decision.
+g296,reconcile,v.,/ˈrek.ən.saɪl/,調和；和解,reconcile differences,Both teams worked to reconcile their differences.
+g297,redundant,adj.,/rɪˈdʌn.dənt/,多餘的；冗長的,redundant code,Delete redundant code to keep files readable.
+g298,refine,v.,/rɪˈfaɪn/,精煉；改善,refine a draft,Read aloud to refine the rhythm of your draft.
+g299,reflect,v.,/rɪˈflekt/,反映；反思,reflect on,Take five minutes to reflect on today’s mistakes.
+g300,reform,v./n.,/rɪˈfɔːm/,改革；改善,education reform,The proposal calls for gradual reform.
+g301,regulate,v.,/ˈreɡ.jʊ.leɪt/,規範；調節,regulate the industry,New laws aim to regulate data privacy online.
+g302,reinforce,v.,/ˌriː.ɪnˈfɔːs/,強化；加強,reinforce a habit,Quizzes help reinforce what you just studied.
+g303,reject,v.,/rɪˈdʒekt/,拒絕；駁回,reject a proposal,The team rejected the idea due to high costs.
+g304,relevant,adj.,/ˈrel.ə.vənt/,相關的；切題的,relevant experience,Keep your examples relevant to the essay topic.
+g305,reliable,adj.,/rɪˈlaɪ.ə.bəl/,可靠的；可信賴的,reliable source,Always verify facts using a reliable source.
+g306,relieve,v.,/rɪˈliːv/,減輕；緩解,relieve stress,A short walk can relieve stress after class.
+g307,remedy,n./v.,/ˈrem.ə.di/,補救辦法；糾正,effective remedy,Clear documentation is the best remedy for confusion.
+g308,render,v.,/ˈren.dər/,致使；渲染；提供,render useless,The outage rendered the service temporarily useless.
+g309,replicate,v.,/ˈrep.lɪ.keɪt/,複製；重現,replicate results,Other labs failed to replicate the experiment.
+g310,reputation,n.,/ˌrep.jʊˈteɪ.ʃən/,名聲；聲譽,build a reputation,The shop built a reputation for fast service.
+g311,request,v./n.,/rɪˈkwest/,請求；要求,submit a request,You can submit a feature request on GitHub.
+g312,require,v.,/rɪˈkwaɪər/,需要；要求,require effort,Mastering a language requires consistent effort.
+g313,reside,v.,/rɪˈzaɪd/,居住；存在於,reside in,All user configs reside in a local folder.
+g314,resilient,adj.,/rɪˈzɪl.jənt/,有韌性的；能迅速恢復的,resilient mindset,She stayed resilient despite repeated setbacks.
+g315,resolve,v./n.,/rɪˈzɒlv/,解決；決心,resolve an issue,Rebooting the app helped resolve the crash.
+g316,resource,n.,/rɪˈzɔːs/,資源；資料,learning resource,Official docs are a great free resource.
+g317,respond,v.,/rɪˈspɒnd/,回應；回覆,respond quickly,The server failed to respond within ten seconds.
+g318,restore,v.,/rɪˈstɔːr/,恢復；修復,restore a backup,We restored the database from yesterday’s backup.
+g319,restrain,v.,/rɪˈstreɪn/,克制；抑制,restrain yourself,Restrain yourself from checking social media while studying.
+g320,restrict,v.,/rɪˈstrɪkt/,限制；約束,restrict access,Restrict access to sensitive admin panels.
+g321,retain,v.,/rɪˈteɪn/,保留；記住,retain information,Active recall helps you retain information longer.
+g322,retrieve,v.,/rɪˈtriːv/,檢索；取回,retrieve data,The query retrieves the latest twenty entries.
+g323,reveal,v.,/rɪˈviːl/,揭露；顯示,reveal the truth,The analytics reveal where users drop off.
+g324,reverse,v./adj./n.,/rɪˈvɜːs/,反轉；相反的,reverse order,Sort the list in reverse chronological order.
+g325,revise,v.,/rɪˈvaɪz/,修訂；複習,revise a draft,Revise your essay carefully before submitting.
+g326,revolutionize,v.,/ˌrev.əˈluː.ʃən.aɪz/,徹底改變；革新,revolutionize the workflow,AI tools have revolutionized solo web development.
+g327,rigid,adj.,/ˈrɪdʒ.ɪd/,僵硬的；死板的,rigid rules,Avoid overly rigid schedules that leave no buffer.
+g328,rigorous,adj.,/ˈrɪɡ.ər.əs/,嚴格的；嚴謹的,rigorous testing,The update passed rigorous testing before release.
+g329,robust,adj.,/rəʊˈbʌst/,強健的；穩固的,robust system,Error handling makes the app much more robust.
+g330,route,n./v.,/ruːt/,路線；路由,alternative route,We took an alternative route to avoid traffic.
+g331,routine,n./adj.,/ruːˈtiːn/,常規；例行公事,daily routine,A simple daily routine reduces decision fatigue.
+g332,saturate,v.,/ˈsætʃ.ə.reɪt/,使飽和；滲透,saturated market,It is hard to stand out in a saturated market.
+g333,scale,n./v.,/skeɪl/,規模；擴展,large scale,Test small before trying to scale globally.
+g334,scarce,adj.,/skeəs/,稀缺的；缺乏的,scarce resources,Time is our most scarce resource during exams.
+g335,scenario,n.,/sɪˈnɑː.ri.əʊ/,情境；假設情況,worst-case scenario,Plan ahead for the worst-case scenario.
+g336,schedule,n./v.,/ˈʃed.juːl/,時間表；安排,tight schedule,"Despite a tight schedule, he finished on time."
+g337,scheme,n./v.,/skiːm/,計畫；配色方案,color scheme,The app uses a dark cyberpunk color scheme.
+g338,scope,n.,/skəʊp/,範圍；眼界,project scope,Keep the project scope small for the first release.
+g339,scrutinize,v.,/ˈskruː.tɪ.naɪz/,仔細檢查；審查,scrutinize details,Scrutinize every line of code before merging.
+g340,sector,n.,/ˈsek.tər/,部門；產業領域,tech sector,Demand in the tech sector remains strong.
+g341,secure,adj./v.,/sɪˈkjʊər/,安全的；確保獲得,secure connection,Always use a secure connection for logins.
+g342,seek,v.,/siːk/,尋求；尋找,seek feedback,Seek honest feedback from real users early.
+g343,segment,n./v.,/ˈseɡ.mənt/,部分；市場區隔,target segment,Focus on one target segment at a time.
+g344,select,v./adj.,/sɪˈlekt/,選擇；精選的,select an option,Select the difficulty level that matches you.
+g345,sensitive,adj.,/ˈsen.sɪ.tɪv/,敏感的；機密的,sensitive data,Encrypt all sensitive data stored in the database.
+g346,sequence,n.,/ˈsiː.kwəns/,順序；序列,in sequence,Complete the warm-up drills in sequence.
+g347,severe,adj.,/sɪˈvɪər/,嚴重的；嚴厲的,severe shortage,The bug caused a severe drop in conversions.
+g348,shift,v./n.,/ʃɪft/,轉變；輪班,shift focus,Shift focus to your weakest subjects this week.
+g349,shrink,v.,/ʃrɪŋk/,縮小；縮水,shrink the gap,Daily practice helps shrink the gap quickly.
+g350,simulate,v.,/ˈsɪm.jʊ.leɪt/,模擬；模仿,simulate exam conditions,Use a timer to simulate real exam conditions.
+g351,simultaneous,adj.,/ˌsɪm.əlˈteɪ.ni.əs/,同時的,simultaneous translation,The tool supports simultaneous editing by two users.
+g352,skeptical,adj.,/ˈskep.tɪ.kəl/,懷疑的；持保留態度的,be skeptical of,Stay skeptical of overnight success claims.
+g353,solely,adv.,/ˈsəʊl.li/,僅僅；單獨地,rely solely on,Do not rely solely on passive reading.
+g354,sophisticated,adj.,/səˈfɪs.tɪ.keɪ.tɪd/,複雜精密的；老練的,sophisticated algorithm,A simple rule often beats a sophisticated algorithm.
+g355,source,n.,/sɔːs/,來源；原始碼,source code,Keep the source code clean and well-named.
+g356,specific,adj.,/spəˈsɪf.ɪk/,具體的；特定的,specific goal,Set a specific goal for each study block.
+g357,specify,v.,/ˈspes.ɪ.faɪ/,明確說明；指定,specify requirements,Specify the exact output format you expect.
+g358,speculate,v.,/ˈspek.jʊ.leɪt/,推測；投機,speculate about,Check the logs instead of speculating about the bug.
+g359,spontaneous,adj.,/spɒnˈteɪ.ni.əs/,自發的；即興的,spontaneous decision,They took a spontaneous trip after finals.
+g360,stabilize,v.,/ˈsteɪ.bə.laɪz/,使穩定；穩住,stabilize performance,The hotfix helped stabilize server latency.
+g361,standardize,v.,/ˈstæn.də.daɪz/,標準化,standardize format,Standardize JSON keys across every batch.
+g362,static,adj.,/ˈstæt.ɪk/,靜態的；不變的,static site,Deploy static sites quickly with Netlify or Vercel.
+g363,status,n.,/ˈsteɪ.təs/,狀態；地位,current status,Check the current status on the dashboard.
+g364,stimulate,v.,/ˈstɪm.jʊ.leɪt/,刺激；激發,stimulate interest,Interactive quizzes stimulate deeper engagement.
+g365,straightforward,adj.,/ˌstreɪtˈfɔː.wəd/,直接的；簡單明瞭的,straightforward process,Importing CSV files is a straightforward process.
+g366,strategy,n.,/ˈstræt.ə.dʒi/,策略；戰略,effective strategy,Elimination is an effective strategy for MCQs.
+g367,strict,adj.,/strɪkt/,嚴格的；嚴密的,strict deadline,Work backward from a strict deadline.
+g368,structure,n./v.,/ˈstrʌk.tʃər/,結構；組織,clear structure,A clear structure makes essays easy to grade.
+g369,submit,v.,/səbˈmɪt/,提交；服從,submit a form,Review your answers before you submit the form.
+g370,subordinate,adj./n.,/səˈbɔː.dɪ.nət/,從屬的；部屬,subordinate clause,Watch punctuation around every subordinate clause.
+g371,subsequent,adj.,/ˈsʌb.sɪ.kwənt/,隨後的；後來的,subsequent updates,Subsequent updates fixed the mobile scrolling bug.
+g372,substantial,adj.,/səbˈstæn.ʃəl/,大量的；實質的,substantial progress,She made substantial progress in two months.
+g373,subtle,adj.,/ˈsʌt.əl/,細微的；微妙的,subtle difference,Notice the subtle difference between the two verbs.
+g374,sufficient,adj.,/səˈfɪʃ.ənt/,足夠的；充分的,sufficient time,Allow sufficient time for final proofreading.
+g375,summarize,v.,/ˈsʌm.ə.raɪz/,總結；概括,summarize findings,Summarize each paragraph in a single sentence.
+g376,superficial,adj.,/ˌsuː.pəˈfɪʃ.əl/,表面的；膚淺的,superficial understanding,Avoid superficial memorization without context.
+g377,supplement,n./v.,/ˈsʌp.lɪ.mənt/,補充；增刊,supplement learning,Use podcasts to supplement textbook reading.
+g378,suppress,v.,/səˈpres/,壓制；隱藏,suppress errors,Never silently suppress runtime errors.
+g379,surge,n./v.,/sɜːdʒ/,激增；湧現,traffic surge,The server handled the sudden traffic surge well.
+g380,surpass,v.,/səˈpɑːs/,超越；勝過,surpass expectations,Her final score surpassed everyone’s expectations.
+g381,sustain,v.,/səˈsteɪn/,維持；承受,sustain momentum,Small wins help sustain momentum over months.
+g382,switch,v./n.,/swɪtʃ/,切換；開關,switch tabs,Avoid switching tabs while deep in focus.
+g383,symbolize,v.,/ˈsɪm.bə.laɪz/,象徵；代表,symbolize growth,Green badges symbolize completed milestones.
+g384,symptom,n.,/ˈsɪmp.təm/,症狀；徵兆,common symptom,Slow loading is often a symptom of oversized assets.
+g385,synthesize,v.,/ˈsɪn.θə.saɪz/,綜合；合成,synthesize ideas,Great essays synthesize ideas from multiple sources.
+g386,tackle,v.,/ˈtæk.əl/,處理；應對,tackle a problem,Tackle the hardest task first thing in the morning.
+g387,tangible,adj.,/ˈtæn.dʒə.bəl/,有形的；實質的,tangible results,Shipping early gives you tangible results.
+g388,target,n./v.,/ˈtɑː.ɡɪt/,目標；針對,target audience,Write clearly for your target audience.
+g389,temporary,adj.,/ˈtem.pər.ər.i/,暫時的；臨時的,temporary fix,Apply a temporary fix until the full patch is ready.
+g390,tendency,n.,/ˈten.dən.si/,傾向；趨勢,have a tendency to,We have a tendency to rush the final step.
+g391,tentative,adj.,/ˈten.tə.tɪv/,暫定的；猶豫的,tentative schedule,Here is a tentative schedule for next week.
+g392,terminate,v.,/ˈtɜː.mɪ.neɪt/,終止；結束,terminate a process,Terminate any unused background processes.
+g393,theme,n.,/θiːm/,主題；佈景主題,dark theme,Many developers prefer a dark theme at night.
+g394,theory,n.,/ˈθɪə.ri/,理論；學說,in theory,"The plan sounds great in theory, now test it."
+g395,threshold,n.,/ˈθreʃ.həʊld/,門檻；臨界值,pass the threshold,"Once you pass the threshold, it gets much easier."
+g396,thrive,v.,/θraɪv/,茁壯成長；繁榮,thrive under pressure,Some teams thrive under tight deadlines.
+g397,tolerate,v.,/ˈtɒl.ə.reɪt/,容忍；耐受,tolerate uncertainty,Founders must learn to tolerate uncertainty.
+g398,trace,v./n.,/treɪs/,追蹤；痕跡,trace the bug,Trace the bug back to the exact commit.
+g399,trait,n.,/treɪt/,特質；特性,key trait,Curiosity is a key trait of fast learners.
+g400,transfer,v./n.,/trænsˈfɜːr/,轉移；轉換,transfer knowledge,Projects help transfer knowledge into real skills.
+g401,transform,v.,/trænsˈfɔːm/,轉變；徹底改變,transform into,Feedback can transform a rough draft into a solid essay.
+g402,transition,n./v.,/trænˈzɪʃ.ən/,過渡；轉型,smooth transition,Clear headings create a smooth transition between sections.
+g403,transmit,v.,/trænzˈmɪt/,傳輸；傳播,transmit data,HTTPS encrypts data as it is transmitted.
+g404,transparent,adj.,/trænsˈpær.ənt/,透明的；公開的,transparent process,Keep the grading rubric clear and transparent.
+g405,trigger,v./n.,/ˈtrɪɡ.ər/,觸發；引起,trigger an event,Clicking the button triggers the import dialog.
+g406,trivial,adj.,/ˈtrɪv.i.əl/,微不足道的；瑣碎的,trivial detail,Do not stall on trivial details before launching.
+g407,turbulent,adj.,/ˈtɜː.bjʊ.lənt/,動盪的；混亂的,turbulent times,Good habits keep you steady in turbulent times.
+g408,ultimate,adj.,/ˈʌl.tɪ.mət/,最終的；終極的,ultimate goal,Fluency is the ultimate goal of daily drills.
+g409,undergo,v.,/ˌʌn.dəˈɡəʊ/,經歷；承受,undergo changes,The app underwent several rounds of polish.
+g410,underlying,adj.,/ˌʌn.dəˈlaɪ.ɪŋ/,潛在的；根本的,underlying cause,"Fix the underlying cause, not just the symptom."
+g411,undermine,v.,/ˌʌn.dəˈmaɪn/,削弱；破壞,undermine confidence,Constant comparison can undermine your confidence.
+g412,undertake,v.,/ˌʌn.dəˈteɪk/,承擔；著手進行,undertake a project,She decided to undertake a solo coding challenge.
+g413,unfold,v.,/ʌnˈfəʊld/,展開；顯露,unfold gradually,Wait to see how the story unfolds in chapter two.
+g414,uniform,adj./n.,/ˈjuː.nɪ.fɔːm/,一致的；統一的；制服,uniform format,Use a uniform format for all CSV rows.
+g415,unique,adj.,/juːˈniːk/,獨特的；唯一的,unique ID,Every word card must carry a unique ID.
+g416,update,v./n.,/ʌpˈdeɪt/,更新,latest update,The latest update improved mobile layout spacing.
+g417,upgrade,v./n.,/ʌpˈɡreɪd/,升級；提升,upgrade performance,Upgrading storage solved the slow boot issue.
+g418,uphold,v.,/ʌpˈhəʊld/,維護；堅持,uphold standards,Editors uphold strict accuracy standards.
+g419,urgent,adj.,/ˈɜː.dʒənt/,緊急的；迫切的,urgent fix,Push an urgent fix if login stops working.
+g420,utilize,v.,/ˈjuː.tɪ.laɪz/,利用；運用,utilize resources,Utilize short commute breaks for quick reviews.
+g421,vague,adj.,/veɪɡ/,模糊的；不明確的,vague description,Avoid vague descriptions in your bug reports.
+g422,valid,adj.,/ˈvæl.ɪd/,有效的；合理的,valid point,She raised a valid point about readability.
+g423,validate,v.,/ˈvæl.ɪ.deɪt/,驗證；確認有效,validate input,Always validate user input before parsing CSV.
+g424,vanish,v.,/ˈvæn.ɪʃ/,消失；絕跡,vanish suddenly,The warning vanished once we cleared the cache.
+g425,variable,n./adj.,/ˈveə.ri.ə.bəl/,變數；多變的,key variable,Test one variable at a time when debugging.
+g426,variation,n.,/ˌveə.riˈeɪ.ʃən/,變化；變體,slight variation,Each region has its own variation of the dish.
+g427,vary,v.,/ˈveə.ri/,不同；變化,vary widely,Study habits vary widely from person to person.
+g428,vast,adj.,/vɑːst/,廣大的；龐大的,vast majority,The vast majority of learners prefer short sessions.
+g429,verify,v.,/ˈver.ɪ.faɪ/,查證；核實,verify facts,Verify every date before publishing the article.
+g430,versatile,adj.,/ˈvɜː.sə.taɪl/,多才多藝的；多用途的,versatile tool,JavaScript is a versatile tool for web prototypes.
+g431,via,prep.,/ˈvaɪ.ə/,經由；透過,via email,You can submit feedback via the contact link.
+g432,viable,adj.,/ˈvaɪ.ə.bəl/,可行的；能存活的,viable option,A static site is a viable option for v1.
+g433,vigorous,adj.,/ˈvɪɡ.ər.əs/,充滿活力的；強有力的,vigorous exercise,Vigorous exercise boosts focus for hours.
+g434,violate,v.,/ˈvaɪ.ə.leɪt/,違反；侵犯,violate rules,Copying without credit violates academic rules.
+g435,virtual,adj.,/ˈvɜː.tʃu.əl/,虛擬的；實質上的,virtual environment,Run tests inside a clean virtual environment.
+g436,visible,adj.,/ˈvɪz.ə.bəl/,可見的；明顯的,visible progress,Charts make daily progress clearly visible.
+g437,vital,adj.,/ˈvaɪ.təl/,極其重要的；攸關生死的,vital role,Rest plays a vital role in muscle recovery.
+g438,vivid,adj.,/ˈvɪv.ɪd/,生動的；鮮明的,vivid example,A vivid example makes definitions stick.
+g439,volatile,adj.,/ˈvɒl.ə.taɪl/,不穩定的；易波動的,volatile market,Avoid relying on volatile short-term hype.
+g440,volume,n.,/ˈvɒl.juːm/,音量；數量；體積,high volume,The server handles a high volume of requests.
+g441,voluntary,adj.,/ˈvɒl.ən.tər.i/,自願的；志願的,voluntary work,Participation in the beta test is voluntary.
+g442,widespread,adj.,/ˌwaɪdˈspred/,廣泛的；普遍的,widespread adoption,Dark mode saw widespread adoption across apps.
+g443,withdraw,v.,/wɪðˈdrɔː/,撤回；退出；提款,withdraw an application,You can withdraw your submission before the deadline.
+g444,withstand,v.,/wɪðˈstænd/,承受；抵擋,withstand pressure,Good designs withstand heavy real-world usage.
+g445,witness,v./n.,/ˈwɪt.nəs/,目擊；見證,witness a shift,We witnessed a major shift toward mobile learning.
+g446,worthwhile,adj.,/ˌwɜːθˈwaɪl/,值得的；有價值的,worthwhile effort,Building your own study app is a worthwhile effort.
+g447,yield,v./n.,/jiːld/,產生；屈服；產量,yield results,Consistent review will eventually yield results.
+g448,accelerate,v.,/əkˈsel.ə.reɪt/,加速；促進,accelerate growth,Templates accelerate repetitive setup tasks.
+g449,accessible,adj.,/əkˈses.ə.bəl/,易於使用的；可取得的,accessible design,Keep fonts readable for an accessible design.
+g450,accommodate,v.,/əˈkɒm.ə.deɪt/,容納；適應；提供住宿,accommodate needs,The layout adapts to accommodate small screens.
+g451,accomplish,v.,/əˈkʌm.plɪʃ/,完成；達成,accomplish a goal,Break big goals down so you accomplish them daily.
+g452,accountable,adj.,/əˈkaʊn.tə.bəl/,負有責任的,hold accountable,Hold yourself accountable with a simple checklist.
+g453,accumulate,v.,/əˈkjuː.mjʊ.leɪt/,累積；堆積,accumulate debt,Skipped reviews accumulate faster than you expect.
+g454,accurate,adj.,/ˈæk.jʊ.rət/,準確的；精確的,accurate data,Accurate data leads to smarter decisions.
+g455,achieve,v.,/əˈtʃiːv/,達成；實現,achieve balance,Strive to achieve balance between study and rest.
+g456,activate,v.,/ˈæk.tɪ.veɪt/,啟動；啟用,activate a feature,Click the toggle to activate offline mode.
+g457,acute,adj.,/əˈkjuːt/,敏銳的；嚴重的；急性的,acute shortage,The region faced an acute shortage of clean water.
+g458,adequate,adj.,/ˈæd.ə.kwət/,足夠的；適當的,adequate sleep,Adequate sleep keeps your working memory sharp.
+g459,adhere,v.,/ədˈhɪər/,遵守；堅持；黏附,adhere to,Adhere to the schema so imports never break.
+g460,adjacent,adj.,/əˈdʒeɪ.sənt/,鄰近的；毗連的,adjacent to,Place the cancel button adjacent to confirm.
+g461,adjust,v.,/əˈdʒʌst/,調整；適應,adjust settings,Adjust font size for comfortable night reading.
+g462,administer,v.,/ədˈmɪn.ɪ.stər/,管理；執行；施予,administer a test,Teachers administer mock exams every month.
+g463,advocate,v./n.,/ˈæd.və.keɪt/,提倡；擁護者,advocate for,"She advocates for simpler, calmer user interfaces."
+g464,aesthetic,adj./n.,/esˈθet.ɪk/,美學的；審美感,clean aesthetic,Users appreciate a clean aesthetic without clutter.
+g465,affiliate,v./n.,/əˈfɪl.i.eɪt/,附屬；聯繫；合作機構,affiliated with,The club is affiliated with the student union.
+g466,affirm,v.,/əˈfɜːm/,肯定；證實,affirm a decision,Positive feedback affirmed their product direction.
+g467,aggregate,v./n.,/ˈæɡ.rɪ.ɡeɪt/,匯總；總計,aggregate data,The dashboard aggregates weekly review counts.
+g468,agile,adj.,/ˈædʒ.aɪl/,敏捷的；靈活的,agile workflow,Small teams thrive with an agile workflow.
+g469,align,v.,/əˈlaɪn/,對齊；使一致,align with,Align daily tasks with your long-term target.
+g470,alleviate,v.,/əˈliː.vi.eɪt/,減輕；緩和,alleviate pain,Stretching helps alleviate stiffness after workouts.
+g471,alter,v.,/ˈɒl.tər/,改變；修改,alter the plan,Bad weather forced them to alter the route.
+g472,amend,v.,/əˈmend/,修訂；改善,amend a document,We amended the guide to fix two typos.
+g473,amplify,v.,/ˈæm.plɪ.faɪ/,放大；增強,amplify a message,Clear visuals amplify the impact of a pitch.
+g474,analogy,n.,/əˈnæl.ə.dʒi/,類比；比喻,draw an analogy,A simple analogy makes hard concepts click.
+g475,anchor,n./v.,/ˈæŋ.kər/,錨；固定,anchor habit,Pair a new habit with an existing anchor habit.
+g476,annotate,v.,/ˈæn.ə.teɪt/,註解；標註,annotate text,Annotate tricky sentences while reading articles.
+g477,anomaly,n.,/əˈnɒm.ə.li/,異常；反常現象,detect an anomaly,Alerts fired after detecting an anomaly in latency.
+g478,anonymous,adj.,/əˈnɒn.ɪ.məs/,匿名的,anonymous feedback,Anonymous surveys encourage more honest answers.
+g479,append,v.,/əˈpend/,附加；在末尾添加,append to a list,Append the new batch directly to your array.
+g480,applicable,adj.,/əˈplɪk.ə.bəl/,適用的；合適的,applicable to,These shortcuts are applicable to any editor.
+g481,appreciate,v.,/əˈpriː.ʃi.eɪt/,欣賞；感謝；理解,appreciate help,"Users appreciate quick, honest status updates."
+g482,approach,n./v.,/əˈprəʊtʃ/,方法；接近,practical approach,Take a step-by-step approach to tough problems.
+g483,appropriate,adj.,/əˈprəʊ.pri.ət/,適當的；合適的,appropriate tone,Choose an appropriate tone for formal emails.
+g484,approximate,adj./v.,/əˈprɒk.sɪ.mət/,大約的；近似,approximate value,Give an approximate estimate if exact data is missing.
+g485,arbitrary,adj.,/ˈɑː.bɪ.trər.i/,任意的；武斷的,arbitrary limit,Avoid setting arbitrary limits without a reason.
+g486,archive,n./v.,/ˈɑː.kaɪv/,封存；檔案庫,archive old files,Archive finished projects to keep folders tidy.
+g487,arise,v.,/əˈraɪz/,出現；產生,arise from,New bugs often arise after major refactors.
+g488,articulate,v./adj.,/ɑːˈtɪk.jʊ.leɪt/,清楚表達；口齒清晰的,articulate ideas,Practice helps you articulate ideas concisely.
+g489,aspect,n.,/ˈæs.pekt/,方面；層面,every aspect,Test every aspect of the import flow.
+g490,aspire,v.,/əˈspaɪər/,渴望；立志,aspire to,She aspires to build tools that help students.
+g491,assemble,v.,/əˈsem.bəl/,組裝；集合,assemble components,Assemble reusable components for faster UI work.
+g492,assert,v.,/əˈsɜːt/,斷言；主張,assert a claim,Back every point you assert with solid proof.
+g493,asset,n.,/ˈæs.et/,資產；優點,valuable asset,Good communication is a valuable asset anywhere.
+g494,assign,v.,/əˈsaɪn/,指派；分配,assign a task,Assign one clear owner to each action item.
+g495,assist,v.,/əˈsɪst/,協助；幫助,assist with,Shortcuts assist with faster batch editing.
+g496,associate,v./n.,/əˈsəʊ.si.eɪt/,聯想；關聯；夥伴,associate A with B,Associate new words with vivid mental images.
+g497,assure,v.,/əˈʃɔːr/,向…保證；確保,assure quality,Automated tests assure consistent quality.
+g498,astonish,v.,/əˈstɒn.ɪʃ/,使驚訝；使震驚,astonish everyone,The speed of the new build astonished everyone.
+g499,audit,n./v.,/ˈɔː.dɪt/,稽核；審查,security audit,Run a quick audit before opening the repo.
+g500,authentic,adj.,/ɔːˈθen.tɪk/,真實的；道地的,authentic voice,Readers connect best with an authentic voice.
+g501,authorize,v.,/ˈɔː.θə.raɪz/,授權；批准,authorize access,The admin must authorize access for new members.
+g502,automate,v.,/ˈɔː.tə.meɪt/,使自動化,automate workflows,Scripts automate boring repetitive tasks.
+g503,autonomous,adj.,/ɔːˈtɒn.ə.məs/,自主的；自治的,autonomous learning,Autonomous learning prepares you well for university.
+g504,available,adj.,/əˈveɪ.lə.bəl/,可用的；有空的,widely available,Free study guides are widely available online.
+g505,await,v.,/əˈweɪt/,等待；等候,await confirmation,We are awaiting confirmation from the venue.
+g506,backup,n.,/ˈbæk.ʌp/,備份；後援,create a backup,Always create a backup before editing live data.
+g507,balance,n./v.,/ˈbæl.əns/,平衡；餘額,strike a balance,Strike a balance between speed and accuracy.
+g508,ban,v./n.,/bæn/,禁止；禁令,impose a ban,The school imposed a ban on phones during exams.
+g509,barrier,n.,/ˈbær.i.ər/,障礙；壁壘,entry barrier,Good onboarding lowers the barrier for beginners.
+g510,benchmark,n./v.,/ˈbentʃ.mɑːk/,基準；標竿測試,set a benchmark,Mock exams set a clear benchmark for your progress.
+g511,benefit,n./v.,/ˈben.ɪ.fɪt/,好處；受益,benefit from,"Beginners benefit from short, daily review sessions."
+g512,blend,v./n.,/blend/,混合；融合,blend seamlessly,Dark surfaces blend seamlessly with subtle borders.
+g513,boost,v./n.,/buːst/,提升；促進,boost productivity,A quiet workspace can boost productivity instantly.
+g514,boundary,n.,/ˈbaʊn.dər.i/,邊界；界限,set boundaries,Set clear boundaries between study and rest time.
+g515,breakthrough,n.,/ˈbreɪk.θruː/,突破；重大進展,major breakthrough,The team achieved a major breakthrough in speed.
+g516,brief,adj./v.,/briːf/,簡短的；簡報,brief summary,End each meeting with a brief summary of next steps.
+g517,broad,adj.,/brɔːd/,廣泛的；寬闊的,broad range,The course covers a broad range of topics.
+g518,budget,n./v.,/ˈbʌdʒ.ɪt/,預算；編列預算,tight budget,They shipped the prototype on a tight budget.
+g519,buffer,n./v.,/ˈbʌf.ər/,緩衝；緩衝區,time buffer,Leave a ten-minute buffer between study blocks.
+g520,bulk,n.,/bʌlk/,大部分；大量,bulk import,"Bulk import saves hours when adding 1,000 cards."
+g521,bypass,v./n.,/ˈbaɪ.pɑːs/,繞過；規避,bypass the cache,Hard refresh to bypass the browser cache.
+g522,calculate,v.,/ˈkæl.kjʊ.leɪt/,計算；估算,calculate the score,The script calculates your accuracy automatically.
+g523,calibrate,v.,/ˈkæl.ɪ.breɪt/,校準；調整,calibrate difficulty,Calibrate difficulty based on recent quiz scores.
+g524,campaign,n.,/kæmˈpeɪn/,活動；宣傳戰役,launch a campaign,They launched a campaign to gather beta testers.
+g525,cancel,v.,/ˈkæn.səl/,取消,cancel an action,Press escape to cancel the current dialog.
+g526,candidate,n.,/ˈkæn.dɪ.dət/,候選人；適合人選,ideal candidate,This word list is an ideal candidate for review.
+g527,capture,v.,/ˈkæp.tʃər/,捕捉；擷取,capture feedback,Capture rough ideas quickly before you forget them.
+g528,category,n.,/ˈkæt.ə.ɡər.i/,類別；分類,fall into a category,Group similar idioms under the same category.
+g529,caution,n./v.,/ˈkɔː.ʃən/,謹慎；警告,proceed with caution,Proceed with caution when deleting database rows.
+g530,centralize,v.,/ˈsen.trə.laɪz/,集中化,centralize configs,Centralize configs in a single file for easy edits.
+g531,certify,v.,/ˈsɜː.tɪ.faɪ/,認證；證明,certify results,Official transcripts certify your final grades.
+g532,challenge,n./v.,/ˈtʃæl.ɪndʒ/,挑戰；質疑,face a challenge,Treat tough questions as a fun challenge.
+g533,channel,n./v.,/ˈtʃæn.əl/,管道；頻道；引導,feedback channel,Open a simple feedback channel for early users.
+g534,characteristic,n./adj.,/ˌkær.ək.təˈrɪs.tɪk/,特徵；典型的,key characteristic,Fast load times are a key characteristic of great apps.
+g535,circulate,v.,/ˈsɜː.kjʊ.leɪt/,流傳；循環,circulate notes,Circulate the revised schedule before Friday.
+g536,cite,v.,/saɪt/,引用；舉出,cite a source,Always cite a reliable source in research papers.
+g537,claim,v./n.,/kleɪm/,聲稱；主張；索賠,support a claim,Use concrete data to support your main claim.
+g538,classify,v.,/ˈklæs.ɪ.faɪ/,分類；歸類,classify by,Classify flashcards by difficulty level.
+g539,cluster,n./v.,/ˈklʌs.tər/,群集；聚集,topic cluster,Study related vocabulary inside one topic cluster.
+g540,collaborate,v.,/kəˈlæb.ə.reɪt/,合作；協作,collaborate with,GitHub makes it easy to collaborate with friends.
+g541,collect,v.,/kəˈlekt/,收集；採集,collect metrics,Collect only the metrics you actually review.
+g542,combine,v.,/kəmˈbaɪn/,結合；合併,combine forces,Combine reading and listening for stronger retention.
+g543,command,n./v.,/kəˈmɑːnd/,指令；掌控,run a command,Run the build command to check for syntax errors.
+g544,comment,n./v.,/ˈkɒm.ent/,評論；註解,add a comment,Add a short comment explaining tricky logic.
+g545,commit,v.,/kəˈmɪt/,承諾；提交（程式碼）,commit changes,Commit small changes frequently with clear messages.
+g546,communicate,v.,/kəˈmjuː.nɪ.keɪt/,溝通；傳達,communicate clearly,Great teams communicate clearly when blocked.
+g547,compare,v.,/kəmˈpeər/,比較；對照,compare results,Compare this month’s mock score with last month’s.
+g548,compel,v.,/kəmˈpel/,強迫；迫使,compelling reason,A compelling reason keeps you going on hard days.
+g549,compensate,v.,/ˈkɒm.pən.seɪt/,補償；彌補,compensate for,Extra practice can compensate for a late start.
+g550,compete,v.,/kəmˈpiːt/,競爭；比賽,compete with,Compete with your own past record first.
+g551,complex,adj./n.,/ˈkɒm.pleks/,複雜的；建築群,complex problem,Split a complex problem into tiny tasks.
+g552,component,n.,/kəmˈpəʊ.nənt/,元件；組成部分,core component,Listening is a core component of fluency.
+g553,compose,v.,/kəmˈpəʊz/,撰寫；組成；作曲,compose an email,Take two minutes to compose a polite reply.
+g554,comprehend,v.,/ˌkɒm.prɪˈhend/,理解；領會,fully comprehend,Read twice to fully comprehend the nuance.
+g555,compress,v.,/kəmˈpres/,壓縮；精簡,compress files,Compress images so pages load rapidly on 4G.
+g556,comprise,v.,/kəmˈpraɪz/,包含；由…組成,be comprised of,The deck comprises one thousand core words.
+g557,concentrate,v.,/ˈkɒn.sən.treɪt/,專心；集中,concentrate on,Concentrate on one chapter before moving on.
+g558,concept,n.,/ˈkɒn.sept/,概念；觀念,core concept,Explain the core concept in your own words.
+g559,conclude,v.,/kənˈkluːd/,得出結論；結束,conclude that,We concluded that shorter quizzes work better.
+g560,concrete,adj./n.,/ˈkɒŋ.kriːt/,具體的；混凝土,concrete example,A concrete example clarifies any abstract rule.
+g561,condition,n.,/kənˈdɪʃ.ən/,條件；狀態,on condition that,Ship the update on condition that tests pass.
+g562,configure,v.,/kənˈfɪɡ.ər/,設定；配置,configure settings,Configure environment variables before deploying.
+g563,confirm,v.,/kənˈfɜːm/,確認；證實,confirm receipt,Click confirm to import all entries.
+g564,connect,v.,/kəˈnekt/,連接；連結,connect ideas,Connect new words to phrases you already know.
+g565,consent,n./v.,/kənˈsent/,同意；許可,user consent,Ask for user consent before tracking analytics.
+g566,conserve,v.,/kənˈsɜːv/,節省；保育,conserve energy,Pacing helps conserve energy for the final section.
+g567,consider,v.,/kənˈsɪd.ər/,考慮；認為,consider alternatives,Consider all alternatives before rewriting from scratch.
+g568,constant,adj./n.,/ˈkɒn.stənt/,持續的；常數,constant practice,Constant practice builds effortless recall.
+g569,consult,v.,/kənˈsʌlt/,諮詢；參考,consult docs,Consult official docs when an API changes.
+g570,contain,v.,/kənˈteɪn/,包含；控制,contain errors,Check that the JSON file contains no trailing commas.
+g571,context,n.,/ˈkɒn.tekst/,脈絡；上下文,in context,Learning words in context beats bare lists.
+g572,contrast,n./v.,/ˈkɒn.trɑːst/,對比；反差,high contrast,High contrast text is easier to read in dark mode.
+g573,control,n./v.,/kənˈtrəʊl/,控制；對照組,under control,Keep daily scope under control to avoid burnout.
+g574,convene,v.,/kənˈviːn/,召集；集合,convene a meeting,They convened a brief sync to unblock the launch.
+g575,convert,v.,/kənˈvɜːt/,轉換；轉化,convert CSV to JSON,Run the script to convert CSV rows into JS objects.
+g576,convince,v.,/kənˈvɪns/,說服；使確信,convince sb,Working demos convince people faster than slides.
+g577,coordinate,v./n.,/kəʊˈɔː.dɪ.neɪt/,協調；座標,coordinate efforts,Use a shared board to coordinate efforts.
+g578,core,n./adj.,/kɔːr/,核心；主要的,core feature,"Ship the core feature first, then polish extras."
+g579,correct,adj./v.,/kəˈrekt/,正確的；糾正,correct mistakes,Review and correct mistakes right after a quiz.
+g580,create,v.,/kriˈeɪt/,建立；創造,create value,Simple tools create real value when used daily.
+g581,critical,adj.,/ˈkrɪt.ɪ.kəl/,關鍵的；批判性的,critical thinking,Exams reward critical thinking over rote memory.
+g582,criticize,v.,/ˈkrɪt.ɪ.saɪz/,批評；評論,constructively criticize,"Critique the work itself, not the person."
+g583,curate,v.,/kjʊəˈreɪt/,策展；精選整理,curate a list,Curate a tight list of words you actually need.
+g584,custom,adj./n.,/ˈkʌs.təm/,自訂的；習俗,custom import,The app supports custom CSV import directly.
+g585,customize,v.,/ˈkʌs.tə.maɪz/,客製化；自訂,customize settings,Customize the daily goal to match your schedule.
+g586,damage,n./v.,/ˈdæm.ɪdʒ/,損害；破壞,prevent damage,Input validation prevents accidental data damage.
+g587,data,n.,/ˈdeɪ.tə/,資料；數據,raw data,Clean raw data before importing it into charts.
+g588,deadline,n.,/ˈded.laɪn/,截止期限,meet a deadline,Break milestones down to meet every deadline.
+g589,debate,n./v.,/dɪˈbeɪt/,辯論；討論,open debate,The policy sparked open debate across campus.
+g590,debug,v.,/ˌdiːˈbʌɡ/,除錯；排查問題,debug an issue,Print intermediate values to debug faster.
+g591,decision,n.,/dɪˈsɪʒ.ən/,決定；決策,make a decision,Write down trade-offs before making a decision.
+g592,declare,v.,/dɪˈkleər/,宣告；聲明（變數）,declare a variable,Declare constants at the top of the module.
+g593,decrease,v./n.,/dɪˈkriːs/,減少；下降,steady decrease,Reviewing weak cards drove a steady decrease in errors.
+g594,default,n./adj.,/dɪˈfɔːlt/,預設值；預設的,by default,Dark mode is enabled by default for night study.
+g595,defend,v.,/dɪˈfend/,捍衛；防禦,defend a view,Use clear evidence to defend your point of view.
+g596,delay,v./n.,/dɪˈleɪ/,延遲；耽擱,avoid delays,Start early to avoid last-minute delays.
+g597,delete,v.,/dɪˈliːt/,刪除,delete duplicates,Delete duplicate IDs so matching works cleanly.
+g598,deliver,v.,/dɪˈlɪv.ər/,交付；遞送；達成,deliver value,Consistent weekly updates deliver steady value.
+g599,demand,n./v.,/dɪˈmɑːnd/,需求；要求,high demand,There is high demand for clean study tools.
+g600,deny,v.,/dɪˈnaɪ/,否認；拒絕,deny access,The firewall will deny unauthorized access.
+g601,abandon,v.,/əˈbæn.dən/,放棄；遺棄,abandon hope,The rescue team refused to abandon hope despite the heavy rain.
+g602,abundant,adj.,/əˈbʌn.dənt/,豐富的；充裕的,abundant resources,The region is blessed with abundant natural resources.
+g603,accompany,v.,/əˈkʌm.pə.ni/,陪伴；伴隨,be accompanied by,Strong winds were accompanied by heavy rainfall.
+g604,accustomed,adj.,/əˈkʌs.təmd/,習慣的,be accustomed to,It took her months to become accustomed to the cold climate.
+g605,addictive,adj.,/əˈdɪk.tɪv/,上癮的；使人沉迷的,highly addictive,Short-form videos can be highly addictive for teenagers.
+g606,adolescent,n./adj.,/ˌæd.əˈles.ənt/,青少年；青春期的,adolescent development,Adequate sleep is vital for healthy adolescent development.
+g607,adverse,adj.,/ˈæd.vɜːs/,不利的；有害的,adverse effect,Air pollution has an adverse effect on public health.
+g608,affection,n.,/əˈfek.ʃən/,喜愛；感情,show affection,Parents show affection to their children in different ways.
+g609,aggressive,adj.,/əˈɡres.ɪv/,侵略性的；積極進取的,aggressive behavior,Lack of sleep may lead to aggressive behavior in kids.
+g610,agriculture,n.,/ˈæɡ.rɪ.kʌl.tʃər/,農業,sustainable agriculture,Many countries are investing in sustainable agriculture.
+g611,alert,adj./v./n.,/əˈlɜːt/,警覺的；警告,stay alert,Drivers must stay alert on mountain roads at night.
+g612,alliance,n.,/əˈlaɪ.əns/,聯盟；同盟,form an alliance,The two nations formed an alliance to protect the ocean.
+g613,ambition,n.,/æmˈbɪʃ.ən/,野心；抱負,lifelong ambition,Her lifelong ambition is to become a clinical psychologist.
+g614,annual,adj.,/ˈæn.ju.əl/,每年的；年度的,annual conference,Scientists gather at the annual conference to share findings.
+g615,anxiety,n.,/æŋˈzaɪ.ə.ti/,焦慮；憂慮,relieve anxiety,Deep breathing exercises can help relieve exam anxiety.
+g616,applause,n.,/əˈplɔːz/,掌聲；喝采,burst into applause,The audience burst into applause after her inspiring speech.
+g617,arouse,v.,/əˈraʊz/,喚起；激起,arouse curiosity,The documentary aroused public curiosity about deep-sea life.
+g618,artificial,adj.,/ˌɑː.tɪˈfɪʃ.əl/,人造的；人工的,artificial intelligence,Artificial intelligence is reshaping modern education.
+g619,astonishing,adj.,/əˈstɒn.ɪ.ʃɪŋ/,令人驚訝的,astonishing speed,The city recovered from the earthquake at an astonishing speed.
+g620,atmosphere,n.,/ˈæt.mə.sfɪər/,大氣層；氣氛,relaxed atmosphere,The café offers a relaxed atmosphere for studying.
+g621,attitude,n.,/ˈæt.ɪ.tjuːd/,態度；看法,positive attitude,A positive attitude helps you handle setbacks better.
+g622,attraction,n.,/əˈtræk.ʃən/,吸引力；景點,tourist attraction,The ancient temple is a major tourist attraction.
+g623,authority,n.,/ɔːˈθɒr.ə.ti/,當局；權威,local authorities,Local authorities urged residents to stay indoors.
+g624,banish,v.,/ˈbæn.ɪʃ/,驅逐；消除,banish fear,Preparation is the best way to banish fear before a test.
+g625,bankrupt,adj.,/ˈbæŋ.krʌpt/,破產的,go bankrupt,Several small stores went bankrupt during the recession.
+g626,betray,v.,/bɪˈtreɪ/,背叛；流露,betray trust,Spreading rumors can easily betray a friend’s trust.
+g627,biodiversity,n.,/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/,生物多樣性,protect biodiversity,Protecting rainforests is crucial for global biodiversity.
+g628,boast,v.,/bəʊst/,誇耀；擁有,boast about,He tends to boast about his achievements at school.
+g629,burden,n./v.,/ˈbɜː.dən/,負擔；重擔,heavy burden,High housing costs place a heavy burden on young families.
+g630,campaign,n.,/kæmˈpeɪn/,運動；活動,awareness campaign,Students launched an awareness campaign against plastic waste.
+g631,catastrophe,n.,/kəˈtæs.trə.fi/,大災難；浩劫,environmental catastrophe,Scientists warned of an environmental catastrophe if emissions rise.
+g632,cautious,adj.,/ˈkɔː.ʃəs/,謹慎的；小心的,be cautious about,Consumers should be cautious about online scams.
+g633,celebrity,n.,/səˈleb.rə.ti/,名人；名流,celebrity endorsement,Brands often pay for celebrity endorsements to boost sales.
+g634,chaos,n.,/ˈkeɪ.ɒs/,混亂；無秩序,in chaos,The sudden blackout left the entire subway system in chaos.
+g635,charity,n.,/ˈtʃær.ə.ti/,慈善機構；慈善事業,donate to charity,They donated half of the ticket sales to a local charity.
+g636,chronic,adj.,/ˈkrɒn.ɪk/,慢性的；長期的,chronic stress,Chronic stress can weaken the body’s immune system.
+g637,civilization,n.,/ˌsɪv.əl.aɪˈzeɪ.ʃən/,文明,ancient civilization,Archaeologists discovered ruins of an ancient civilization.
+g638,climate,n.,/ˈklaɪ.mət/,氣候,climate change,Climate change has increased the frequency of extreme weather.
+g639,clue,n.,/kluː/,線索；提示,vital clue,Context often provides a vital clue to a word’s meaning.
+g640,cognitive,adj.,/ˈkɒɡ.nə.tɪv/,認知的,cognitive skills,Regular reading helps sharpen cognitive skills over time.
+g641,commerce,n.,/ˈkɒm.ɜːs/,商業；貿易,international commerce,The port played a key role in international commerce.
+g642,commodity,n.,/kəˈmɒd.ə.ti/,商品；日用品,basic commodity,Clean drinking water is a precious commodity in dry regions.
+g643,companion,n.,/kəmˈpæn.jən/,同伴；伴侶,loyal companion,A dog can be a loyal companion for elderly people.
+g644,compassion,n.,/kəmˈpæʃ.ən/,同情；憐憫,show compassion,We should show compassion toward those in difficult times.
+g645,compliment,n./v.,/ˈkɒm.plɪ.mənt/,稱讚；恭維,pay a compliment,She paid him a warm compliment on his presentation.
+g646,conceal,v.,/kənˈsiːl/,隱藏；隱瞞,conceal the truth,He tried to conceal his disappointment with a smile.
+g647,confess,v.,/kənˈfes/,坦白；承認,confess to,The student finally confessed to forgetting the homework.
+g648,confidence,n.,/ˈkɒn.fɪ.dəns/,信心；自信,boost confidence,Small achievements gradually boost your confidence.
+g649,confront,v.,/kənˈfrʌnt/,面對；對抗,confront challenges,Courage means choosing to confront challenges head-on.
+g650,conscience,n.,/ˈkɒn.ʃəns/,良心；良知,clear conscience,Always act honestly so you can keep a clear conscience.
+g651,conscious,adj.,/ˈkɒn.ʃəs/,有意識的；察覺到的,be conscious of,Young people are more conscious of environmental issues today.
+g652,conservation,n.,/ˌkɒn.səˈveɪ.ʃən/,保育；節約,wildlife conservation,Volunteers raised funds for wildlife conservation projects.
+g653,conservative,adj.,/kənˈsɜː.və.tɪv/,保守的；傳統的,conservative estimate,That is a conservative estimate of the total repair cost.
+g654,conspiracy,n.,/kənˈspɪr.ə.si/,陰謀；共謀,conspiracy theory,Social media often spreads baseless conspiracy theories.
+g655,contaminate,v.,/kənˈtæm.ɪ.neɪt/,污染；弄髒,contaminate water,Industrial waste can contaminate nearby rivers and soil.
+g656,contest,n./v.,/ˈkɒn.test/,比賽；競爭,enter a contest,She entered an English essay contest and won first prize.
+g657,continent,n.,/ˈkɒn.tɪ.nənt/,洲；大陸,across the continent,High-speed trains now connect major cities across the continent.
+g658,courageous,adj.,/kəˈreɪ.dʒəs/,勇敢的,courageous act,Rescuing the stray puppy from the river was a courageous act.
+g659,courtesy,n.,/ˈkɜː.tə.si/,禮貌；謙恭,common courtesy,Holding the door open is a matter of common courtesy.
+g660,crisis,n.,/ˈkraɪ.sɪs/,危機,economic crisis,The government took urgent steps during the economic crisis.
+g661,curiosity,n.,/ˌkjʊə.riˈɒs.ə.ti/,好奇心,out of curiosity,He clicked the article out of pure curiosity.
+g662,currency,n.,/ˈkʌr.ən.si/,貨幣；通貨,foreign currency,Be sure to exchange some foreign currency before flying.
+g663,drought,n.,/draʊt/,乾旱,severe drought,A severe drought destroyed crops across the southern region.
+g664,ecological,adj.,/ˌiː.kəˈlɒdʒ.ɪ.kəl/,生態的,ecological balance,Deforestation threatens the delicate ecological balance.
+g665,elderly,adj./n.,/ˈel.dəl.i/,年長的；長者,the elderly,Community centers offer free classes for the elderly.
+g666,empathy,n.,/ˈem.pə.θi/,同理心,feel empathy for,Listening carefully helps build empathy between people.
+g667,endanger,v.,/ɪnˈdeɪn.dʒər/,危及；使瀕危,endangered species,Strict laws help protect endangered species from poaching.
+g668,epidemic,n./adj.,/ˌep.ɪˈdem.ɪk/,流行病；盛行的,flu epidemic,Schools closed briefly during the winter flu epidemic.
+g669,equality,n.,/iˈkwɒl.ə.ti/,平等,gender equality,Many organizations advocate for gender equality at work.
+g670,ethical,adj.,/ˈeθ.ɪ.kəl/,道德的；倫理的,ethical dilemma,Scientists often face ethical dilemmas in genetic research.
+g671,exaggerate,v.,/ɪɡˈzædʒ.ə.reɪt/,誇大；誇張,exaggerate the truth,Ads often exaggerate the benefits of beauty products.
+g672,extinction,n.,/ɪkˈstɪŋk.ʃən/,滅絕；絕種,face extinction,Polar bears face extinction due to melting sea ice.
+g673,famine,n.,/ˈfæm.ɪn/,饑荒,widespread famine,Years of conflict resulted in widespread famine.
+g674,fatigue,n.,/fəˈtiːɡ/,疲勞；疲倦,mental fatigue,Studying without breaks leads to mental fatigue.
+g675,fossil,n.,/ˈfɒs.əl/,化石,fossil fuels,Burning fossil fuels releases greenhouse gases.
+g676,fragile,adj.,/ˈfrædʒ.aɪl/,脆弱的；易碎的,fragile ecosystem,Coral reefs are an extremely fragile ecosystem.
+g677,frustration,n.,/frʌsˈtreɪ.ʃən/,挫折感；沮喪,in frustration,He sighed in frustration when the train was delayed.
+g678,genetic,adj.,/dʒəˈnet.ɪk/,基因的；遺傳的,genetic disorder,Medical advances help treat certain genetic disorders.
+g679,glacier,n.,/ˈɡlæs.i.ər/,冰川；冰河,melting glaciers,Melting glaciers contribute to rising sea levels.
+g680,gratitude,n.,/ˈɡræt.ɪ.tjuːd/,感激；感謝,express gratitude,She wrote a card to express her gratitude to the teacher.
+g681,habitat,n.,/ˈhæb.ɪ.tæt/,棲息地,natural habitat,Urban expansion shrinks the natural habitat of wildlife.
+g682,harmony,n.,/ˈhɑː.mə.ni/,和諧；融洽,live in harmony,Humans must learn to live in harmony with nature.
+g683,hazard,n.,/ˈhæz.əd/,危險；公害,health hazard,Secondhand smoke is a serious health hazard.
+g684,heritage,n.,/ˈher.ɪ.tɪdʒ/,遺產；傳統文化,cultural heritage,Preserving cultural heritage connects us to our past.
+g685,hesitate,v.,/ˈhez.ɪ.teɪt/,猶豫；躊躇,hesitate to ask,Never hesitate to ask for help when you feel stuck.
+g686,hospitality,n.,/ˌhɒs.pɪˈtæl.ə.ti/,好客；款待,warm hospitality,Taiwan is famous for its warm hospitality toward visitors.
+g687,humble,adj.,/ˈhʌm.bəl/,謙虛的；卑微的,stay humble,"Despite his success, he always chooses to stay humble."
+g688,hygiene,n.,/ˈhaɪ.dʒiːn/,衛生；個人衛生,personal hygiene,Washing hands regularly is essential for personal hygiene.
+g689,illusion,n.,/ɪˈluː.ʒən/,錯覺；幻想,optical illusion,The painting uses shadow to create an optical illusion.
+g690,immigrant,n.,/ˈɪm.ɪ.ɡrənt/,移民,immigrant community,The city has a vibrant and diverse immigrant community.
+g691,immune,adj.,/ɪˈmjuːn/,免疫的；不受影響的,immune system,Regular exercise helps strengthen your immune system.
+g692,impulse,n.,/ˈɪm.pʌls/,衝動；脈衝,on impulse,She bought the jacket on impulse during the sale.
+g693,indifferent,adj.,/ɪnˈdɪf.ər.ənt/,冷漠的；漠不關心的,indifferent to,We cannot remain indifferent to climate change.
+g694,indigenous,adj.,/ɪnˈdɪdʒ.ə.nəs/,原住民的；本土的,indigenous culture,The museum celebrates local indigenous culture and art.
+g695,inequality,n.,/ˌɪn.ɪˈkwɒl.ə.ti/,不平等,income inequality,Education plays a vital role in reducing income inequality.
+g696,infectious,adj.,/ɪnˈfek.ʃəs/,傳染性的；有感染力的,infectious disease,Vaccines help prevent the spread of infectious diseases.
+g697,inflation,n.,/ɪnˈfleɪ.ʃən/,通貨膨脹,high inflation,High inflation makes everyday groceries more expensive.
+g698,ingredient,n.,/ɪnˈɡriː.di.ənt/,成分；原料,key ingredient,Fresh herbs are the key ingredient in this soup.
+g699,injustice,n.,/ɪnˈdʒʌs.tɪs/,不公義；不公平,fight injustice,Activists marched peacefully to fight social injustice.
+g700,insomnia,n.,/ɪnˈsɒm.ni.ə/,失眠,suffer from insomnia,Too much caffeine at night can cause insomnia.
+g701,inspire,v.,/ɪnˈspaɪər/,啟發；鼓舞,inspire creativity,Great mentors inspire students to explore beyond textbooks.
+g702,instinct,n.,/ˈɪn.stɪŋkt/,本能；直覺,survival instinct,Animals rely on survival instinct during sudden storms.
+g703,institution,n.,/ˌɪn.stɪˈtjuː.ʃən/,機構；制度,educational institution,The university is a respected educational institution.
+g704,intellect,n.,/ˈɪn.təl.ekt/,智力；才智,sharp intellect,Her sharp intellect helped her solve complex cases.
+g705,intention,n.,/ɪnˈten.ʃən/,意圖；目的,good intentions,Even good intentions can fail without careful planning.
+g706,intervene,v.,/ˌɪn.təˈviːn/,介入；調停,intervene early,Counselors intervened early to support struggling students.
+g707,intimate,adj.,/ˈɪn.tɪ.mət/,親密的；深入的,intimate knowledge,Local guides have an intimate knowledge of the mountains.
+g708,invasion,n.,/ɪnˈveɪ.ʒən/,入侵；湧入,species invasion,Invasive plants threaten native wetlands across the island.
+g709,irony,n.,/ˈaɪ.rə.ni/,反諷；諷刺,sense of irony,There is irony in spending hours debating over a one-minute break.
+g710,irrational,adj.,/ɪˈræʃ.ən.əl/,不理性的；荒謬的,irrational fear,Public speaking triggers an irrational fear in many people.
+g711,irrigation,n.,/ˌɪr.ɪˈɡeɪ.ʃən/,灌溉,irrigation system,Modern irrigation systems conserve water on dry farms.
+g712,jealousy,n.,/ˈdʒel.ə.si/,嫉妒；猜忌,spark jealousy,Comparing grades in public can spark unnecessary jealousy.
+g713,journalism,n.,/ˈdʒɜː.nə.lɪ.zəm/,新聞業,investigative journalism,Investigative journalism holds institutions accountable.
+g714,justice,n.,/ˈdʒʌs.tɪs/,正義；司法,social justice,Many youth movements focus on climate and social justice.
+g715,keen,adj.,/kiːn/,敏銳的；熱切的,keen interest,She has shown a keen interest in behavioral science.
+g716,kinship,n.,/ˈkɪn.ʃɪp/,親屬關係；認同感,sense of kinship,Shared struggles create a strong sense of kinship.
+g717,labor,n./v.,/ˈleɪ.bər/,勞力；勞動,manual labor,Heatwaves make outdoor manual labor much riskier.
+g718,landscape,n.,/ˈlænd.skeɪp/,景觀；地貌,urban landscape,Green roofs are changing the urban landscape in big cities.
+g719,lavish,adj.,/ˈlæv.ɪʃ/,奢華的；慷慨的,lavish banquet,The festival ended with a lavish outdoor banquet.
+g720,legislation,n.,/ˌledʒ.ɪˈsleɪ.ʃən/,立法；法規,pass legislation,Lawmakers passed legislation to curb single-use plastics.
+g721,leisure,n.,/ˈleʒ.ər/,休閒；空閒,leisure time,Reading fiction is a popular way to spend leisure time.
+g722,literacy,n.,/ˈlɪt.ər.ə.si/,識字能力；素養,media literacy,Media literacy helps students spot misleading headlines.
+g723,livestock,n.,/ˈlaɪv.stɒk/,家畜；牲畜,raise livestock,Farmers raise livestock on the highland pastures.
+g724,longevity,n.,/lɒnˈdʒev.ə.ti/,長壽；持久,promote longevity,Balanced nutrition and movement promote longevity.
+g725,loyalty,n.,/ˈlɔɪ.əl.ti/,忠誠；忠實,brand loyalty,Consistent quality builds customer loyalty over years.
+g726,luxury,n./adj.,/ˈlʌk.ʃər.i/,奢侈；豪華的,luxury goods,Demand for luxury goods fluctuates with the economy.
+g727,malnutrition,n.,/ˌmæl.njuːˈtrɪʃ.ən/,營養不良,combat malnutrition,Aid programs work to combat malnutrition in rural areas.
+g728,manifest,v./adj.,/ˈmæn.ɪ.fest/,顯現；明顯的,manifest itself,Stress can manifest itself as headaches or fatigue.
+g729,marvel,v./n.,/ˈmɑː.vəl/,驚嘆；奇蹟,marvel at,Visitors marveled at the precision of ancient temples.
+g730,meadow,n.,/ˈmed.əʊ/,草地；牧場,alpine meadow,Wildflowers bloom across the meadow every spring.
+g731,medieval,adj.,/ˌmed.iˈiː.vəl/,中世紀的,medieval castle,The town is famous for its well-preserved medieval walls.
+g732,melancholy,n./adj.,/ˈmel.əŋ.kɒl.i/,憂鬱；感傷的,a mood of melancholy,Rainy afternoons often bring a quiet sense of melancholy.
+g733,memorial,n./adj.,/məˈmɔː.ri.əl/,紀念碑；紀念的,war memorial,Citizens gathered at the memorial to honor past heroes.
+g734,metaphor,n.,/ˈmet.ə.fər/,隱喻；比喻,extended metaphor,The author uses a journey as a metaphor for growth.
+g735,migration,n.,/maɪˈɡreɪ.ʃən/,遷徙；遷移,seasonal migration,Climate shifts are altering the seasonal migration of birds.
+g736,mingle,v.,/ˈmɪŋ.ɡəl/,交際；混合,mingle with,Guests mingled with speakers after the lecture.
+g737,misery,n.,/ˈmɪz.ər.i/,痛苦；悲慘,human misery,Disaster relief aims to ease human misery quickly.
+g738,monopoly,n.,/məˈnɒp.əl.i/,壟斷；專賣,market monopoly,Antitrust laws prevent a single firm from holding a monopoly.
+g739,morale,n.,/məˈrɑːl/,士氣；精神狀態,boost morale,Small victories help boost morale during long semesters.
+g740,mortal,adj./n.,/ˈmɔː.təl/,凡人的；致命的,mortal blow,The drought dealt a mortal blow to the local harvest.
+g741,motive,n.,/ˈməʊ.tɪv/,動機；目的,hidden motive,Detectives questioned the suspect’s motive for the theft.
+g742,multitude,n.,/ˈmʌl.tɪ.tjuːd/,眾多；群眾,a multitude of,A multitude of factors shapes how students learn.
+g743,mystery,n.,/ˈmɪs.tər.i/,謎團；神秘事物,solve a mystery,Scientists are still trying to solve the mystery of dark matter.
+g744,myth,n.,/mɪθ/,神話；迷思,debunk a myth,Research helps debunk myths about multitasking.
+g745,narrative,n./adj.,/ˈnær.ə.tɪv/,敘事；故事,personal narrative,A compelling personal narrative makes essays memorable.
+g746,nasty,adj.,/ˈnɑː.sti/,惡劣的；令人不快的,nasty surprise,Forgetting to save brought a nasty surprise before the deadline.
+g747,nationwide,adj./adv.,/ˌneɪ.ʃənˈwaɪd/,全國性的,nationwide campaign,Health agencies launched a nationwide vaccination drive.
+g748,nominate,v.,/ˈnɒm.ɪ.neɪt/,提名；任命,nominate for,She was nominated for the youth leadership award.
+g749,nostalgia,n.,/nɒsˈtæl.dʒə/,懷舊；鄉愁,sense of nostalgia,Old film photos often evoke a warm sense of nostalgia.
+g750,nourish,v.,/ˈnʌr.ɪʃ/,滋養；培育,nourish the body,Whole foods nourish both the body and the mind.
+g751,nuance,n.,/ˈnjuː.ɑːns/,細微差別,subtle nuance,Good translators capture subtle nuances in tone.
+g752,nurture,v./n.,/ˈnɜː.tʃər/,養育；栽培,nurture talent,Supportive schools nurture curiosity and independence.
+g753,nutrition,n.,/njuːˈtrɪʃ.ən/,營養；營養學,proper nutrition,Proper nutrition supports growth and athletic recovery.
+g754,obesity,n.,/əʊˈbiː.sə.ti/,肥胖症,childhood obesity,Sugary drinks are linked to rising rates of childhood obesity.
+g755,obligation,n.,/ˌɒb.lɪˈɡeɪ.ʃən/,義務；責任,moral obligation,Citizens have a moral obligation to help neighbors in need.
+g756,obstacle,n.,/ˈɒb.stə.kəl/,障礙；絆腳石,overcome an obstacle,Language barriers remain an obstacle for some travelers.
+g757,offend,v.,/əˈfend/,冒犯；觸犯,offend someone,He apologized immediately so he would not offend anyone.
+g758,omen,n.,/ˈəʊ.mən/,預兆；徵兆,bad omen,Dark clouds were seen as an omen of a coming storm.
+g759,opponent,n.,/əˈpəʊ.nənt/,對手；反對者,formidable opponent,She respected her opponent after a closely fought match.
+g760,opportune,adj.,/ˈɒp.ə.tjuːn/,適時的；有利的,opportune moment,The internship arrived at an opportune moment in her studies.
+g761,optimism,n.,/ˈɒp.tɪ.mɪ.zəm/,樂觀；樂觀主義,cautious optimism,Researchers expressed cautious optimism about the new therapy.
+g762,oral,adj.,/ˈɔː.rəl/,口頭的；口述的,oral exam,Students practiced speaking before the final oral exam.
+g763,orbit,n./v.,/ˈɔː.bɪt/,軌道；繞行,in orbit,Satellites in orbit monitor weather patterns worldwide.
+g764,orphan,n./v.,/ˈɔː.fən/,孤兒；使成孤兒,orphanage,Volunteers organized weekend reading hours at the orphanage.
+g765,outbreak,n.,/ˈaʊt.breɪk/,爆發；突然發生,disease outbreak,Early quarantine helped contain the disease outbreak.
+g766,outcast,n./adj.,/ˈaʊt.kɑːst/,被排斥者；遭遺棄的,social outcast,The novel explores how loneliness makes people feel like outcasts.
+g767,outcry,n.,/ˈaʊt.kraɪ/,強烈抗議；譁然,public outcry,The unfair policy sparked widespread public outcry.
+g768,outdated,adj.,/ˌaʊtˈdeɪ.tɪd/,過時的；陳舊的,outdated textbooks,Schools are replacing outdated textbooks with interactive guides.
+g769,outrage,n./v.,/ˈaʊt.reɪdʒ/,憤怒；暴行,express outrage,Residents expressed outrage over illegal dumping.
+g770,overcrowded,adj.,/ˌəʊ.vəˈkraʊ.dɪd/,過度擁擠的,overcrowded classrooms,Overcrowded classrooms make individual feedback harder.
+g771,overdose,n./v.,/ˈəʊ.və.dəʊs/,用藥過量,accidental overdose,Clear labels help prevent accidental medication overdoses.
+g772,overestimate,v.,/ˌəʊ.vərˈes.tɪ.meɪt/,高估,overestimate ability,People often overestimate what they can finish in one hour.
+g773,overpopulate,v.,/ˌəʊ.vəˈpɒp.jʊ.leɪt/,使人口過剩,overpopulated cities,Overpopulated cities face strain on housing and transit.
+g774,overseas,adv./adj.,/ˌəʊ.vəˈsiːz/,在海外的；跨海的,study overseas,Many graduates apply for scholarships to study overseas.
+g775,overwhelm,v.,/ˌəʊ.vəˈwelm/,壓倒；使不知所措,be overwhelmed by,Newcomers can feel overwhelmed by complex hospital forms.
+g776,pacify,v.,/ˈpæs.ɪ.faɪ/,安撫；平息,pacify the crowd,Clear announcements helped pacify anxious commuters.
+g777,paradox,n.,/ˈpær.ə.dɒks/,矛盾；悖論,economic paradox,Having more choices can create a paradox of decision fatigue.
+g778,paralyze,v.,/ˈpær.ə.laɪz/,使癱瘓；使麻痺,paralyze traffic,Heavy snow paralyzed traffic across the northern province.
+g779,patent,n./v.,/ˈpeɪ.tənt/,專利；取得專利,apply for a patent,Inventors apply for patents to protect new designs.
+g780,pathetic,adj.,/pəˈθet.ɪk/,可憐的；令人同情的,pathetic excuse,His excuse for missing the shift sounded pathetic.
+g781,patriotism,n.,/ˈpeɪ.tri.ə.tɪ.zəm/,愛國主義,civic patriotism,Volunteering in one’s community is a practical form of patriotism.
+g782,pauper,n.,/ˈpɔː.pər/,赤貧者；乞丐,from prince to pauper,The play tells a classic tale of sudden fortune and loss.
+g783,peasant,n.,/ˈpez.ənt/,農民；佃農,peasant farming,Historical records describe how peasant communities farmed.
+g784,peculiar,adj.,/pɪˈkjuː.li.ər/,奇特的；特有的,peculiar habit,The species has a peculiar way of hunting at dusk.
+g785,penalty,n.,/ˈpen.əl.ti/,處罰；罰則,heavy penalty,Illegal logging carries a heavy penalty under the law.
+g786,pension,n.,/ˈpen.ʃən/,退休金；養老金,retirement pension,Aging societies worry about funding future pensions.
+g787,peril,n.,/ˈper.əl/,嚴重危險,in peril,Rising tides put coastal villages in grave peril.
+g788,perish,v.,/ˈper.ɪʃ/,死亡；毀滅,perishable goods,Fresh seafood is a perishable item that needs cold storage.
+g789,perpetual,adj.,/pəˈpetʃ.u.əl/,永久的；無止盡的,perpetual motion,The city seemed in perpetual motion day and night.
+g790,persecute,v.,/ˈpɜː.sɪ.kjuːt/,迫害,religiously persecuted,Many refugees fled after being persecuted for their beliefs.
+g791,pessimism,n.,/ˈpes.ɪ.mɪ.zəm/,悲觀；悲觀主義,deep pessimism,Economic downturns often trigger pessimism among consumers.
+g792,petition,n./v.,/pəˈtɪʃ.ən/,請願；連署,sign a petition,Thousands signed a petition to save the neighborhood park.
+g793,philanthropy,n.,/fɪˈlæn.θrə.pi/,慈善事業；博愛,private philanthropy,Philanthropy funds many scholarships for low-income students.
+g794,physique,n.,/fɪˈziːk/,體格；體型,athletic physique,Regular training helped build a stronger physique.
+g795,pilgrimage,n.,/ˈpɪl.ɡrɪ.mɪdʒ/,朝聖；遠行,annual pilgrimage,Thousands join the annual pilgrimage across central Taiwan.
+g796,pioneer,n./v.,/ˌpaɪ.əˈnɪər/,先驅；開創,pioneer a field,She helped pioneer accessible tools for visually impaired readers.
+g797,plague,n./v.,/pleɪɡ/,瘟疫；困擾,be plagued by,The project was plagued by supply delays all year.
+g798,plantation,n.,/plɑːnˈteɪ.ʃən/,種植園；人工林,tea plantation,Mist blankets the tea plantations on the hillside.
+g799,pledge,v./n.,/pledʒ/,保證；誓言,pledge support,Leaders pledged support for clean energy transitions.
+g800,poignant,adj.,/ˈpɔɪ.njənt/,令人痛心的；尖銳動人的,poignant memory,The film ended with a poignant scene about family.
+g801,poise,n.,/pɔɪz/,沉著；儀態,grace and poise,She answered the difficult question with remarkable poise.
+g802,pollute,v.,/pəˈluːt/,污染,pollute the air,Untreated factories can pollute rivers for decades.
+g803,ponder,v.,/ˈpɒn.dər/,深思；仔細考慮,ponder over,Students should ponder their long-term interests before choosing majors.
+g804,populous,adj.,/ˈpɒp.jʊ.ləs/,人口稠密的,populous region,Public transit is essential in populous metropolitan areas.
+g805,portable,adj.,/ˈpɔː.tə.bəl/,可攜帶的；手提的,portable purifier,Health clinics distributed portable water filters after the flood.
+g806,postpone,v.,/pəʊstˈpəʊn/,延後；延期,postpone a meeting,The ceremony was postponed due to typhoon warnings.
+g807,potent,adj.,/ˈpəʊ.tənt/,強效的；有說服力的,potent reminder,The documentary serves as a potent reminder of history.
+g808,poverty,n.,/ˈpɒv.ə.ti/,貧困；貧窮,alleviate poverty,Vocational training helps alleviate poverty in rural towns.
+g809,preach,v.,/priːtʃ/,宣揚；說教,preach tolerance,Community leaders preached tolerance during tense debates.
+g810,precaution,n.,/prɪˈkɔː.ʃən/,預防措施,safety precaution,Wearing helmets is a basic safety precaution on bikes.
+g811,predecessor,n.,/ˈpriː.dɪ.ses.ər/,前任；前身,former predecessor,The new policy expanded on reforms started by her predecessor.
+g812,predicament,n.,/prɪˈdɪk.ə.mənt/,困境；窘境,financial predicament,Many freelancers face a predicament when clients pay late.
+g813,prejudice,n./v.,/ˈpredʒ.ʊ.dɪs/,偏見；成見,overcome prejudice,Education helps reduce prejudice against unfamiliar cultures.
+g814,premier,adj./n.,/ˈprem.i.ər/,首要的；總理,premier event,The festival is the region’s premier cultural event.
+g815,prestige,n.,/presˈtiːʒ/,聲望；威望,international prestige,Scientific breakthroughs enhance a country’s prestige.
+g816,prevalent,adj.,/ˈprev.əl.ənt/,普遍的；盛行的,increasingly prevalent,Remote work has become increasingly prevalent.
+g817,prey,n./v.,/preɪ/,獵物；捕食,fall prey to,Online shoppers can fall prey to fake discounts.
+g818,privilege,n.,/ˈprɪv.əl.ɪdʒ/,特權；榮幸,a privilege to,It was a privilege to volunteer at the science camp.
+g819,probe,v./n.,/prəʊb/,調查；探測器,launch a probe,Investigators launched a probe into the bridge collapse.
+g820,prodigy,n.,/ˈprɒd.ɪ.dʒi/,天才；神童,musical prodigy,The pianist was hailed as a prodigy at age ten.
+g821,productive,adj.,/prəˈdʌk.tɪv/,多產的；有成效的,productive meeting,Clear agendas make study groups far more productive.
+g822,proficiency,n.,/prəˈfɪʃ.ən.si/,熟練；精通,language proficiency,Reading newspapers builds real language proficiency.
+g823,proliferate,v.,/prəˈlɪf.ər.eɪt/,激增；迅速繁殖,proliferate rapidly,Misinformation can proliferate rapidly during crises.
+g824,prolong,v.,/prəˈlɒŋ/,延長；拖延,prolong life,Healthy habits can help prolong active life.
+g825,prosper,v.,/ˈprɒs.pər/,繁榮；興旺,prosper together,Local shops prosper when neighborhoods stay walkable.
+g826,prosperity,n.,/prɒsˈper.ə.ti/,繁榮；昌盛,economic prosperity,Innovation drives long-term economic prosperity.
+g827,provincial,adj.,/prəˈvɪn.ʃəl/,省級的；眼光狹隘的,provincial attitude,Travel helps people move past provincial attitudes.
+g828,prudence,n.,/ˈpruː.dəns/,謹慎；深謀遠慮,financial prudence,Financial prudence protects families during recessions.
+g829,publicity,n.,/pʌbˈlɪs.ə.ti/,宣傳；關注度,media publicity,The charity gained nationwide publicity after the campaign.
+g830,punctual,adj.,/ˈpʌŋk.tʃu.əl/,準時的,strictly punctual,Being punctual shows respect for everyone’s time.
+g831,quell,v.,/kwel/,平息；壓制,quell fears,Transparent data helped quell public fears.
+g832,quest,n.,/kwest/,追求；探索,in quest of,Researchers set out in quest of cleaner batteries.
+g833,quota,n.,/ˈkwəʊ.tə/,配額；限額,import quota,Trade agreements sometimes set annual import quotas.
+g834,radiant,adj.,/ˈreɪ.di.ənt/,容光煥發的；輻射的,radiant energy,Solar panels convert radiant energy into electricity.
+g835,ramification,n.,/ˌræm.ɪ.fɪˈkeɪ.ʃən/,複雜後果；分支,far-reaching ramifications,The ruling had far-reaching ramifications for privacy.
+g836,ratify,v.,/ˈræt.ɪ.faɪ/,批准；認可,ratify a treaty,Parliament voted to ratify the environmental treaty.
+g837,rebel,v./n.,/ˈreb.əl/,反抗；叛逆者,rebel against,Teenagers often rebel against rigid expectations.
+g838,recession,n.,/rɪˈseʃ.ən/,經濟衰退,global recession,Small businesses struggle most during a recession.
+g839,recipient,n.,/rɪˈsɪp.i.ənt/,受領者；獲獎人,award recipient,She was named recipient of the science fellowship.
+g840,reclaim,v.,/rɪˈkleɪm/,回收；開墾；取回,reclaim land,Engineers reclaimed wetlands to build flood parks.
+g841,recreation,n.,/ˌrek.riˈeɪ.ʃən/,娛樂；消遣,outdoor recreation,Parks provide spaces for exercise and recreation.
+g842,recruit,v./n.,/rɪˈkruːt/,招募；新兵,recruit volunteers,The clinic recruited volunteers for the health survey.
+g843,redeem,v.,/rɪˈdiːm/,挽回；兌換,redeem oneself,He redeemed his earlier mistake with a strong final.
+g844,refugee,n.,/ˌref.jʊˈdʒiː/,難民,refugee camp,International agencies sent tents to the refugee camp.
+g845,regime,n.,/reɪˈʒiːm/,政權；管理制度,strict regime,Athletes follow a strict training regime before finals.
+g846,rehabilitate,v.,/ˌriː.həˈbɪl.ɪ.teɪt/,復健；使改過自新,rehabilitate wildlife,The center rehabilitates injured owls before release.
+g847,reimburse,v.,/ˌriː.ɪmˈbɜːs/,報銷；償還,reimburse expenses,The club reimbursed students for travel expenses.
+g848,relapse,v./n.,/ˈriː.læps/,復發；舊病重犯,risk of relapse,Ongoing support lowers the risk of relapse.
+g849,remorse,n.,/rɪˈmɔːs/,悔恨；自責,feel remorse,He expressed genuine remorse for hurting his teammate.
+g850,renewable,adj.,/rɪˈnjuː.ə.bəl/,可再生的,renewable energy,Wind and solar are major sources of renewable energy.
+g851,renovate,v.,/ˈren.ə.veɪt/,翻新；整修,renovate a library,The school renovated the library to add study booths.
+g852,repay,v.,/rɪˈpeɪ/,償還；報答,repay kindness,Students often repay mentors by helping juniors.
+g853,repeal,v./n.,/rɪˈpiːl/,廢除；撤銷,repeal a law,Lawmakers debated whether to repeal the outdated rule.
+g854,repent,v.,/rɪˈpent/,懺悔；後悔,repent of,The character finally repented of his selfishness.
+g855,repertoire,n.,/ˈrep.ə.twɑːr/,全部技能；曲目,broad repertoire,The orchestra expanded its repertoire this season.
+g856,repress,v.,/rɪˈpres/,壓抑；鎮壓,repress emotions,Constantly repressing emotions can hurt mental health.
+g857,reproach,v./n.,/rɪˈprəʊtʃ/,責備；指責,beyond reproach,Her work ethic during the project was beyond reproach.
+g858,republic,n.,/rɪˈpʌb.lɪk/,共和國；共和政體,democratic republic,Citizens exercise their voice in a democratic republic.
+g859,resent,v.,/rɪˈzent/,怨恨；反感,resent interference,Nobody likes feeling that others resent their success.
+g860,reservation,n.,/ˌrez.əˈveɪ.ʃən/,保留；疑慮；預約,have reservations,Some economists had reservations about the rapid tax cut.
+g861,resignation,n.,/ˌrez.ɪɡˈneɪ.ʃən/,辭職；順從,submit a resignation,The director submitted her resignation after the audit.
+g862,resolute,adj.,/ˈrez.ə.luːt/,堅決的；果斷的,resolute action,Resolute action helped contain the wildfire.
+g863,resonance,n.,/ˈrez.ən.əns/,共鳴；迴響,emotional resonance,Stories about everyday courage hold strong resonance.
+g864,respire,v.,/rɪˈspaɪər/,呼吸,respiratory system,Smog irritates the respiratory system in vulnerable groups.
+g865,restitution,n.,/ˌres.tɪˈtjuː.ʃən/,賠償；歸還,make restitution,The court ordered restitution for damaged public property.
+g866,retaliate,v.,/rɪˈtæl.i.eɪt/,報復；還擊,retaliate against,Diplomatic channels aim to prevent countries from retaliating.
+g867,retire,v.,/rɪˈtaɪər/,退休；撤退,retirement age,Longer lifespans have prompted debates over retirement age.
+g868,retreat,v./n.,/rɪˈtriːt/,撤退；靜修所,strategic retreat,Hikers retreated to the cabin as lightning approached.
+g869,revelation,n.,/ˌrev.əˈleɪ.ʃən/,揭露；驚人發現,shocking revelation,The report contained revelations about supply chain waste.
+g870,revenge,n./v.,/rɪˈvendʒ/,復仇；報復,seek revenge,Seeking revenge rarely brings lasting peace.
+g871,revenue,n.,/ˈrev.ən.juː/,營收；稅收,tax revenue,Tourism provides vital revenue for coastal towns.
+g872,revere,v.,/rɪˈvɪər/,崇敬；敬重,widely revered,The teacher was widely revered for her patience.
+g873,rhetoric,n.,/ˈret.ər.ɪk/,修辭；誇張言詞,political rhetoric,Voters often look past campaign rhetoric to results.
+g874,rivalry,n.,/ˈraɪ.vəl.ri/,競爭；對立,friendly rivalry,Friendly rivalry between schools pushed athletes higher.
+g875,ruin,v./n.,/ˈruː.ɪn/,毀滅；廢墟,ancient ruins,Tourists explored the ancient ruins at sunrise.
+g876,rumor,n.,/ˈruː.mər/,謠言；傳聞,spread rumors,Fact-checking slows down rumors during emergencies.
+g877,rural,adj.,/ˈrʊər.əl/,鄉村的；農村的,rural clinics,Telemedicine connects rural clinics with specialists.
+g878,sabotage,v./n.,/ˈsæb.ə.tɑːʒ/,蓄意破壞,accuse of sabotage,Investigators ruled out sabotage after checking the logs.
+g879,sacred,adj.,/ˈseɪ.krɪd/,神聖的；不可侵犯的,sacred site,Visitors must dress respectfully at sacred sites.
+g880,sacrifice,n./v.,/ˈsæk.rɪ.faɪs/,犧牲；奉獻,make sacrifices,Olympians make sacrifices in diet and sleep for years.
+g881,sanction,n./v.,/ˈsæŋk.ʃən/,制裁；核准,economic sanctions,Coalitions imposed economic sanctions in response.
+g882,sanitation,n.,/ˌsæn.ɪˈteɪ.ʃən/,衛生設施,clean sanitation,Clean sanitation sharply reduces waterborne illness.
+g883,satire,n.,/ˈsæt.aɪər/,諷刺文學；諷刺手法,political satire,The columnist uses satire to critique bureaucracy.
+g884,scandal,n.,/ˈskæn.dəl/,醜聞,corruption scandal,The scandal prompted stricter oversight rules.
+g885,scarcity,n.,/ˈskeə.sə.ti/,稀缺；短缺,water scarcity,Water scarcity affects agriculture in arid regions.
+g886,scholar,n.,/ˈskɒl.ər/,學者；獎學金生,visiting scholar,The visiting scholar gave a talk on memory.
+g887,scholarship,n.,/ˈskɒl.ə.ʃɪp/,獎學金；學問,merit scholarship,She earned a scholarship to study psychology.
+g888,scorn,n./v.,/skɔːn/,鄙視；輕蔑,treat with scorn,He met dishonest shortcuts with quiet scorn.
+g889,seclude,v.,/sɪˈkluːd/,使隱居；隔離,secluded cabin,The writer rented a secluded cabin to finish her book.
+g890,secular,adj.,/ˈsek.jʊ.lər/,世俗的；非宗教的,secular society,The constitution guarantees freedom in a secular state.
+g891,sedentary,adj.,/ˈsed.ən.tər.i/,久坐的,sedentary lifestyle,Standing breaks help counter a sedentary lifestyle.
+g892,segregate,v.,/ˈseɡ.rɪ.ɡeɪt/,隔離；區分,waste segregation,Household waste segregation boosts recycling rates.
+g893,seize,v.,/siːz/,抓住；沒收,seize an opportunity,Students should seize internships to test career paths.
+g894,senate,n.,/ˈsen.ət/,參議院；議會,senate committee,The committee reviewed the education budget.
+g895,sensation,n.,/senˈseɪ.ʃən/,感覺；轟動,viral sensation,The short documentary became an overnight sensation.
+g896,sentiment,n.,/ˈsen.tɪ.mənt/,情感；看法,public sentiment,Polls tracked shifting public sentiment on transit.
+g897,serenity,n.,/səˈren.ə.ti/,寧靜；平靜,inner serenity,Morning walks help restore inner serenity.
+g898,shatter,v.,/ˈʃæt.ər/,粉碎；打破,shatter records,The relay team shattered the regional record.
+g899,shelter,n./v.,/ˈʃel.tər/,庇護所；收容,emergency shelter,Schools opened as emergency shelters during the storm.
+g900,shrewd,adj.,/ʃruːd/,精明的；敏銳的,shrewd move,Investing in preventative care was a shrewd move.
+g901,siege,n.,/siːdʒ/,圍城；長期包圍,endure a siege,History textbooks detail how cities endured sieges.
+g902,skepticism,n.,/ˈskep.tɪ.sɪ.zəm/,懷疑態度,healthy skepticism,Healthy skepticism protects readers from hype.
+g903,slum,n.,/slʌm/,貧民窟,urban renewal,Housing programs aim to replace unsafe settlements.
+g904,soar,v.,/sɔːr/,飆升；翱翔,soar in price,Energy costs soared during the winter shortage.
+g905,sober,adj.,/ˈsəʊ.bər/,清醒的；嚴肅冷靜的,sober assessment,The report offered a sober assessment of debt.
+g906,solitary,adj.,/ˈsɒl.ɪ.tər.i/,孤獨的；單獨的,solitary confinement,Owls are mostly solitary hunters outside breeding season.
+g907,sovereign,adj./n.,/ˈsɒv.ər.ɪn/,主權的；君主,sovereign state,International law recognizes each sovereign state.
+g908,spacious,adj.,/ˈspeɪ.ʃəs/,寬敞的,spacious courtyard,The renovated clinic has a spacious waiting area.
+g909,spawn,v.,/spɒn/,催生；產卵,spawn debates,New AI tools spawned debates over academic honesty.
+g910,spectacle,n.,/ˈspek.tə.kəl/,壯觀景象；奇觀,spectacular sight,The meteor shower drew crowds for the night spectacle.
+g911,spectrum,n.,/ˈspek.trəm/,光譜；範圍,broad spectrum,Opinions spanned the full political spectrum.
+g912,stagnant,adj.,/ˈstæɡ.nənt/,停滯的；不流動的,stagnant growth,Wages remained stagnant despite rising living costs.
+g913,stamina,n.,/ˈstæm.ɪ.nə/,耐力；精力,mental stamina,Long mock exams test both knowledge and stamina.
+g914,stark,adj.,/stɑːk/,鮮明的；嚴峻的,stark contrast,There is a stark contrast between rural and city transit.
+g915,statute,n.,/ˈstætʃ.uːt/,成文法；法令,under statute,Companies must report emissions under statute.
+g916,stealth,n.,/stelθ/,隱蔽行動；潛行,by stealth,Conservationists monitor predators without disturbing them.
+g917,stereotype,n./v.,/ˈster.i.ə.taɪp/,刻板印象,gender stereotypes,Mentors help students challenge career stereotypes.
+g918,stigma,n.,/ˈstɪɡ.mə/,汙名；恥辱,social stigma,Open talks reduce the stigma around seeking counseling.
+g919,strife,n.,/straɪf/,衝突；紛爭,civil strife,Peacekeepers worked to ease civil strife in the region.
+g920,strive,v.,/straɪv/,努力；奮鬥,strive for excellence,Students strive for clarity in every composition.
+g921,subdue,v.,/səbˈdʒjuː/,制服；減弱,subdued lighting,Subdued lighting helps the body wind down at night.
+g922,subsidy,n.,/ˈsʌb.sɪ.di/,補貼；津貼,government subsidy,Transit subsidies encourage commuters to leave cars home.
+g923,subsist,v.,/səbˈsɪst/,維持生計；勉強度日,subsist on,Early settlers subsisted on root crops and fishing.
+g924,suffrage,n.,/ˈsʌf.rɪdʒ/,選舉權；投票權,universal suffrage,History courses trace movements for voting rights.
+g925,summit,n.,/ˈsʌm.ɪt/,高峰；峰會,climate summit,Delegates met at the summit to negotiate emissions.
+g926,superstition,n.,/ˌsuː.pəˈstɪʃ.ən/,迷信,harmless superstition,Every culture has traditions mixed with superstition.
+g927,surplus,n./adj.,/ˈsɜː.plʌs/,剩餘；過剩的,trade surplus,Food banks redirect surplus groceries to shelters.
+g928,surveillance,n.,/səˈveɪ.ləns/,監視；監控,video surveillance,Debates weigh public safety against surveillance privacy.
+g929,susceptible,adj.,/səˈsep.tə.bəl/,易受影響的；敏感的,susceptible to,Older adults are more susceptible to heatstroke.
+g930,suspend,v.,/səˈspend/,暫停；懸掛,suspend operations,Ferries suspended operations during the storm.
+g931,taboo,n./adj.,/təˈbuː/,禁忌；忌諱的,cultural taboo,Discussing failure is less of a taboo than before.
+g932,tactic,n.,/ˈtæk.tɪk/,策略；手段,negotiating tactics,Teams studied fair tactics for resolving disputes.
+g933,tariff,n.,/ˈtær.ɪf/,關稅,impose tariffs,Tariffs alter supply chains across trading partners.
+g934,tedious,adj.,/ˈtiː.di.əs/,冗長乏味的,tedious task,Checking citations by hand can be a tedious task.
+g935,temperament,n.,/ˈtem.prə.mənt/,氣質；性情,calm temperament,A calm temperament helps mediators de-escalate talks.
+g936,tenure,n.,/ˈten.jər/,任期；終身教職,length of tenure,The committee reviewed governance and leadership tenure.
+g937,terrain,n.,/təˈreɪn/,地形；地勢,rugged terrain,Rescue crews navigated rugged terrain on foot.
+g938,testimony,n.,/ˈtes.tɪ.mə.ni/,證詞；證明,eyewitness testimony,Eyewitness testimony helped clarify the timeline.
+g939,therapy,n.,/ˈθer.ə.pi/,治療；療法,physical therapy,Physical therapy speeds recovery after joint injuries.
+g940,timber,n.,/ˈtɪm.bər/,木材；木料,sustainable timber,Builders chose certified timber to reduce carbon.
+g941,timid,adj.,/ˈtɪm.ɪd/,膽小的；羞怯的,timid voice,She grew more confident after speaking up in seminars.
+g942,toil,v./n.,/tɔɪl/,辛勤工作；苦幹,years of toil,Years of toil went into restoring the wetlands.
+g943,token,n./adj.,/ˈtəʊ.kən/,象徵；代幣,token gesture,"The council wanted real reforms, not token gestures."
+g944,toll,n.,/təʊl/,代價；傷亡人數；通行費,take a toll on,Chronic sleep loss takes a toll on concentration.
+g945,torment,n./v.,/ˈtɔː.ment/,折磨；痛苦,mental torment,Support groups help people cope with grief.
+g946,torrent,n.,/ˈtɒr.ənt/,洪流；傾盆大雨,torrent of rain,A torrent of rain triggered landslides in the hills.
+g947,tout,v.,/taʊt/,大肆吹捧,tout as,Ads touted the supplement as a miracle cure.
+g948,tranquil,adj.,/ˈtræŋ.kwɪl/,寧靜的；安詳的,tranquil lake,Early mornings by the lake felt remarkably tranquil.
+g949,transcend,v.,/trænˈsend/,超越,transcend borders,Music and art often transcend language borders.
+g950,trauma,n.,/ˈtrɔː.mə/,創傷；心理陰影,emotional trauma,Counselors offer trauma-informed care after disasters.
+g951,treason,n.,/ˈtriː.zən/,叛國罪,charge of treason,Legal history classes examine laws around loyalty.
+g952,tribute,n.,/ˈtrɪb.juːt/,致敬；貢品,pay tribute to,Colleagues paid tribute to the retiring principal.
+g953,tundra,n.,/ˈtʌn.drə/,凍原；苔原,arctic tundra,Permafrost beneath the tundra is thawing faster.
+g954,tyranny,n.,/ˈtɪr.ə.ni/,暴政；專制,rule by tyranny,Civic education highlights checks against tyranny.
+g955,unanimous,adj.,/juːˈnæn.ɪ.məs/,一致同意的,unanimous vote,The board passed the safety rule by unanimous vote.
+g956,unprecedented,adj.,/ʌnˈpres.ɪ.den.tɪd/,前所未有的,unprecedented scale,The heatwave occurred on an unprecedented scale.
+g957,urbanization,n.,/ˌɜː.bən.aɪˈzeɪ.ʃən/,都市化,rapid urbanization,Rapid urbanization increases demand for green parks.
+g958,usurp,v.,/juːˈzɜːp/,篡奪；侵占,usurp authority,Historical dramas often revolve around usurped thrones.
+g959,utopia,n.,/juːˈtəʊ.pi.ə/,烏托邦；理想國,ideal utopia,Philosophers debate whether a true utopia can exist.
+g960,vaccine,n.,/ˈvæks.iːn/,疫苗,develop a vaccine,Vaccines remain a cornerstone of public health.
+g961,vanity,n.,/ˈvæn.ə.ti/,虛榮心,appealing to vanity,Marketing often plays on status and vanity.
+g962,vanguard,n.,/ˈvæn.ɡɑːd/,先鋒；前衛,in the vanguard,Young researchers are in the vanguard of climate tech.
+g963,vehement,adj.,/ˈviː.ə.mənt/,強烈的；激憤的,vehement denial,He issued a vehement denial of the accusation.
+g964,venerate,v.,/ˈven.ər.eɪt/,崇敬；敬仰,venerate elders,Many cultures venerate elders for their wisdom.
+g965,vengeance,n.,/ˈvendʒ.əns/,報復；復仇,with a vengeance,Flu season returned with a vengeance in January.
+g966,verdict,n.,/ˈvɜː.dɪkt/,裁決；定論,jury verdict,The jury reached a verdict after six hours.
+g967,veteran,n./adj.,/ˈvet.ər.ən/,老兵；資深的,veteran teacher,Veteran teachers mentored newcomers on classroom pacing.
+g968,veto,v./n.,/ˈviː.təʊ/,否決；否決權,veto power,Delegates discussed how veto power affects negotiations.
+g969,vicarious,adj.,/vɪˈkeə.ri.əs/,替代體驗的；感同身受的,vicarious thrill,Readers often experience vicarious adventure through novels.
+g970,vigilance,n.,/ˈvɪdʒ.ɪ.ləns/,警惕；警覺,constant vigilance,Cybersecurity requires constant vigilance against scams.
+g971,vindicate,v.,/ˈvɪn.dɪ.keɪt/,證明清白；證實正確,be vindicated,Later studies vindicated her early hypothesis.
+g972,virtue,n.,/ˈvɜː.tʃuː/,美德；優點,civic virtue,Patience is a virtue during group projects.
+g973,visionary,adj./n.,/ˈvɪʒ.ən.ər.i/,有遠見的；空想家,visionary leader,Visionary planners design cities for future generations.
+g974,vocation,n.,/vəʊˈkeɪ.ʃən/,職業；天職,sense of vocation,Many nurses describe teaching patients as a vocation.
+g975,void,n./adj.,/vɔɪd/,空虛；無效的,fill a void,Community centers help fill the void for isolated seniors.
+g976,voucher,n.,/ˈvaʊ.tʃər/,代金券；憑證,meal voucher,Volunteers received meal vouchers during the drive.
+g977,vulnerable,adj.,/ˈvʌl.nər.ə.bəl/,易受傷害的,vulnerable groups,Heat alerts prioritize protecting vulnerable groups.
+g978,warrant,n./v.,/ˈwɒr.ənt/,授權令；值得,warrant attention,The findings warrant a closer look from experts.
+g979,watershed,n.,/ˈwɔː.tə.ʃed/,分水嶺；轉捩點,watershed moment,The agreement marked a watershed moment for clean air.
+g980,welfare,n.,/ˈwel.feər/,福利；福祉,animal welfare,Shelters advocate for stricter animal welfare laws.
+g981,wholesome,adj.,/ˈhəʊl.səm/,有益身心的；健康的,wholesome diet,A wholesome diet supports steady energy all day.
+g982,wilderness,n.,/ˈwɪl.də.nəs/,荒野；無人區,protected wilderness,Hikers must pack out all trash in the wilderness.
+g983,wisdom,n.,/ˈwɪz.dəm/,智慧,conventional wisdom,New data challenged conventional wisdom on sleep.
+g984,woe,n.,/wəʊ/,悲哀；苦難,economic woes,Supply bottlenecks added to economic woes.
+g985,wrath,n.,/rɒθ/,狂怒；天譴,face the wrath of,Commuters braced for the wrath of a Monday downpour.
+g986,wretched,adj.,/ˈretʃ.ɪd/,悲慘的；極糟的,wretched conditions,Aid workers improved wretched shelter conditions.
+g987,xenophobia,n.,/ˌzen.əʊˈfəʊ.bi.ə/,排外主義,combat xenophobia,Cross-cultural exchanges help reduce xenophobia.
+g988,yearn,v.,/jɜːn/,渴望；思念,yearn for,Students often yearn for rest after mock exams.
+g989,zeal,n.,/ziːl/,熱忱；熱情,reformist zeal,She tackled the volunteer drive with tireless zeal.
+g990,zealous,adj.,/ˈzel.əs/,熱心的；狂熱的,zealous advocate,He was a zealous advocate for bicycle lanes.
+g991,zenith,n.,/ˈzen.ɪθ/,頂點；巔峰,at its zenith,The empire reached its zenith in trade and arts.
+g992,zest,n.,/zest/,熱情；興趣,zest for life,Curiosity keeps a zest for learning alive.
+g993,zone,n.,/zəʊn/,區域；地帶,conservation zone,Fishing is restricted inside the marine zone.
+g994,abyss,n.,/əˈbɪs/,深淵；無底洞,stare into the abyss,The canyon dropped into a misty abyss.
+g995,acclaim,n./v.,/əˈkleɪm/,讚譽；喝采,critical acclaim,The film earned critical acclaim for its pacing.
+g996,adage,n.,/ˈæd.ɪdʒ/,格言；諺語,old adage,"Practice makes steady progress, as the adage goes."
+g997,affluent,adj.,/ˈæf.lu.ənt/,富裕的；富足的,affluent suburbs,Policy debates look at gaps between districts.
+g998,altruism,n.,/ˈæl.tru.ɪ.zəm/,利他主義,act of altruism,Anonymous donations are a classic act of altruism.
+g999,amnesty,n.,/ˈæm.nə.sti/,特赦；大赦,grant amnesty,The library declared a fine amnesty during finals.
+g1000,anecdote,n.,/ˈæn.ɪk.dəʊt/,軼事；趣聞,brief anecdote,Opening a speech with a brief anecdote hooks listeners.
